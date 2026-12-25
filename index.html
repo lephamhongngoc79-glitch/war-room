@@ -342,6 +342,17 @@
                     <button id="btn-gate-join-room" class="px-3 py-2 rounded-sm bg-red-800 hover:bg-red-700 text-white font-extrabold">VÀO PHÒNG</button>
                 </div>
                 <div id="gate-room-hint" class="text-[11px] text-deck-dim">Đăng nhập xong bạn mới có thể tham gia phòng.</div>
+
+                <!-- CLOUD ROOM PICKER IN GATE MENU -->
+                <div class="pt-2 border-t border-deck-line space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold text-sky-400 uppercase">Phòng đã lưu trên Cloud</span>
+                        <button id="btn-refresh-cloud-rooms" type="button" class="px-2 py-0.5 rounded-sm bg-stone-800 hover:bg-stone-700 text-sky-200 text-[10px]">Làm mới</button>
+                    </div>
+                    <div id="gate-cloud-room-list" class="space-y-1 max-h-28 overflow-y-auto tactical-scroll text-[10px]">
+                        <div class="text-deck-dim">Chưa tải danh sách phòng.</div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -352,7 +363,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
         let db = null;
@@ -372,6 +383,7 @@
                     await signInAnonymously(auth);
                 }
                 cloudUser = auth.currentUser;
+                if (typeof window.__onCloudReady === 'function') window.__onCloudReady();
             } catch (err) {
                 console.warn('Cloud init skipped:', err);
             }
@@ -382,6 +394,7 @@
             const ref = doc(db, 'artifacts', appId, 'public', 'data', 'tactical_plans', roomId);
             await setDoc(ref, {
                 ...payload,
+                roomId,
                 updatedBy: cloudUser.uid,
                 updatedAt: new Date().toISOString()
             }, { merge: true });
@@ -392,6 +405,26 @@
             const ref = doc(db, 'artifacts', appId, 'public', 'data', 'tactical_plans', roomId);
             const snap = await getDoc(ref);
             return snap.exists() ? snap.data() : null;
+        };
+
+        window.__cloudListRooms = async function () {
+            if (!db || !cloudUser) return [];
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'tactical_plans');
+            const snap = await getDocs(colRef);
+            const rooms = [];
+            snap.forEach((d) => {
+                const data = d.data() || {};
+                rooms.push({
+                    roomId: data.roomId || d.id,
+                    hostUid: data.hostUid || '---',
+                    updatedAt: data.updatedAt || '',
+                    unitCount: Array.isArray(data.elements) ? data.elements.length : 0,
+                    deputies: Array.isArray(data.deputies) ? data.deputies : [],
+                    elements: Array.isArray(data.elements) ? data.elements : [],
+                    messages: Array.isArray(data.messages) ? data.messages : []
+                });
+            });
+            return rooms.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
         };
 
         initCloudFirebase();
@@ -633,9 +666,73 @@
                 hostUid: state.hostUid,
                 deputies: [...state.deputies],
                 elements: JSON.parse(JSON.stringify(state.elements)),
-                messages: JSON.parse(JSON.stringify(state.messages))
+                messages: JSON.parse(JSON.stringify(state.messages)),
+                updatedAt: new Date().toISOString()
             };
         }
+
+        function renderCloudRoomMenu(rooms) {
+            const box = document.getElementById('gate-cloud-room-list');
+            if (!box) return;
+            const list = Array.isArray(rooms) && rooms.length
+                ? rooms
+                : Object.entries(state.rooms).map(([roomId, r]) => ({
+                    roomId,
+                    hostUid: r.hostUid || '---',
+                    unitCount: (r.elements || []).length,
+                    deputies: r.deputies || [],
+                    elements: r.elements || [],
+                    messages: r.messages || []
+                }));
+
+            if (!list.length) {
+                box.innerHTML = '<div class="text-deck-dim">Chưa có phòng nào được lưu.</div>';
+                return;
+            }
+
+            box.innerHTML = list.map((r) => `
+                <button type="button" data-pick-room="${r.roomId}" class="w-full text-left px-2 py-1.5 rounded-sm bg-deck-bg hover:bg-red-950/60 border border-deck-line flex items-center justify-between gap-2">
+                    <span class="text-amber-300 font-bold truncate">${r.roomId}</span>
+                    <span class="text-deck-dim shrink-0">Host: ${r.hostUid} · ${r.unitCount} mục</span>
+                </button>
+            `).join('');
+
+            list.forEach((r) => {
+                state.rooms[r.roomId] = {
+                    hostUid: r.hostUid,
+                    deputies: r.deputies || [],
+                    elements: r.elements || [],
+                    messages: r.messages || [],
+                    updatedAt: r.updatedAt || new Date().toISOString()
+                };
+            });
+
+            box.querySelectorAll('[data-pick-room]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const code = btn.dataset.pickRoom;
+                    document.getElementById('gate-room-id').value = code;
+                    document.getElementById('room-input').value = code;
+                    enterOrCreateRoom(code, false);
+                });
+            });
+        }
+
+        async function refreshCloudRoomsMenu() {
+            if (typeof window.__cloudListRooms === 'function') {
+                try {
+                    const rooms = await window.__cloudListRooms();
+                    renderCloudRoomMenu(rooms);
+                    return;
+                } catch {
+                    // fallback to session rooms
+                }
+            }
+            renderCloudRoomMenu();
+        }
+
+        window.__onCloudReady = () => {
+            refreshCloudRoomsMenu();
+        };
 
         function enterOrCreateRoom(rawCode, createMode) {
             if (!state.isAuthenticated) {
@@ -686,8 +783,10 @@
             document.getElementById('gate-room-id').value = code;
             document.getElementById('gate-modal').classList.add('hidden');
 
+            saveRoomSnapshot();
             renderMessages();
             refreshRoleUI();
+            renderCloudRoomMenu();
             draw();
             toast(createMode ? `Đã tạo phòng ${code}` : `Đã vào phòng ${code}`);
         }
@@ -1022,6 +1121,7 @@
             const roomCode = (state.roomId || document.getElementById('room-input').value || '').trim().toUpperCase();
             if (!roomCode) { toast('Nhập mã phòng trước khi lưu Cloud.'); return; }
             saveRoomSnapshot();
+            renderCloudRoomMenu();
             if (typeof window.__cloudSavePlan === 'function') {
                 try {
                     await window.__cloudSavePlan(roomCode, {
@@ -1031,6 +1131,7 @@
                         elements: state.elements,
                         messages: state.messages
                     });
+                    await refreshCloudRoomsMenu();
                     toast(`Đã lưu phòng ${roomCode} lên Cloud.`);
                     return;
                 } catch (err) {
@@ -1193,7 +1294,9 @@
         });
         document.getElementById('btn-open-gate').addEventListener('click', () => {
             document.getElementById('gate-modal').classList.remove('hidden');
+            refreshCloudRoomsMenu();
         });
+        document.getElementById('btn-refresh-cloud-rooms').addEventListener('click', refreshCloudRoomsMenu);
         document.getElementById('btn-toggle-panel').addEventListener('click', () => {
             document.getElementById('right-panel').classList.toggle('hidden');
             resizeCanvas();
@@ -1521,6 +1624,7 @@
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
         refreshRoleUI();
+        renderCloudRoomMenu();
     </script>
 </body>
-</html></selection-tag>
+</html>
