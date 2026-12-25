@@ -343,10 +343,10 @@
                 </div>
                 <div id="gate-room-hint" class="text-[11px] text-deck-dim">Đăng nhập xong bạn mới có thể tham gia phòng.</div>
 
-                <!-- CLOUD ROOM PICKER IN GATE MENU -->
-                <div class="pt-2 border-t border-deck-line space-y-1.5">
+                <!-- CLOUD ROOM PICKER IN GATE MENU (HOST ONLY) -->
+                <div id="gate-cloud-rooms-wrap" class="hidden pt-2 border-t border-deck-line space-y-1.5">
                     <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-bold text-sky-400 uppercase">Phòng đã lưu trên Cloud</span>
+                        <span class="text-[10px] font-bold text-sky-400 uppercase">Phòng đã lưu trên Cloud (Chỉ huy chính)</span>
                         <button id="btn-refresh-cloud-rooms" type="button" class="px-2 py-0.5 rounded-sm bg-stone-800 hover:bg-stone-700 text-sky-200 text-[10px]">Làm mới</button>
                     </div>
                     <div id="gate-cloud-room-list" class="space-y-1 max-h-28 overflow-y-auto tactical-scroll text-[10px]">
@@ -558,12 +558,14 @@
             document.getElementById('btn-gate-create-room').classList.toggle('hidden', !canGrant);
             document.getElementById('btn-open-settings').classList.toggle('hidden', !canGrant);
             document.getElementById('drawer-btn-settings').classList.toggle('hidden', !canGrant);
+            document.getElementById('gate-cloud-rooms-wrap').classList.toggle('hidden', !canGrant);
             if (!canGrant) {
                 document.getElementById('settings-modal').classList.add('hidden');
             }
 
             renderPlatformAccountsMenu();
             renderDeputies();
+            if (canGrant) renderCloudRoomMenu();
         }
 
         function renderPlatformAccountsMenu() {
@@ -674,6 +676,10 @@
         function renderCloudRoomMenu(rooms) {
             const box = document.getElementById('gate-cloud-room-list');
             if (!box) return;
+            if (!isHost()) {
+                box.innerHTML = '';
+                return;
+            }
             const list = Array.isArray(rooms) && rooms.length
                 ? rooms
                 : Object.entries(state.rooms).map(([roomId, r]) => ({
@@ -718,6 +724,10 @@
         }
 
         async function refreshCloudRoomsMenu() {
+            if (!isHost()) {
+                renderCloudRoomMenu([]);
+                return;
+            }
             if (typeof window.__cloudListRooms === 'function') {
                 try {
                     const rooms = await window.__cloudListRooms();
