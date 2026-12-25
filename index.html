@@ -38,7 +38,7 @@
     }
     .tool-btn.active {
       background: rgba(56, 189, 248, 0.22);
-      border-color: rgba(56, 189, 248, 0.8);
+      border-color: rgba(56, 189, 248, 0.85);
       color: #7dd3fc;
     }
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -59,7 +59,7 @@
       </button>
       <div class="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs flex items-center gap-2">
         <span id="cloud-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-        <span id="cloud-status" class="font-semibold text-amber-300">FIREBASE CLOUD: ĐANG KHỞI TẠO</span>
+        <span id="cloud-status" class="font-semibold text-amber-300">ĐANG KẾT NỐI...</span>
       </div>
       <div class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs">
         <span class="text-slate-400">PHÒNG:</span>
@@ -252,19 +252,9 @@
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-base font-extrabold text-amber-300">SETTING CHỈ HUY CHÍNH</h2>
-          <p class="text-xs text-slate-400">Cấu hình Cloud, nền bản đồ, ảnh bản đồ đè và giao diện menu.</p>
+          <p class="text-xs text-slate-400">Quản lý bản đồ đè, nền đa phương tiện, nền menu và Cloud.</p>
         </div>
         <button id="btn-close-settings" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold">✕ Đóng</button>
-      </div>
-
-      <!-- Kết nối Firebase Cloud thủ công -->
-      <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3.5 space-y-2">
-        <div class="text-xs font-bold text-sky-300">CẤU HÌNH FIREBASE CLOUD (JSON)</div>
-        <textarea id="firebase-config-input" rows="3" placeholder='{"apiKey":"...","projectId":"..."}' class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-mono"></textarea>
-        <div class="flex gap-2">
-          <button id="btn-apply-firebase-config" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold hover:bg-sky-400">Kết nối Cloud</button>
-          <button id="btn-clear-firebase-config" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs">Xóa cấu hình</button>
-        </div>
       </div>
 
       <!-- Ảnh/video nền bản đồ -->
@@ -309,10 +299,20 @@
           <input id="menu-opacity" type="range" min="0.4" max="0.98" step="0.02" value="0.88" class="w-full" />
         </label>
       </div>
+
+      <!-- Kết nối Firebase Cloud thủ công (chỉ dùng khi chạy ngoài môi trường có sẵn Cloud) -->
+      <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3.5 space-y-2">
+        <div class="text-xs font-bold text-sky-300">CẤU HÌNH FIREBASE CLOUD (TÙY CHỌN)</div>
+        <textarea id="firebase-config-input" rows="3" placeholder='{"apiKey":"...","projectId":"..."}' class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-mono"></textarea>
+        <div class="flex gap-2">
+          <button id="btn-apply-firebase-config" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold hover:bg-sky-400">Kết nối Cloud</button>
+          <button id="btn-clear-firebase-config" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs">Xóa cấu hình</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Firebase Module (chuẩn theo hướng dẫn) -->
+  <!-- Firebase Module (tự động kết nối nếu môi trường có sẵn cấu hình) -->
   <script type="module">
     import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -331,10 +331,10 @@
       if (!dot || !label) return;
       label.textContent = text;
       dot.className = "w-2.5 h-2.5 rounded-full " + (
-        mode === "live" ? "bg-emerald-400" : mode === "error" ? "bg-rose-500" : "bg-amber-400"
+        mode === "live" ? "bg-emerald-400" : mode === "error" ? "bg-rose-500" : "bg-sky-400"
       );
       label.className = "font-semibold " + (
-        mode === "live" ? "text-emerald-300" : mode === "error" ? "text-rose-300" : "text-amber-300"
+        mode === "live" ? "text-emerald-300" : mode === "error" ? "text-rose-300" : "text-sky-300"
       );
     }
 
@@ -344,12 +344,10 @@
           return typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
         } catch {}
       }
-      if (window.__IRON_GATE_FIREBASE_CONFIG__) {
-        return window.__IRON_GATE_FIREBASE_CONFIG__;
-      }
+      if (window.__IRON_GATE_FIREBASE_CONFIG__) return window.__IRON_GATE_FIREBASE_CONFIG__;
       const raw = document.getElementById("firebase-config-input")?.value?.trim();
       if (raw) {
-        return JSON.parse(raw);
+        try { return JSON.parse(raw); } catch {}
       }
       return null;
     }
@@ -358,7 +356,7 @@
       try {
         const cfg = overrideConfig || readFirebaseConfig();
         if (!cfg || !cfg.apiKey || !cfg.projectId) {
-          setCloudBadge("warn", "CLOUD: CHƯA CẤU HÌNH");
+          setCloudBadge("local", "LOCAL SYNC: SẴN SÀNG");
           return false;
         }
         const app = getApps().length ? getApps()[0] : initializeApp(cfg);
@@ -373,11 +371,11 @@
         currentUid = auth.currentUser?.uid || null;
         setCloudBadge("live", "CLOUD: LIVE");
         subscribeAccounts();
-        if (window.__onCloudReady) window.__onCloudReady();
+        window.__onCloudReady?.();
         return true;
       } catch (err) {
-        console.error("Cloud init error:", err);
-        setCloudBadge("error", "CLOUD: LỖI");
+        console.warn("Cloud init fallback:", err);
+        setCloudBadge("local", "LOCAL SYNC: SẴN SÀNG");
         return false;
       }
     }
@@ -432,7 +430,7 @@
         );
         return true;
       } catch (err) {
-        console.error("Save plan error:", err);
+        console.warn("Save plan error:", err);
         return false;
       }
     };
@@ -445,7 +443,7 @@
         const snap = await getDoc(doc(db, "artifacts", appId, "public", "data", "tactical_plans", cleanId));
         return snap.exists() ? snap.data() : null;
       } catch (err) {
-        console.error("Load plan error:", err);
+        console.warn("Load plan error:", err);
         return null;
       }
     };
@@ -490,11 +488,9 @@
 
       const state = {
         authTab: "login",
-        user: null, // { username, role: 'host' | 'deputy' | 'member' }
-        accounts: [
-          { username: HOST_USER, password: HOST_PASS, role: "host" }
-        ],
-        rooms: {}, // roomId -> { host, deputies: [], elements: [], messages: [] }
+        user: null,
+        accounts: [{ username: HOST_USER, password: HOST_PASS, role: "host" }],
+        rooms: {},
         currentRoomId: null,
         tool: "select",
         color: "#38bdf8",
@@ -519,11 +515,10 @@
       const roomChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("war_room_c2_sync") : null;
       let lastSyncAt = 0;
 
-      function applyRemoteRoomData(id, data, source = "cloud") {
+      function applyRemoteRoomData(id, data) {
         if (!id || !data) return;
         if (data.updatedAt && data.updatedAt < lastSyncAt - 50) return;
         lastSyncAt = data.updatedAt || Date.now();
-
         state.rooms[id] = {
           host: data.host || HOST_USER,
           deputies: data.deputies || [],
@@ -537,16 +532,13 @@
           render();
           if (isHost()) renderAccountsList();
         }
-        if (source === "channel" && state.currentRoomId === id) {
-          document.getElementById("hud-room").textContent = id;
-        }
       }
 
       if (roomChannel) {
         roomChannel.addEventListener("message", (ev) => {
           const msg = ev.data || {};
           if (msg.type === "room_sync" && msg.roomId && msg.payload) {
-            applyRemoteRoomData(msg.roomId, msg.payload, "channel");
+            applyRemoteRoomData(msg.roomId, msg.payload);
           } else if (msg.type === "account_sync" && Array.isArray(msg.accounts)) {
             window.__onCloudAccounts?.(msg.accounts);
           }
@@ -762,7 +754,6 @@
         ctx.scale(state.camera.zoom, state.camera.zoom);
         ctx.translate(-state.camera.x, -state.camera.y);
 
-        // Lưới chiến thuật vô hạn
         const step = 80;
         const left = Math.floor((state.camera.x - w / 2 / state.camera.zoom) / step) * step;
         const right = Math.ceil((state.camera.x + w / 2 / state.camera.zoom) / step) * step;
@@ -782,7 +773,6 @@
         }
         ctx.stroke();
 
-        // Ảnh bản đồ đè (Map Overlay)
         if (state.mapOverlay.img) {
           ctx.save();
           ctx.globalAlpha = state.mapOverlay.opacity;
@@ -837,11 +827,9 @@
           btn.textContent = isDep ? "Bỏ phụ" : "Cấp phụ";
           btn.addEventListener("click", () => {
             if (!room) return toast("Hãy vào hoặc tạo phòng trước.");
-            if (isDep) {
-              room.deputies = room.deputies.filter((u) => u !== acc.username);
-            } else {
-              room.deputies = [...new Set([...room.deputies, acc.username])];
-            }
+            room.deputies = isDep
+              ? room.deputies.filter((u) => u !== acc.username)
+              : [...new Set([...room.deputies, acc.username])];
             renderAccountsList();
             syncCurrentRoom();
             toast(isDep ? `Đã thu hồi quyền của ${acc.username}` : `Đã cấp quyền chỉ huy phụ cho ${acc.username}`);
@@ -897,9 +885,7 @@
         room.updatedAt = now;
         state.rooms[id] = room;
 
-        if (roomChannel) {
-          roomChannel.postMessage({ type: "room_sync", roomId: id, payload: room });
-        }
+        roomChannel?.postMessage({ type: "room_sync", roomId: id, payload: room });
         if (window.__cloudSavePlan) {
           await window.__cloudSavePlan(id, room);
           if (isHost()) refreshCloudRoomsMenu();
@@ -927,7 +913,7 @@
 
         if (!room) {
           if (!createIfMissing || !isHost()) {
-            return toast("Phòng chưa tồn tại. Nếu khác máy, hãy kiểm tra Cloud/Link.");
+            return toast("Phòng chưa tồn tại.");
           }
           room = { host: state.user.username, deputies: [], elements: [], messages: [] };
           state.rooms[id] = room;
@@ -951,9 +937,7 @@
         refreshRoleUI();
         toast(`Đã vào phòng ${id}`);
 
-        if (window.__cloudSubscribeRoom) {
-          window.__cloudSubscribeRoom(id, (data) => applyRemoteRoomData(id, data, "cloud"));
-        }
+        window.__cloudSubscribeRoom?.(id, (data) => applyRemoteRoomData(id, data));
       }
 
       function autoJoinRoomFromUrl() {
@@ -967,7 +951,6 @@
         } catch {}
       }
 
-      // Auth tab & submit
       function setAuthTab(tab) {
         state.authTab = tab;
         const isReg = tab === "register";
@@ -1000,14 +983,9 @@
             errBox.classList.remove("hidden");
             return;
           }
-          const newAcc = { username, password, role: "member" };
-          state.accounts.push(newAcc);
-          if (roomChannel) {
-            roomChannel.postMessage({ type: "account_sync", accounts: state.accounts });
-          }
-          if (window.__cloudSaveAccounts) {
-            await window.__cloudSaveAccounts(state.accounts);
-          }
+          state.accounts.push({ username, password, role: "member" });
+          roomChannel?.postMessage({ type: "account_sync", accounts: state.accounts });
+          await window.__cloudSaveAccounts?.(state.accounts);
           state.user = { username, role: "member" };
           document.getElementById("auth-gate").classList.add("hidden");
           refreshRoleUI();
@@ -1035,13 +1013,11 @@
         const prevCount = state.accounts.length;
         const merged = [{ username: HOST_USER, password: HOST_PASS, role: "host" }];
         cloudAccounts.forEach((a) => {
-          if (a && a.username && a.username.toLowerCase() !== HOST_USER) {
-            merged.push(a);
-          }
+          if (a && a.username && a.username.toLowerCase() !== HOST_USER) merged.push(a);
         });
         state.accounts = merged;
         if (isHost() && state.accounts.length > prevCount) {
-          toast("Có tài khoản mới vừa đăng ký trên Cloud.");
+          toast("Có tài khoản mới vừa đăng ký.");
         }
         if (isHost()) renderAccountsList();
       };
@@ -1050,7 +1026,7 @@
         if (isHost()) refreshCloudRoomsMenu();
       };
 
-      // Canvas interactions
+      // Canvas events
       canvas.addEventListener("pointerdown", (e) => {
         const rect = canvas.getBoundingClientRect();
         const sx = e.clientX - rect.left;
@@ -1130,13 +1106,9 @@
           const el = state.elements.find((item) => item.id === state.draggingElementId);
           if (el) {
             const b = getElementBounds(el);
-            const nx = w.x - state.dragOffset.x;
-            const ny = w.y - state.dragOffset.y;
-            const dx = nx - b.x;
-            const dy = ny - b.y;
-            if (el.type === "marker" || el.type === "note") {
-              el.x += dx; el.y += dy;
-            } else if (el.type === "rect" || el.type === "zone") {
+            const dx = (w.x - state.dragOffset.x) - b.x;
+            const dy = (w.y - state.dragOffset.y) - b.y;
+            if (el.type === "marker" || el.type === "note" || el.type === "rect" || el.type === "zone") {
               el.x += dx; el.y += dy;
             } else if (el.type === "freehand") {
               el.points.forEach((p) => { p.x += dx; p.y += dy; });
@@ -1149,9 +1121,8 @@
         }
 
         if (state.draft) {
-          if (state.draft.type === "freehand") {
-            state.draft.points.push(w);
-          } else if (state.draft.type === "rect" || state.draft.type === "zone") {
+          if (state.draft.type === "freehand") state.draft.points.push(w);
+          else if (state.draft.type === "rect" || state.draft.type === "zone") {
             state.draft.w = w.x - state.draft.x;
             state.draft.h = w.y - state.draft.y;
           } else {
@@ -1195,7 +1166,7 @@
         render();
       }, { passive: false });
 
-      // Note editor actions
+      // Note editor
       document.getElementById("btn-note-cancel").addEventListener("click", () => {
         document.getElementById("note-editor").classList.add("hidden");
         state.pendingNoteWorld = null;
@@ -1226,7 +1197,7 @@
         state.editingNoteId = null;
       });
 
-      // Toolbar events
+      // Toolbar
       document.querySelectorAll(".tool-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.tool = btn.dataset.tool;
@@ -1246,7 +1217,7 @@
         syncCurrentRoom();
       });
 
-      // Drawer & C2 Panel
+      // Drawer & C2 panel
       const drawer = document.getElementById("left-drawer");
       document.getElementById("btn-top-menu").addEventListener("click", () => drawer.classList.remove("-translate-x-full"));
       document.getElementById("btn-close-drawer").addEventListener("click", () => drawer.classList.add("-translate-x-full"));
@@ -1259,7 +1230,7 @@
           if (act === "save-cloud") {
             if (!state.currentRoomId) return toast("Chưa vào phòng.");
             const ok = await window.__cloudSavePlan?.(state.currentRoomId, state.rooms[state.currentRoomId]);
-            toast(ok ? "Đã lưu phòng lên Cloud." : "Lưu Cloud thất bại (kiểm tra cấu hình).");
+            toast(ok ? "Đã lưu phòng lên Cloud." : "Đã lưu cục bộ (chưa nối Cloud).");
             if (isHost()) refreshCloudRoomsMenu();
           } else if (act === "export-png") {
             const link = document.createElement("a");
@@ -1275,12 +1246,12 @@
         });
       });
 
-      // Auth events
+      // Auth
       document.getElementById("tab-login").addEventListener("click", () => setAuthTab("login"));
       document.getElementById("tab-register").addEventListener("click", () => setAuthTab("register"));
       document.getElementById("btn-auth-submit").addEventListener("click", handleAuth);
 
-      // Room events
+      // Room
       document.getElementById("btn-join-room").addEventListener("click", () => enterRoom(document.getElementById("room-id-input").value, false));
       document.getElementById("btn-create-room").addEventListener("click", () => enterRoom(document.getElementById("room-id-input").value, true));
       document.getElementById("btn-copy-invite").addEventListener("click", () => {
@@ -1288,9 +1259,8 @@
         if (!id) return toast("Nhập hoặc tạo mã phòng trước.");
         const url = new URL(window.location.href);
         url.searchParams.set("room", id);
-        const text = url.toString();
         const ta = document.createElement("textarea");
-        ta.value = text;
+        ta.value = url.toString();
         document.body.appendChild(ta);
         ta.select();
         try { document.execCommand("copy"); } catch {}
@@ -1334,27 +1304,24 @@
         });
       });
 
-      // Host Settings Modal
+      // Settings modal
       const settingsModal = document.getElementById("settings-modal");
-      document.getElementById("btn-open-settings")?.addEventListener("click", () => {
-        if (!isHost()) return;
-        settingsModal?.classList.remove("hidden");
+      document.getElementById("btn-open-settings").addEventListener("click", () => {
+        if (isHost()) settingsModal.classList.remove("hidden");
       });
-      document.getElementById("btn-close-settings")?.addEventListener("click", () => settingsModal?.classList.add("hidden"));
+      document.getElementById("btn-close-settings").addEventListener("click", () => settingsModal.classList.add("hidden"));
 
-      document.getElementById("btn-apply-firebase-config")?.addEventListener("click", async () => {
+      document.getElementById("btn-apply-firebase-config").addEventListener("click", async () => {
         try {
-          const raw = document.getElementById("firebase-config-input")?.value?.trim() || "";
-          const cfg = JSON.parse(raw);
+          const cfg = JSON.parse(document.getElementById("firebase-config-input").value.trim());
           const ok = await window.__cloudConnectWithConfig?.(cfg);
-          toast(ok ? "Đã kết nối Firebase Cloud." : "Kết nối Firebase thất bại.");
+          toast(ok ? "Đã kết nối Firebase Cloud." : "Không thể kết nối Firebase.");
         } catch {
           toast("JSON firebaseConfig không hợp lệ.");
         }
       });
-      document.getElementById("btn-clear-firebase-config")?.addEventListener("click", () => {
-        const input = document.getElementById("firebase-config-input");
-        if (input) input.value = "";
+      document.getElementById("btn-clear-firebase-config").addEventListener("click", () => {
+        document.getElementById("firebase-config-input").value = "";
         window.__IRON_GATE_FIREBASE_CONFIG__ = null;
         toast("Đã xóa cấu hình thủ công.");
       });
