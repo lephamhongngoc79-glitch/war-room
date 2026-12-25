@@ -722,22 +722,30 @@
                 errEl.textContent = 'Sai mật khẩu tài khoản chỉ huy chính.';
                 return;
             }
-            if (authTab === 'register' && isSecretHost) {
-                errEl.textContent = 'Không thể đăng ký trùng tài khoản bí mật.';
-                return;
+            const exists = state.accounts.some(a => normKey(a.username) === normKey(account));
+            if (authTab === 'register') {
+                if (isSecretHost) {
+                    errEl.textContent = 'Không thể đăng ký trùng tài khoản bí mật.';
+                    return;
+                }
+                if (exists) {
+                    errEl.textContent = 'Tài khoản này đã tồn tại, hãy chuyển sang ĐĂNG NHẬP.';
+                    return;
+                }
+                state.accounts.push({ username: account, role: 'member' });
+            } else if (!exists && !isSecretHost) {
+                state.accounts.push({ username: account, role: 'member' });
             }
-            if (!state.accounts.some(a => normKey(a.username) === normKey(account))) {
-                state.accounts.push({ username: account, role: isSecretHost ? 'host' : 'member' });
-            }
+
             if (!isSecretHost && typeof window.__cloudUpsertAccount === 'function') {
-                window.__cloudUpsertAccount({ username: account, role: 'member' }).catch(() => {});
+                Promise.resolve(window.__cloudUpsertAccount({ username: account, role: 'member' })).catch(() => {});
             }
             if (state.roomId) {
                 saveRoomSnapshot();
-                savePlanToCloud();
+                Promise.resolve(savePlanToCloud()).catch(() => {});
             }
             setAuthUser(account);
-            toast(`Đã xác thực: ${account}`);
+            toast(authTab === 'register' ? `Đã đăng ký & vào: ${account}` : `Đã xác thực: ${account}`);
         }
 
         function saveRoomSnapshot() {
@@ -1418,16 +1426,35 @@
         });
 
         // Auth & room controls
-        document.getElementById('tab-auth-login').addEventListener('click', () => {
-            authTab = 'login';
-            document.getElementById('tab-auth-login').className = 'py-1.5 rounded-sm bg-red-800 text-white font-bold';
-            document.getElementById('tab-auth-register').className = 'py-1.5 rounded-sm text-deck-dim hover:text-white font-bold';
-        });
-        document.getElementById('tab-auth-register').addEventListener('click', () => {
-            authTab = 'register';
-            document.getElementById('tab-auth-register').className = 'py-1.5 rounded-sm bg-red-800 text-white font-bold';
-            document.getElementById('tab-auth-login').className = 'py-1.5 rounded-sm text-deck-dim hover:text-white font-bold';
-        });
+        function setAuthTab(tab) {
+            authTab = tab === 'register' ? 'register' : 'login';
+            const loginBtn = document.getElementById('tab-auth-login');
+            const regBtn = document.getElementById('tab-auth-register');
+            const submitBtn = document.getElementById('btn-gate-auth');
+            const errEl = document.getElementById('gate-error');
+            const passInput = document.getElementById('gate-password');
+
+            if (errEl) errEl.textContent = '';
+            if (passInput) {
+                passInput.setAttribute('autocomplete', authTab === 'register' ? 'new-password' : 'current-password');
+            }
+            if (submitBtn) {
+                submitBtn.textContent = authTab === 'register' ? 'XÁC NHẬN ĐĂNG KÝ' : 'XÁC NHẬN ĐĂNG NHẬP';
+            }
+            if (loginBtn) {
+                loginBtn.className = authTab === 'login'
+                    ? 'py-1.5 rounded-sm bg-red-800 text-white font-bold'
+                    : 'py-1.5 rounded-sm text-deck-dim hover:text-white font-bold';
+            }
+            if (regBtn) {
+                regBtn.className = authTab === 'register'
+                    ? 'py-1.5 rounded-sm bg-red-800 text-white font-bold'
+                    : 'py-1.5 rounded-sm text-deck-dim hover:text-white font-bold';
+            }
+        }
+
+        document.getElementById('tab-auth-login').addEventListener('click', () => setAuthTab('login'));
+        document.getElementById('tab-auth-register').addEventListener('click', () => setAuthTab('register'));
         document.getElementById('btn-gate-auth').addEventListener('click', handleAuth);
         document.getElementById('btn-gate-logout').addEventListener('click', () => {
             state.isAuthenticated = false; state.userId = ''; state.callsign = 'CHƯA ĐĂNG NHẬP';
