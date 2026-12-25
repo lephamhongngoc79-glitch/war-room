@@ -1401,7 +1401,8 @@
         function updateHistoryUI() {
             document.getElementById('btn-undo').disabled = state.historyIndex <= 0;
             document.getElementById('btn-redo').disabled = state.historyIndex >= state.history.length - 1;
-            document.getElementById('hud-count').textContent = state.elements.length;
+            const objectCount = state.elements.filter(el => el.type !== 'text').length;
+            document.getElementById('hud-count').textContent = objectCount;
         }
 
         document.getElementById('btn-undo').addEventListener('click', () => {
@@ -1899,8 +1900,12 @@
         }
         function buildTacticalSummary() {
             const counts = {};
-            state.elements.forEach(el => { if (el.type === 'unit') { const k = `${FACTIONS[el.faction]?.name || 'Khác'} - ${el.label}`; counts[k] = (counts[k] || 0) + 1; } });
-            return `Tên chiến dịch: ${document.getElementById('campaign-name').value}. Tổng đối tượng: ${state.elements.length}. Thống kê đơn vị: ${JSON.stringify(counts)}`;
+            let nonTextObjects = 0;
+            state.elements.forEach(el => {
+                if (el.type !== 'text') nonTextObjects++;
+                if (el.type === 'unit') { const k = `${FACTIONS[el.faction]?.name || 'Khác'} - ${el.label}`; counts[k] = (counts[k] || 0) + 1; }
+            });
+            return `Tên chiến dịch: ${document.getElementById('campaign-name').value}. Tổng đối tượng: ${nonTextObjects}. Thống kê đơn vị: ${JSON.stringify(counts)}`;
         }
         async function callGemini(prompt, includeImage = false) {
             const localKey = (localStorage.getItem('tac_gemini_api_key_v1') || '').trim();
