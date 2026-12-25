@@ -59,7 +59,7 @@
       </button>
       <div class="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs flex items-center gap-2">
         <span id="cloud-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-        <span id="cloud-status" class="font-semibold text-amber-300">CLOUD: ĐANG KHỞI TẠO</span>
+        <span id="cloud-status" class="font-semibold text-amber-300">FIREBASE CLOUD: ĐANG KHỞI TẠO</span>
       </div>
       <div class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs">
         <span class="text-slate-400">PHÒNG:</span>
@@ -186,6 +186,7 @@
       </div>
       <div id="host-room-actions" class="hidden flex gap-1.5">
         <button id="btn-create-room" class="flex-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-semibold">TẠO PHÒNG</button>
+        <button id="btn-copy-invite" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/50 text-sky-200 text-xs font-semibold">COPY LINK</button>
         <button id="btn-rotate-room" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs">ĐỔI MÃ</button>
       </div>
     </div>
@@ -246,19 +247,22 @@
   </div>
 
   <!-- Modal Setting Chỉ huy chính -->
-  <div id="settings-modal" class="no-print fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4">
-    <div class="menu-surface w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-scroll rounded-3xl border border-slate-700 p-5 space-y-4 shadow-2xl">
+  <div id="settings-modal" class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
+    <div class="menu-surface w-full max-w-xl max-h-[88vh] overflow-y-auto custom-scroll rounded-3xl border border-slate-700/80 p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-amber-300">SETTING CHỈ HUY CHÍNH</h3>
-        <button id="btn-close-settings" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">Đóng</button>
+        <div>
+          <h2 class="text-base font-extrabold text-amber-300">SETTING CHỈ HUY CHÍNH</h2>
+          <p class="text-xs text-slate-400">Cấu hình Cloud, nền bản đồ, ảnh bản đồ đè và giao diện menu.</p>
+        </div>
+        <button id="btn-close-settings" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold">✕ Đóng</button>
       </div>
 
-      <!-- Cấu hình Firebase thủ công -->
+      <!-- Kết nối Firebase Cloud thủ công -->
       <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3.5 space-y-2">
-        <div class="text-xs font-bold text-sky-300">CẤU HÌNH FIREBASE / CLOUD (JSON)</div>
-        <textarea id="firebase-config-input" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full rounded-xl bg-slate-900 border border-slate-700 p-2.5 text-xs font-mono"></textarea>
+        <div class="text-xs font-bold text-sky-300">CẤU HÌNH FIREBASE CLOUD (JSON)</div>
+        <textarea id="firebase-config-input" rows="3" placeholder='{"apiKey":"...","projectId":"..."}' class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-mono"></textarea>
         <div class="flex gap-2">
-          <button id="btn-apply-firebase-config" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold">Áp dụng & Kết nối</button>
+          <button id="btn-apply-firebase-config" class="px-3 py-1.5 rounded-lg bg-sky-500 text-slate-950 text-xs font-bold hover:bg-sky-400">Kết nối Cloud</button>
           <button id="btn-clear-firebase-config" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs">Xóa cấu hình</button>
         </div>
       </div>
@@ -512,6 +516,42 @@
 
       const canvas = document.getElementById("map-canvas");
       const ctx = canvas.getContext("2d");
+      const roomChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("war_room_c2_sync") : null;
+      let lastSyncAt = 0;
+
+      function applyRemoteRoomData(id, data, source = "cloud") {
+        if (!id || !data) return;
+        if (data.updatedAt && data.updatedAt < lastSyncAt - 50) return;
+        lastSyncAt = data.updatedAt || Date.now();
+
+        state.rooms[id] = {
+          host: data.host || HOST_USER,
+          deputies: data.deputies || [],
+          elements: data.elements || [],
+          messages: data.messages || [],
+          updatedAt: lastSyncAt
+        };
+        if (state.currentRoomId === id && !state.draft && !state.draggingElementId) {
+          state.elements = state.rooms[id].elements;
+          renderChat();
+          render();
+          if (isHost()) renderAccountsList();
+        }
+        if (source === "channel" && state.currentRoomId === id) {
+          document.getElementById("hud-room").textContent = id;
+        }
+      }
+
+      if (roomChannel) {
+        roomChannel.addEventListener("message", (ev) => {
+          const msg = ev.data || {};
+          if (msg.type === "room_sync" && msg.roomId && msg.payload) {
+            applyRemoteRoomData(msg.roomId, msg.payload, "channel");
+          } else if (msg.type === "account_sync" && Array.isArray(msg.accounts)) {
+            window.__onCloudAccounts?.(msg.accounts);
+          }
+        });
+      }
 
       function toast(msg) {
         const box = document.getElementById("toast-box");
@@ -850,9 +890,16 @@
       async function syncCurrentRoom() {
         if (!state.currentRoomId) return;
         const id = state.currentRoomId;
+        const now = Date.now();
+        lastSyncAt = now;
         const room = state.rooms[id] || { host: HOST_USER, deputies: [], elements: [], messages: [] };
         room.elements = state.elements;
+        room.updatedAt = now;
         state.rooms[id] = room;
+
+        if (roomChannel) {
+          roomChannel.postMessage({ type: "room_sync", roomId: id, payload: room });
+        }
         if (window.__cloudSavePlan) {
           await window.__cloudSavePlan(id, room);
           if (isHost()) refreshCloudRoomsMenu();
@@ -880,7 +927,7 @@
 
         if (!room) {
           if (!createIfMissing || !isHost()) {
-            return toast("Phòng chưa tồn tại hoặc chưa kết nối Cloud.");
+            return toast("Phòng chưa tồn tại. Nếu khác máy, hãy kiểm tra Cloud/Link.");
           }
           room = { host: state.user.username, deputies: [], elements: [], messages: [] };
           state.rooms[id] = room;
@@ -894,28 +941,30 @@
         state.selectedId = null;
         document.getElementById("hud-room").textContent = id;
         document.getElementById("room-id-input").value = id;
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("room", id);
+          window.history.replaceState({}, "", url.toString());
+        } catch {}
         renderChat();
         render();
         refreshRoleUI();
         toast(`Đã vào phòng ${id}`);
 
         if (window.__cloudSubscribeRoom) {
-          window.__cloudSubscribeRoom(id, (data) => {
-            if (!data) return;
-            state.rooms[id] = {
-              host: data.host || HOST_USER,
-              deputies: data.deputies || [],
-              elements: data.elements || [],
-              messages: data.messages || []
-            };
-            if (state.currentRoomId === id && !state.draft && !state.draggingElementId) {
-              state.elements = state.rooms[id].elements;
-              renderChat();
-              render();
-              if (isHost()) renderAccountsList();
-            }
-          });
+          window.__cloudSubscribeRoom(id, (data) => applyRemoteRoomData(id, data, "cloud"));
         }
+      }
+
+      function autoJoinRoomFromUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const roomParam = (params.get("room") || "").trim().toUpperCase();
+          if (roomParam) {
+            document.getElementById("room-id-input").value = roomParam;
+            enterRoom(roomParam, false);
+          }
+        } catch {}
       }
 
       // Auth tab & submit
@@ -953,12 +1002,16 @@
           }
           const newAcc = { username, password, role: "member" };
           state.accounts.push(newAcc);
+          if (roomChannel) {
+            roomChannel.postMessage({ type: "account_sync", accounts: state.accounts });
+          }
           if (window.__cloudSaveAccounts) {
             await window.__cloudSaveAccounts(state.accounts);
           }
           state.user = { username, role: "member" };
           document.getElementById("auth-gate").classList.add("hidden");
           refreshRoleUI();
+          autoJoinRoomFromUrl();
           toast(`Đã đăng ký và vào hệ thống: ${username}`);
           return;
         }
@@ -974,6 +1027,7 @@
         state.user = { username: found.username, role: found.role };
         document.getElementById("auth-gate").classList.add("hidden");
         refreshRoleUI();
+        autoJoinRoomFromUrl();
         toast(`Chào mừng ${found.username}`);
       }
 
@@ -1229,6 +1283,20 @@
       // Room events
       document.getElementById("btn-join-room").addEventListener("click", () => enterRoom(document.getElementById("room-id-input").value, false));
       document.getElementById("btn-create-room").addEventListener("click", () => enterRoom(document.getElementById("room-id-input").value, true));
+      document.getElementById("btn-copy-invite").addEventListener("click", () => {
+        const id = (document.getElementById("room-id-input").value || state.currentRoomId || "").trim().toUpperCase();
+        if (!id) return toast("Nhập hoặc tạo mã phòng trước.");
+        const url = new URL(window.location.href);
+        url.searchParams.set("room", id);
+        const text = url.toString();
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch {}
+        document.body.removeChild(ta);
+        toast(`Đã copy link phòng ${id}`);
+      });
       document.getElementById("btn-rotate-room").addEventListener("click", () => {
         if (!isHost()) return;
         const code = "ROOM-" + Math.random().toString(36).slice(2, 7).toUpperCase();
@@ -1268,23 +1336,25 @@
 
       // Host Settings Modal
       const settingsModal = document.getElementById("settings-modal");
-      document.getElementById("btn-open-settings").addEventListener("click", () => {
+      document.getElementById("btn-open-settings")?.addEventListener("click", () => {
         if (!isHost()) return;
-        settingsModal.classList.remove("hidden");
+        settingsModal?.classList.remove("hidden");
       });
-      document.getElementById("btn-close-settings").addEventListener("click", () => settingsModal.classList.add("hidden"));
+      document.getElementById("btn-close-settings")?.addEventListener("click", () => settingsModal?.classList.add("hidden"));
 
-      document.getElementById("btn-apply-firebase-config").addEventListener("click", async () => {
+      document.getElementById("btn-apply-firebase-config")?.addEventListener("click", async () => {
         try {
-          const cfg = JSON.parse(document.getElementById("firebase-config-input").value.trim());
+          const raw = document.getElementById("firebase-config-input")?.value?.trim() || "";
+          const cfg = JSON.parse(raw);
           const ok = await window.__cloudConnectWithConfig?.(cfg);
           toast(ok ? "Đã kết nối Firebase Cloud." : "Kết nối Firebase thất bại.");
         } catch {
           toast("JSON firebaseConfig không hợp lệ.");
         }
       });
-      document.getElementById("btn-clear-firebase-config").addEventListener("click", () => {
-        document.getElementById("firebase-config-input").value = "";
+      document.getElementById("btn-clear-firebase-config")?.addEventListener("click", () => {
+        const input = document.getElementById("firebase-config-input");
+        if (input) input.value = "";
         window.__IRON_GATE_FIREBASE_CONFIG__ = null;
         toast("Đã xóa cấu hình thủ công.");
       });
