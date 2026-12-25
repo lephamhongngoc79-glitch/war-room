@@ -454,6 +454,7 @@
         return true;
       } catch (err) {
         console.warn("Save plan error:", err);
+        window.__lastCloudError = err?.message || String(err);
         return false;
       }
     };
@@ -464,9 +465,11 @@
       if (!cleanId) return null;
       try {
         const snap = await getDoc(doc(db, "artifacts", appId, "public", "data", "tactical_plans", cleanId));
+        window.__lastCloudError = null;
         return snap.exists() ? snap.data() : null;
       } catch (err) {
         console.warn("Load plan error:", err);
+        window.__lastCloudError = err?.message || String(err);
         return null;
       }
     };
@@ -936,7 +939,12 @@
 
         if (!room) {
           if (!createIfMissing || !isHost()) {
-            return toast("Phòng chưa tồn tại.");
+            if (window.__lastCloudError) {
+              return toast("Lỗi đọc Cloud: " + window.__lastCloudError);
+            }
+            return toast(isHost()
+              ? "Phòng chưa tồn tại. Hãy bấm TẠO PHÒNG để khởi tạo!"
+              : "Phòng chưa tồn tại hoặc Chỉ huy chính chưa TẠO PHÒNG.");
           }
           room = { host: state.user.username, deputies: [], elements: [], messages: [] };
           state.rooms[id] = room;
