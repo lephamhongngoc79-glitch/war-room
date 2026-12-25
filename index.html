@@ -1529,8 +1529,8 @@
                 label: u.label,
                 faction: state.faction,
                 color: f.color,
-                x: Math.max(40, Math.min(WORLD_W - 40, wx)),
-                y: Math.max(40, Math.min(WORLD_H - 40, wy))
+                x: wx,
+                y: wy
             });
             pushHistory();
             render();
@@ -1713,7 +1713,10 @@
             const rect = canvas.getBoundingClientRect();
             const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
             const w = screenToWorld(sx, sy);
-            document.getElementById('hud-coords').textContent = `${Math.round(w.x)}, ${Math.round(w.y)}`;
+            const hudCoords = document.getElementById('hud-coords');
+            hudCoords.textContent = `${Math.round(w.x)}, ${Math.round(w.y)}`;
+            hudCoords.classList.toggle('text-amber-400', w.x >= 0 && w.y >= 0);
+            hudCoords.classList.toggle('text-amber-200', w.x < 0 || w.y < 0);
 
             if (isPanning) { state.panX = sx - panStart.x; state.panY = sy - panStart.y; render(); return; }
             if (isDraggingUnit && state.selectedId) {
