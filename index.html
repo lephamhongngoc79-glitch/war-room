@@ -318,7 +318,30 @@
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+    // BƯỚC DUY NHẤT: Dán firebaseConfig của bạn vào đây để chạy Online thật trên GitHub Pages
+    // (Để trống hoặc giữ nguyên nếu đang chạy trong môi trường đã có sẵn Cloud)
+    const MANUAL_FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+    if (MANUAL_FIREBASE_CONFIG.apiKey && MANUAL_FIREBASE_CONFIG.projectId) {
+      window.__IRON_GATE_FIREBASE_CONFIG__ = MANUAL_FIREBASE_CONFIG;
+    }
+
     const appId = typeof __app_id !== "undefined" ? __app_id : "war-room-c2";
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyB6DHuL8RDPXkOGi2SxaAMBMLWdFQ9cCv4",
+      authDomain: "cloud-a7d94.firebaseapp.com",
+      projectId: "cloud-a7d94",
+      storageBucket: "cloud-a7d94.firebasestorage.app",
+      messagingSenderId: "260392805485",
+      appId: "1:260392805485:web:60f437aaf28561a9148b64",
+      measurementId: "G-YRNP69FWGT"
+    };
     let db = null;
     let auth = null;
     let currentUid = null;
@@ -349,7 +372,7 @@
       if (raw) {
         try { return JSON.parse(raw); } catch {}
       }
-      return null;
+      return DEFAULT_FIREBASE_CONFIG;
     }
 
     async function initCloud(overrideConfig = null) {
