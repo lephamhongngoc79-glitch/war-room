@@ -1371,17 +1371,25 @@
         window.addEventListener('resize', resizeCanvas);
 
         function fitWorldToScreen() {
-            const scaleX = canvas.width / WORLD_W;
-            const scaleY = canvas.height / WORLD_H;
+            const rect = container.getBoundingClientRect();
+            const cw = Math.max(1, rect.width);
+            const ch = Math.max(1, rect.height);
+            const scaleX = cw / WORLD_W;
+            const scaleY = ch / WORLD_H;
             state.zoom = Math.max(0.25, Math.min(scaleX, scaleY, 1.2));
-            state.panX = (canvas.width - WORLD_W * state.zoom) / 2;
-            state.panY = (canvas.height - WORLD_H * state.zoom) / 2;
+            state.panX = (cw - WORLD_W * state.zoom) / 2;
+            state.panY = (ch - WORLD_H * state.zoom) / 2;
             document.getElementById('zoom-display').textContent = `${Math.round(state.zoom * 100)}%`;
             render();
         }
 
         function screenToWorld(sx, sy) {
-            return { x: (sx - state.panX) / state.zoom, y: (sy - state.panY) / state.zoom };
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / Math.max(1, rect.width);
+            const scaleY = canvas.height / Math.max(1, rect.height);
+            const cx = sx * scaleX;
+            const cy = sy * scaleY;
+            return { x: (cx - state.panX) / state.zoom, y: (cy - state.panY) / state.zoom };
         }
 
         function pushHistory() {
