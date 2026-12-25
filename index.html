@@ -665,7 +665,7 @@
             <div class="p-4 space-y-4 text-xs">
                 <div class="p-3 rounded-sm bg-hud-bg border border-hud-border text-stone-300 space-y-1">
                     <div class="font-mono font-bold text-amber-400 uppercase">Chế độ kết nối tự động</div>
-                    <p class="text-[11px] text-stone-400 leading-relaxed">Không cần nhập thủ công API Key hay Firebase Config. Chạy trực tiếp trên trình duyệt hoặc đồng bộ khi có cấu hình môi trường.</p>
+                    <p class="text-[11px] text-stone-400 leading-relaxed">Đã gắn sẵn cấu hình Firebase dự án <strong>war-room-ea97e</strong>. Không cần nhập thủ công API Key hay Firebase Config.</p>
                 </div>
                 <div id="admin-menu-bg-section" class="hidden pt-3 border-t border-hud-border space-y-2">
                     <label class="font-mono font-semibold text-amber-400 flex items-center gap-1.5"><i data-lucide="image" class="w-3.5 h-3.5"></i> Ảnh nền Menu Chính</label>
@@ -707,6 +707,16 @@
         import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         lucide.createIcons();
+
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyByYoCBo4C95vVfdloj_6z-Omzv6oLRuo",
+            authDomain: "war-room-ea97e.firebaseapp.com",
+            projectId: "war-room-ea97e",
+            storageBucket: "war-room-ea97e.firebasestorage.app",
+            messagingSenderId: "510110902026",
+            appId: "1:510110902026:web:46cf7fbaa8327f8227cf3",
+            measurementId: "G-FWN04QXRKS"
+        };
 
         const FACTIONS = {
             friendly: { name: 'Phe Ta', color: '#3b82f6', light: '#60a5fa' },
@@ -1747,12 +1757,13 @@
 
         // Firebase Room Sync
         let db = null, auth = null, unsubRoom = null, unsubMembers = null;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'war-room-ea97e';
 
         async function initFirebase() {
             try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
-                const cfg = JSON.parse(__firebase_config);
+                const cfg = (typeof __firebase_config !== 'undefined' && __firebase_config)
+                    ? JSON.parse(__firebase_config)
+                    : DEFAULT_FIREBASE_CONFIG;
                 const app = initializeApp(cfg);
                 auth = getAuth(app); db = getFirestore(app);
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) await signInWithCustomToken(auth, __initial_auth_token);
@@ -1761,7 +1772,9 @@
                 document.getElementById('sync-label').textContent = 'Sẵn sàng';
                 document.getElementById('sync-label').className = 'text-[10px] font-mono text-emerald-400';
                 document.getElementById('sync-dot').className = 'w-2 h-2 rounded-full bg-emerald-500';
-            } catch { /* Offline fallback */ }
+            } catch (err) {
+                console.warn('Firebase init fallback:', err);
+            }
         }
 
         function renderMembers(members = []) {
