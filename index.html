@@ -472,6 +472,13 @@
             </div>
 
             <div id="panel-ai-content" class="hidden flex-1 flex flex-col overflow-hidden p-3 space-y-2">
+                <div class="p-2 rounded-sm bg-hud-bg border border-hud-border space-y-1">
+                    <div class="flex items-center justify-between gap-1">
+                        <label class="text-[10px] font-mono font-bold text-amber-400 uppercase">Gemini API Key (tùy chọn)</label>
+                        <button id="btn-clear-ai-key" type="button" class="text-[9px] font-mono text-stone-400 hover:text-red-400">Xóa</button>
+                    </div>
+                    <input id="ai-api-key-input" type="password" placeholder="Dán AIza... để gọi trực tiếp (lưu máy này)" class="w-full bg-hud-card border border-hud-border rounded-sm px-2 py-1 text-[11px] font-mono text-amber-200 focus:outline-none focus:border-amber-500">
+                </div>
                 <button id="btn-ai-analyze" class="w-full py-2 rounded-sm bg-indigo-700 hover:bg-indigo-600 border border-indigo-400/50 text-white text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition">
                     <i data-lucide="scan-eye" class="w-4 h-4"></i> Phân tích sơ đồ hiện tại
                 </button>
@@ -1896,8 +1903,9 @@
             return `Tên chiến dịch: ${document.getElementById('campaign-name').value}. Tổng đối tượng: ${state.elements.length}. Thống kê đơn vị: ${JSON.stringify(counts)}`;
         }
         async function callGemini(prompt, includeImage = false) {
-            const apiKey = '';
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const localKey = (localStorage.getItem('tac_gemini_api_key_v1') || '').trim();
+            const apiKey = localKey || (typeof __GEMINI_API_KEY__ !== 'undefined' ? __GEMINI_API_KEY__ : '');
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
             const parts = [{ text: prompt }];
             if (includeImage) parts.push({ inlineData: { mimeType: 'image/png', data: getCompositeDataURL().split(',')[1] } });
             const res = await fetch(apiUrl, {
@@ -1953,6 +1961,19 @@
         document.getElementById('btn-ai-send').addEventListener('click', sendAIChat);
         document.getElementById('ai-chat-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendAIChat(); });
 
+        const aiKeyInput = document.getElementById('ai-api-key-input');
+        aiKeyInput.value = localStorage.getItem('tac_gemini_api_key_v1') || '';
+        aiKeyInput.addEventListener('input', (e) => {
+            const v = e.target.value.trim();
+            if (v) localStorage.setItem('tac_gemini_api_key_v1', v);
+            else localStorage.removeItem('tac_gemini_api_key_v1');
+        });
+        document.getElementById('btn-clear-ai-key').addEventListener('click', () => {
+            localStorage.removeItem('tac_gemini_api_key_v1');
+            aiKeyInput.value = '';
+            showToast('Đã xóa API Key khỏi trình duyệt');
+        });
+
         window.onload = async () => {
             getAccounts();
             applyMenuBackground();
@@ -1961,6 +1982,7 @@
             fitWorldToScreen();
             updateAuthUI();
             updateHistoryUI();
+            switchRightTab('ai');
             await initFirebase();
         };
     </script>
