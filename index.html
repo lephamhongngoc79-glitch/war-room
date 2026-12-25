@@ -448,18 +448,21 @@
                     </div>
                 </div>
 
+                <!-- Room Chat (replaces Voice Chat) -->
                 <div class="p-2.5 rounded-sm bg-hud-card border border-hud-border space-y-2">
-                    <h3 class="text-[10px] font-mono font-bold text-stone-400 uppercase">Đàm thoại Voice Chat</h3>
-                    <div class="flex gap-1.5">
-                        <button id="btn-toggle-mic" class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded border border-slate-600 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">
-                            <i id="mic-icon" data-lucide="mic-off" class="w-4 h-4 text-red-400"></i>
-                            <span id="mic-text">Bật Mic</span>
-                        </button>
-                        <button id="btn-toggle-speaker" class="p-2 rounded border border-slate-600 bg-slate-800 hover:bg-slate-700 text-slate-200" title="Bật/Tắt Loa">
-                            <i id="speaker-icon" data-lucide="volume-2" class="w-4 h-4"></i>
-                        </button>
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-[10px] font-mono font-bold text-stone-400 uppercase flex items-center gap-1.5">
+                            <i data-lucide="message-square" class="w-3.5 h-3.5 text-emerald-400"></i> Nhắn tin phòng
+                        </h3>
+                        <span id="chat-room-badge" class="text-[10px] font-mono text-stone-500">Chưa vào phòng</span>
                     </div>
-                    <p id="voice-hint" class="text-[10px] font-mono text-stone-500">Micro đang tắt.</p>
+                    <div id="room-chat-box" class="h-40 overflow-y-auto space-y-1.5 p-2 rounded-sm bg-hud-bg border border-hud-border text-xs">
+                        <div class="text-[10px] font-mono text-stone-500">Chưa có tin nhắn nào.</div>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <input id="room-chat-input" type="text" placeholder="Nhập tin nhắn..." class="flex-1 bg-hud-bg border border-hud-border rounded-sm px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+                        <button id="btn-room-chat-send" class="px-3 py-1.5 rounded-sm bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-mono font-bold">Gửi</button>
+                    </div>
                 </div>
 
                 <div class="p-2.5 rounded-sm bg-hud-card border border-hud-border space-y-2">
@@ -1774,8 +1777,9 @@
         document.getElementById('btn-open-ai').addEventListener('click', () => switchRightTab('ai'));
 
         // Firebase Room Sync
-        let db = null, auth = null, unsubRoom = null, unsubMembers = null;
+        let db = null, auth = null, unsubRoom = null, unsubMembers = null, unsubChat = null;
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'war-room-ea97e';
+        let localRoomMessages = [];
 
         async function initFirebase() {
             try {
@@ -1796,7 +1800,7 @@
         }
 
         function renderMembers(members = []) {
-            const list = members.length ? members : [{ id: state.userId, name: state.userName, speaking: state.isMicOn }];
+            const list = members.length ? members : [{ id: state.userId, name: state.userName, speaking: false }];
             document.getElementById('member-count').textContent = list.length;
             const accounts = getAccounts();
             document.getElementById('member-list').innerHTML = list.map(m => {
@@ -1804,9 +1808,9 @@
                 const targetIsSub = targetAcc?.role === 'subadmin';
                 const canKick = m.name !== ADMIN_NAME && m.id !== state.userId && (isAdmin() || (isSubAdmin() && hasPerm('kick') && !targetIsSub));
                 return `
-                <li class="flex items-center justify-between gap-1.5 p-2 rounded bg-hud-bg border border-hud-border ${m.speaking ? 'speaking-active' : ''}">
+                <li class="flex items-center justify-between gap-1.5 p-2 rounded bg-hud-bg border border-hud-border">
                     <div class="flex items-center gap-2 min-w-0">
-                        <span class="w-2 h-2 rounded-full ${m.speaking ? 'bg-amber-400' : 'bg-stone-500'}"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                         <span class="text-xs font-medium truncate">${m.name || 'Chỉ huy'}</span>
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
@@ -1826,6 +1830,71 @@
             });
         }
 
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderRoomChat(messages = []) {
+            const box = document.getElementById('room-chat-box');
+            if (!box) return;
+            if (!messages.length) {
+                box.innerHTML = '<div class="text-[10px] font-mono text-stone-500">Chưa có tin nhắn nào.</div>';
+                return;
+            }
+            const sorted = [...messages].sort((a, b) => (a.ts || 0) - (b.ts || 0)).slice(-80);
+            box.innerHTML = sorted.map(m => {
+                const isMe = m.senderId === state.userId;
+                const timeStr = m.ts ? new Date(m.ts).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
+                return `
+                    <div class="p-1.5 rounded-sm border ${isMe ? 'bg-emerald-950/40 border-emerald-800/50 ml-3' : 'bg-hud-card border-hud-border mr-3'}">
+                        <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+                            <span class="font-bold ${isMe ? 'text-emerald-300' : 'text-amber-300'} truncate">${escapeHtml(m.senderName || 'Chỉ huy')}</span>
+                            <span class="text-stone-500 shrink-0">${timeStr}</span>
+                        </div>
+                        <div class="text-stone-100 break-words mt-0.5">${escapeHtml(m.text)}</div>
+                    </div>
+                `;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        async function sendRoomChatMessage() {
+            const inp = document.getElementById('room-chat-input');
+            const text = inp.value.trim();
+            if (!text) return;
+            inp.value = '';
+
+            const msg = {
+                id: 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                senderId: state.userId,
+                senderName: state.userName || 'Chỉ huy',
+                text,
+                ts: Date.now()
+            };
+
+            if (db && state.roomId && auth?.currentUser) {
+                try {
+                    const chatRef = doc(db, 'artifacts', appId, 'public', 'data', `tac_room_${state.roomId}_chat`, msg.id);
+                    await setDoc(chatRef, msg);
+                    return;
+                } catch (e) {
+                    console.warn('Chat sync fallback:', e);
+                }
+            }
+
+            localRoomMessages.push(msg);
+            renderRoomChat(localRoomMessages);
+        }
+
+        document.getElementById('btn-room-chat-send').addEventListener('click', sendRoomChatMessage);
+        document.getElementById('room-chat-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') sendRoomChatMessage();
+        });
+
         async function syncRoomElements() {
             if (!db || !state.roomId || !auth?.currentUser) return;
             try {
@@ -1840,6 +1909,10 @@
             state.roomId = clean;
             document.getElementById('room-id-input').value = clean;
             document.getElementById('sync-label').textContent = `Phòng: ${clean}`;
+            const badge = document.getElementById('chat-room-badge');
+            if (badge) { badge.textContent = clean; badge.className = 'text-[10px] font-mono text-emerald-400'; }
+            localRoomMessages = [];
+            renderRoomChat(localRoomMessages);
             if (db && auth?.currentUser) {
                 if (unsubRoom) unsubRoom();
                 const ref = doc(db, 'artifacts', appId, 'public', 'data', 'tac_rooms', clean);
@@ -1854,9 +1927,13 @@
                     }
                 });
                 const memRef = doc(db, 'artifacts', appId, 'public', 'data', `tac_room_${clean}_mem`, state.userId);
-                await setDoc(memRef, { id: state.userId, name: state.userName, speaking: state.isMicOn, ts: Date.now() });
+                await setDoc(memRef, { id: state.userId, name: state.userName, speaking: false, ts: Date.now() });
                 if (unsubMembers) unsubMembers();
                 unsubMembers = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', `tac_room_${clean}_mem`), (snap) => renderMembers(snap.docs.map(d => d.data())));
+                if (unsubChat) unsubChat();
+                unsubChat = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', `tac_room_${clean}_chat`), (snap) => {
+                    renderRoomChat(snap.docs.map(d => d.data()));
+                }, (err) => console.warn('Chat snapshot error:', err));
             }
             showToast(`Đã tham gia phòng ${clean}`);
         }
@@ -1872,34 +1949,9 @@
         });
         document.getElementById('player-name').addEventListener('input', (e) => { state.userName = e.target.value.trim() || 'Chỉ huy'; renderMembers(); });
 
-        // Voice Chat
-        let localStream = null;
-        document.getElementById('btn-toggle-mic').addEventListener('click', async () => {
-            const btn = document.getElementById('btn-toggle-mic'), text = document.getElementById('mic-text'), icon = document.getElementById('mic-icon'), hint = document.getElementById('voice-hint');
-            if (!state.isMicOn) {
-                try {
-                    localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                    state.isMicOn = true;
-                    btn.className = 'flex-1 flex items-center justify-center gap-1.5 py-2 rounded border border-emerald-500 bg-emerald-500/20 text-xs font-semibold text-emerald-400 transition';
-                    text.textContent = 'Đang nói (Tắt)'; icon.setAttribute('data-lucide', 'mic'); icon.setAttribute('class', 'w-4 h-4 text-emerald-400');
-                    hint.textContent = 'Micro đang bật.'; showToast('Đã bật Microphone');
-                } catch { hint.textContent = 'Không thể truy cập Micro.'; showToast('Không có quyền Microphone', true); }
-            } else {
-                if (localStream) localStream.getTracks().forEach(t => t.stop());
-                state.isMicOn = false;
-                btn.className = 'flex-1 flex items-center justify-center gap-1.5 py-2 rounded border border-slate-600 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition';
-                text.textContent = 'Bật Mic'; icon.setAttribute('data-lucide', 'mic-off'); icon.setAttribute('class', 'w-4 h-4 text-red-400');
-                hint.textContent = 'Đã tắt Microphone.';
-            }
-            lucide.createIcons(); renderMembers();
-        });
-        document.getElementById('btn-toggle-speaker').addEventListener('click', () => {
-            state.isSpeakerOn = !state.isSpeakerOn;
-            document.getElementById('speaker-icon').setAttribute('data-lucide', state.isSpeakerOn ? 'volume-2' : 'volume-x');
-            lucide.createIcons();
-        });
-
         // AI Advisor
+        const DEFAULT_AI_PROXY_URL = "https://asia-southeast1-war-room-ea97e.cloudfunctions.net/aiAdvisor";
+
         function appendAIMessage(role, htmlText) {
             const box = document.getElementById('ai-chat-box');
             const div = document.createElement('div');
@@ -1972,7 +2024,7 @@
         }
 
         async function callGemini(prompt, includeImage = false) {
-            const proxyUrl = (localStorage.getItem('tac_gemini_proxy_url_v1') || '').trim();
+            const proxyUrl = (localStorage.getItem('tac_gemini_proxy_url_v1') || DEFAULT_AI_PROXY_URL).trim();
             const localKey = (localStorage.getItem('tac_gemini_api_key_v1') || '').trim();
             const apiKey = localKey || (typeof __GEMINI_API_KEY__ !== 'undefined' ? __GEMINI_API_KEY__ : '');
             const imageBase64 = includeImage ? getCompositeDataURL().split(',')[1] : null;
