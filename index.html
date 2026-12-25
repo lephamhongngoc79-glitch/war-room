@@ -138,13 +138,27 @@
             <!-- FLOATING BOTTOM QUICK DOCK -->
             <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-deck-panel/95 border border-deck-line shadow-xl max-w-[96vw] overflow-x-auto tactical-scroll">
                 <button data-tool="select" class="tool-btn px-2.5 py-1.5 rounded-sm bg-red-800 text-white font-mono text-[11px] font-bold shrink-0">CHỌN</button>
+                <button data-tool="freehand" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">BÚT VẼ</button>
+                <button data-tool="line" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">ĐƯỜNG THẲNG</button>
+                <button data-tool="triangle" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">TAM GIÁC</button>
+                <button data-tool="circle" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">TRÒN</button>
+                <button data-tool="rect" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">CHỮ NHẬT</button>
                 <button data-tool="arrow" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">MŨI TÊN</button>
-                <button data-tool="line" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">TUYẾN</button>
                 <button data-tool="zone" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">VÙNG</button>
                 <button data-tool="marker" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">MỤC TIÊU</button>
+                <label class="flex items-center gap-1 px-1.5 py-1 rounded-sm bg-deck-bg border border-deck-line font-mono text-[10px] text-stone-300 shrink-0" title="Màu nét vẽ">
+                    <span>MÀU</span>
+                    <input id="draw-color-picker" type="color" value="#38bdf8" class="w-5 h-5 bg-transparent border-0 cursor-pointer p-0">
+                </label>
+                <select id="stroke-width-select" class="bg-deck-bg border border-deck-line rounded-sm px-1.5 py-1 font-mono text-[10px] text-stone-200 shrink-0" title="Độ dày nét vẽ">
+                    <option value="2">2PX</option>
+                    <option value="3.5" selected>3.5PX</option>
+                    <option value="6">6PX</option>
+                    <option value="9">9PX</option>
+                </select>
                 <div class="w-px h-5 bg-deck-line mx-0.5 shrink-0"></div>
-                <button id="btn-undo" class="px-2 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 font-mono text-[11px] text-stone-200 shrink-0" title="Hoàn tác">↶</button>
-                <button id="btn-redo" class="px-2 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 font-mono text-[11px] text-stone-200 shrink-0" title="Làm lại">↷</button>
+                <button id="btn-undo" class="px-2 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 font-mono text-[11px] text-stone-200 shrink-0" title="Hoàn tác (Ctrl+Z)">↶</button>
+                <button id="btn-redo" class="px-2 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 font-mono text-[11px] text-stone-200 shrink-0" title="Làm lại (Ctrl+Y)">↷</button>
                 <button id="btn-delete-selected" class="px-2 py-1.5 rounded-sm bg-red-950 hover:bg-red-900 border border-red-700/60 font-mono text-[11px] text-red-200 shrink-0" title="Xóa mục chọn">XÓA</button>
                 <button id="btn-reset-view" class="px-2 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 font-mono text-[11px] text-amber-300 shrink-0">TÂM</button>
             </div>
@@ -292,6 +306,39 @@
                     </label>
                     <button id="btn-clear-bg" class="px-2.5 py-1 rounded-sm bg-stone-800 hover:bg-stone-700 text-amber-300 font-bold">XÓA NỀN</button>
                 </div>
+            </div>
+
+            <div class="p-3 rounded-sm bg-deck-card border border-deck-line space-y-2">
+                <div class="font-bold text-emerald-300 uppercase text-[11px]">2b. Add ảnh bản đồ (Chỉ huy chính)</div>
+                <input id="map-overlay-input" type="file" accept="image/*" class="w-full text-[11px] text-stone-300 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-sm file:border-0 file:bg-emerald-800 file:text-white file:font-bold hover:file:bg-emerald-700">
+                <div class="grid grid-cols-2 gap-2 pt-1 text-[11px] text-stone-300">
+                    <label class="flex items-center justify-between gap-1">
+                        <span>Tỷ lệ:</span>
+                        <input id="map-overlay-scale" type="range" min="0.25" max="3" step="0.05" value="1" class="accent-emerald-500 w-24">
+                    </label>
+                    <label class="flex items-center justify-between gap-1">
+                        <span>Độ mờ:</span>
+                        <input id="map-overlay-opacity" type="range" min="0.15" max="1" step="0.05" value="0.85" class="accent-emerald-500 w-24">
+                    </label>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                    <button type="button" id="btn-center-map-overlay" class="px-2.5 py-1 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line text-emerald-300 text-[10px] font-bold">ĐƯA VỀ TÂM</button>
+                    <button type="button" id="btn-clear-map-overlay" class="px-2.5 py-1 rounded-sm bg-stone-800 hover:bg-stone-700 text-red-300 text-[10px] font-bold">XÓA ẢNH BẢN ĐỒ</button>
+                </div>
+            </div>
+
+            <div class="p-3 rounded-sm bg-deck-card border border-deck-line space-y-2">
+                <div class="font-bold text-amber-300 uppercase text-[11px]">3. Hình nền đằng sau Menu (Cổng, Drawer, Bảng C2)</div>
+                <input id="menu-bg-input" type="file" accept="image/*" class="w-full text-[11px] text-stone-300 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-sm file:border-0 file:bg-amber-700 file:text-white file:font-bold hover:file:bg-amber-600">
+                <div class="grid grid-cols-3 gap-1.5">
+                    <button type="button" data-menu-preset="grid" class="px-2 py-1 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line text-[10px] text-sky-300">Mẫu Lưới C2</button>
+                    <button type="button" data-menu-preset="topo" class="px-2 py-1 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line text-[10px] text-emerald-300">Mẫu Địa Hình</button>
+                    <button type="button" id="btn-clear-menu-bg" class="px-2 py-1 rounded-sm bg-stone-800 hover:bg-stone-700 text-[10px] text-red-300 font-bold">Xóa Nền Menu</button>
+                </div>
+                <label class="flex items-center justify-between gap-2 text-[11px] text-stone-300 pt-1">
+                    <span>Độ phủ lớp nền menu:</span>
+                    <input id="menu-bg-opacity-range" type="range" min="0.08" max="0.65" step="0.03" value="0.24" class="accent-amber-500">
+                </label>
             </div>
 
             <button id="btn-save-settings" class="w-full py-2 rounded-sm bg-amber-700 hover:bg-amber-600 text-white font-extrabold">LƯU CÀI ĐẶT</button>
@@ -449,6 +496,8 @@
         const state = {
             faction: 'friendly',
             tool: 'select',
+            drawColor: null,
+            strokeWidth: 3.5,
             unitType: null,
             zoom: 1,
             panX: 0,
@@ -476,12 +525,26 @@
                 url: null,
                 opacity: 0.35
             },
+            menuBg: {
+                url: null,
+                opacity: 0.24
+            },
+            mapOverlay: {
+                url: null,
+                x: -600,
+                y: -360,
+                w: 1200,
+                h: 720,
+                scale: 1,
+                opacity: 0.85
+            },
             accounts: [
                 { username: 'chỉ huy chính', role: 'host' }
             ],
             messages: []
         };
         let bgImageObj = null;
+        let mapOverlayImg = null;
         let authTab = 'login';
         let isDragging = false;
         let dragMode = null;
@@ -911,7 +974,7 @@
         }
 
         function drawElement(el) {
-            const color = FACTION_META[el.faction]?.color || '#38bdf8';
+            const color = el.color || FACTION_META[el.faction]?.color || '#38bdf8';
             ctx.save();
             const isSel = el.id === state.selectedId;
 
@@ -924,9 +987,20 @@
                     ctx.setLineDash([4, 3]);
                     ctx.strokeRect(-26, -26, 52, 52);
                 }
+            } else if (el.type === 'freehand' && Array.isArray(el.points) && el.points.length > 1) {
+                ctx.strokeStyle = color;
+                ctx.lineWidth = (el.width || state.strokeWidth || 3.5) + (isSel ? 1.5 : 0);
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                ctx.moveTo(el.points[0].x, el.points[0].y);
+                for (let i = 1; i < el.points.length; i++) {
+                    ctx.lineTo(el.points[i].x, el.points[i].y);
+                }
+                ctx.stroke();
             } else if (el.type === 'arrow' || el.type === 'line') {
                 ctx.strokeStyle = color;
-                ctx.lineWidth = isSel ? 5 : 3.5;
+                ctx.lineWidth = (el.width || state.strokeWidth || 3.5) + (isSel ? 1.5 : 0);
                 ctx.beginPath();
                 ctx.moveTo(el.x1, el.y1);
                 ctx.lineTo(el.x2, el.y2);
@@ -942,15 +1016,40 @@
                     ctx.closePath();
                     ctx.fill();
                 }
-            } else if (el.type === 'zone') {
+            } else if (el.type === 'rect' || el.type === 'zone') {
                 const x = Math.min(el.x1, el.x2), y = Math.min(el.y1, el.y2);
                 const w = Math.abs(el.x2 - el.x1), h = Math.abs(el.y2 - el.y1);
-                ctx.fillStyle = color + '22';
+                ctx.fillStyle = color + (el.type === 'zone' ? '22' : '12');
                 ctx.strokeStyle = color;
-                ctx.setLineDash([7, 5]);
-                ctx.lineWidth = 2.5;
+                if (el.type === 'zone') ctx.setLineDash([7, 5]);
+                ctx.lineWidth = (el.width || state.strokeWidth || 2.5) + (isSel ? 1.5 : 0);
                 ctx.fillRect(x, y, w, h);
                 ctx.strokeRect(x, y, w, h);
+            } else if (el.type === 'circle') {
+                const rx = Math.abs(el.x2 - el.x1);
+                const ry = Math.abs(el.y2 - el.y1);
+                const r = Math.max(4, Math.hypot(rx, ry) * 0.7);
+                ctx.fillStyle = color + '14';
+                ctx.strokeStyle = color;
+                ctx.lineWidth = (el.width || state.strokeWidth || 3) + (isSel ? 1.5 : 0);
+                ctx.beginPath();
+                ctx.arc(el.x1, el.y1, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            } else if (el.type === 'triangle') {
+                const topX = (el.x1 + el.x2) / 2;
+                const topY = Math.min(el.y1, el.y2);
+                const baseY = Math.max(el.y1, el.y2);
+                ctx.fillStyle = color + '16';
+                ctx.strokeStyle = color;
+                ctx.lineWidth = (el.width || state.strokeWidth || 3) + (isSel ? 1.5 : 0);
+                ctx.beginPath();
+                ctx.moveTo(topX, topY);
+                ctx.lineTo(el.x2, baseY);
+                ctx.lineTo(el.x1, baseY);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
             } else if (el.type === 'marker') {
                 ctx.translate(el.x, el.y);
                 ctx.strokeStyle = color;
@@ -983,6 +1082,18 @@
             } else if (!state.bgMedia.type) {
                 ctx.fillStyle = '#0d1215';
                 ctx.fillRect(left, top, right - left, bottom - top);
+            }
+
+            if (state.mapOverlay.url && mapOverlayImg) {
+                ctx.save();
+                ctx.globalAlpha = state.mapOverlay.opacity;
+                const ow = state.mapOverlay.w * state.mapOverlay.scale;
+                const oh = state.mapOverlay.h * state.mapOverlay.scale;
+                ctx.drawImage(mapOverlayImg, state.mapOverlay.x, state.mapOverlay.y, ow, oh);
+                ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+                ctx.lineWidth = 2 / state.zoom;
+                ctx.strokeRect(state.mapOverlay.x, state.mapOverlay.y, ow, oh);
+                ctx.restore();
             }
 
             const startX = Math.floor(left / GRID_STEP) * GRID_STEP;
@@ -1246,7 +1357,11 @@
 
             isDragging = true;
             dragMode = 'draw';
-            draftEl = { id: 'd_' + Date.now(), type: state.tool, faction: state.faction, x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y };
+            if (state.tool === 'freehand') {
+                draftEl = { id: 'f_' + Date.now(), type: 'freehand', faction: state.faction, color: state.drawColor, width: state.strokeWidth, points: [{ x: pt.x, y: pt.y }] };
+            } else {
+                draftEl = { id: 'd_' + Date.now(), type: state.tool, faction: state.faction, color: state.drawColor, width: state.strokeWidth, x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y };
+            }
         });
 
         window.addEventListener('mousemove', (e) => {
@@ -1268,8 +1383,12 @@
                     draw();
                 }
             } else if (dragMode === 'draw' && draftEl) {
-                draftEl.x2 = pt.x;
-                draftEl.y2 = pt.y;
+                if (draftEl.type === 'freehand') {
+                    draftEl.points.push({ x: pt.x, y: pt.y });
+                } else {
+                    draftEl.x2 = pt.x;
+                    draftEl.y2 = pt.y;
+                }
                 draw();
             }
         });
@@ -1294,48 +1413,26 @@
             state.zoom = Math.min(4, Math.max(0.05, state.zoom * factor));
             draw();
         }, { passive: false });
-
-        // UI wiring
-        document.getElementById('btn-top-menu').addEventListener('click', () => {
-            document.getElementById('quick-drawer').classList.toggle('hidden');
-        });
-        document.getElementById('btn-close-drawer').addEventListener('click', () => {
-            document.getElementById('quick-drawer').classList.add('hidden');
-        });
-        document.getElementById('btn-open-gate').addEventListener('click', () => {
-            document.getElementById('gate-modal').classList.remove('hidden');
-            refreshCloudRoomsMenu();
-        });
-        document.getElementById('btn-refresh-cloud-rooms').addEventListener('click', refreshCloudRoomsMenu);
-        document.getElementById('btn-toggle-panel').addEventListener('click', () => {
-            document.getElementById('right-panel').classList.toggle('hidden');
-            resizeCanvas();
-        });
-
-        document.querySelectorAll('[data-drawer-action]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const act = btn.dataset.drawerAction;
-                document.getElementById('quick-drawer').classList.add('hidden');
-                if (act === 'gate') document.getElementById('gate-modal').classList.remove('hidden');
-                else if (act === 'settings') {
-                    if (!isHost()) { toast('Chỉ Chỉ huy chính mới được mở Setting.'); return; }
-                    syncSettingsModalFromState();
-                    document.getElementById('settings-modal').classList.remove('hidden');
-                }
-                else if (act === 'tool-select') state.tool = 'select';
-                else if (act === 'tool-arrow') state.tool = 'arrow';
-                else if (act === 'tool-zone') state.tool = 'zone';
-                else if (act === 'ai-scan') document.getElementById('btn-ai-scan').click();
-                else if (act === 'export-png') {
-                    const fullCanvas = buildFullMapExportCanvas();
-                    const a = document.createElement('a');
-                    a.download = `war-room-${state.roomId || 'local'}.png`;
-                    a.href = fullCanvas.toDataURL('image/png');
-                    a.click();
-                } else if (act === 'export-pdf') exportMapAsPdfOrPrint();
-                else if (act === 'save-cloud') savePlanToCloud();
-                else if (act === 'load-cloud') loadPlanFromCloud();
+        function setActiveTool(toolName) {
+            state.tool = toolName;
+            state.unitType = null;
+            document.getElementById('deploy-status').textContent = 'Chọn để đặt';
+            document.querySelectorAll('.tool-btn').forEach(b => {
+                const active = b.dataset.tool === toolName;
+                b.className = `tool-btn px-2.5 py-1.5 rounded-sm font-mono text-[11px] shrink-0 ${active ? 'bg-red-800 text-white font-bold' : 'bg-deck-card hover:bg-stone-800 text-stone-200'}`;
             });
+        }
+
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+            btn.addEventListener('click', () => setActiveTool(btn.dataset.tool));
+        });
+
+        document.getElementById('draw-color-picker').addEventListener('input', (e) => {
+            state.drawColor = e.target.value;
+        });
+
+        document.getElementById('stroke-width-select').addEventListener('change', (e) => {
+            state.strokeWidth = parseFloat(e.target.value) || 3.5;
         });
 
         document.getElementById('btn-export-pdf').addEventListener('click', exportMapAsPdfOrPrint);
@@ -1463,41 +1560,113 @@
             syncSettingsModalFromState();
             document.getElementById('settings-modal').classList.remove('hidden');
         });
+
         document.getElementById('btn-close-settings').addEventListener('click', () => {
             document.getElementById('settings-modal').classList.add('hidden');
         });
 
-        document.getElementById('bg-media-input').addEventListener('change', (e) => {
+        function triggerUndo() {
+            if (!canDeputyDelete() || state.historyIdx <= 0) return;
+            state.historyIdx--;
+            state.elements = JSON.parse(JSON.stringify(state.history[state.historyIdx]));
+            saveRoomSnapshot();
+            draw();
+            toast('Đã hoàn tác (Undo).');
+        }
+
+        function triggerRedo() {
+            if (!canDeputyDelete() || state.historyIdx >= state.history.length - 1) return;
+            state.historyIdx++;
+            state.elements = JSON.parse(JSON.stringify(state.history[state.historyIdx]));
+            saveRoomSnapshot();
+            draw();
+            toast('Đã làm lại (Redo).');
+        }
+
+        document.getElementById('btn-undo').addEventListener('click', triggerUndo);
+        document.getElementById('btn-redo').addEventListener('click', triggerRedo);
+
+        window.addEventListener('keydown', (e) => {
+            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+                e.preventDefault();
+                if (e.shiftKey) triggerRedo();
+                else triggerUndo();
+            } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+                e.preventDefault();
+                triggerRedo();
+            }
+        });
+        // Host-only Setting Modal logic
+        function syncSettingsModalFromState() {
+            document.getElementById('perm-deploy').checked = Boolean(state.deputyPerms.deploy);
+            document.getElementById('perm-draw').checked = Boolean(state.deputyPerms.draw);
+            document.getElementById('perm-delete').checked = Boolean(state.deputyPerms.delete);
+            document.getElementById('perm-chat').checked = Boolean(state.deputyPerms.chat);
+            document.getElementById('bg-opacity-range').value = state.bgMedia.opacity;
+            document.getElementById('menu-bg-opacity-range').value = state.menuBg.opacity;
+        }
+
+        function applyMenuBackgroundUI() {
+            const targets = [
+                document.querySelector('#gate-modal > div'),
+                document.getElementById('quick-drawer'),
+                document.getElementById('right-panel')
+            ];
+            const alpha = state.menuBg.opacity;
+            targets.forEach((el) => {
+                if (!el) return;
+                if (state.menuBg.url) {
+                    el.style.backgroundImage = `linear-gradient(rgba(10, 14, 18, ${Math.min(0.92, 1 - alpha * 0.65)}), rgba(10, 14, 18, ${Math.min(0.94, 1 - alpha * 0.55)})), url("${state.menuBg.url}")`;
+                    el.style.backgroundSize = 'cover';
+                    el.style.backgroundPosition = 'center';
+                } else {
+                    el.style.backgroundImage = '';
+                    el.style.backgroundSize = '';
+                    el.style.backgroundPosition = '';
+                }
+            });
+        }
+
+        function makePresetMenuBg(type) {
+            const svg = type === 'topo'
+                ? `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320"><rect width="320" height="320" fill="#0d1316"/><path d="M0 70 Q80 20 160 70 T320 70" fill="none" stroke="#4d7c0f" stroke-opacity="0.45" stroke-width="2"/><path d="M0 160 Q90 110 180 160 T320 160" fill="none" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="2"/><path d="M0 250 Q70 200 160 250 T320 250" fill="none" stroke="#d97706" stroke-opacity="0.35" stroke-width="2"/></svg>`
+                : `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><rect width="240" height="240" fill="#0b0f13"/><path d="M40 0V240M80 0V240M120 0V240M160 0V240M200 0V240M0 40H240M0 80H240M0 120H240M0 160H240M0 200H240" stroke="#dc2626" stroke-opacity="0.16" stroke-width="1"/></svg>`;
+            return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+        }
+
+        document.getElementById('menu-bg-input').addEventListener('change', (e) => {
             if (!isHost()) return;
             const file = e.target.files?.[0];
             if (!file) return;
-            if (state.bgMedia.url) URL.revokeObjectURL(state.bgMedia.url);
-            const url = URL.createObjectURL(file);
-            if (file.type.startsWith('video/')) {
-                bgImageObj = null;
-                state.bgMedia.type = 'video';
-                state.bgMedia.url = url;
-                applyBackgroundVideoUI();
-                draw();
-                toast('Đã nạp video nền từ máy.');
-            } else if (file.type.startsWith('image/')) {
-                const img = new Image();
-                img.onload = () => {
-                    bgImageObj = img;
-                    state.bgMedia.type = 'image';
-                    state.bgMedia.url = url;
-                    applyBackgroundVideoUI();
-                    draw();
-                    toast('Đã nạp ảnh nền từ máy.');
-                };
-                img.src = url;
-            }
+            if (state.menuBg.url && state.menuBg.url.startsWith('blob:')) URL.revokeObjectURL(state.menuBg.url);
+            state.menuBg.url = URL.createObjectURL(file);
+            applyMenuBackgroundUI();
+            toast('Đã áp dụng hình nền cho Menu.');
         });
 
-        document.getElementById('bg-opacity-range').addEventListener('input', (e) => {
-            state.bgMedia.opacity = parseFloat(e.target.value) || 0.35;
-            applyBackgroundVideoUI();
-            draw();
+        document.querySelectorAll('[data-menu-preset]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (!isHost()) return;
+                if (state.menuBg.url && state.menuBg.url.startsWith('blob:')) URL.revokeObjectURL(state.menuBg.url);
+                state.menuBg.url = makePresetMenuBg(btn.dataset.menuPreset);
+                applyMenuBackgroundUI();
+                toast('Đã áp dụng mẫu nền Menu.');
+            });
+        });
+
+        document.getElementById('menu-bg-opacity-range').addEventListener('input', (e) => {
+            state.menuBg.opacity = parseFloat(e.target.value) || 0.24;
+            applyMenuBackgroundUI();
+        });
+
+        document.getElementById('btn-clear-menu-bg').addEventListener('click', () => {
+            if (!isHost()) return;
+            if (state.menuBg.url && state.menuBg.url.startsWith('blob:')) URL.revokeObjectURL(state.menuBg.url);
+            state.menuBg.url = null;
+            document.getElementById('menu-bg-input').value = '';
+            applyMenuBackgroundUI();
+            toast('Đã xóa hình nền Menu.');
         });
 
         document.getElementById('btn-clear-bg').addEventListener('click', () => {
@@ -1512,6 +1681,141 @@
             toast('Đã xóa nền tùy chỉnh.');
         });
 
+        // Host-only background image/video & map overlay upload
+        document.getElementById('bg-media-input').addEventListener('change', (e) => {
+            if (!isHost()) { toast('Chỉ Chỉ huy chính mới được đổi nền.'); return; }
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (state.bgMedia.url && state.bgMedia.url.startsWith('blob:')) URL.revokeObjectURL(state.bgMedia.url);
+            const url = URL.createObjectURL(file);
+            if (file.type.startsWith('video/')) {
+                state.bgMedia = { type: 'video', url, opacity: state.bgMedia.opacity };
+                bgImageObj = null;
+                applyBackgroundVideoUI();
+                draw();
+                toast('Đã áp dụng video nền.');
+            } else {
+                const img = new Image();
+                img.onload = () => {
+                    bgImageObj = img;
+                    state.bgMedia = { type: 'image', url, opacity: state.bgMedia.opacity };
+                    applyBackgroundVideoUI();
+                    draw();
+                    toast('Đã áp dụng ảnh nền.');
+                };
+                img.src = url;
+            }
+        });
+
+        document.getElementById('map-overlay-input').addEventListener('change', (e) => {
+            if (!isHost()) { toast('Chỉ Chỉ huy chính mới được thêm ảnh bản đồ.'); return; }
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (state.mapOverlay.url && state.mapOverlay.url.startsWith('blob:')) URL.revokeObjectURL(state.mapOverlay.url);
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                mapOverlayImg = img;
+                const ratio = img.naturalHeight / Math.max(1, img.naturalWidth);
+                const baseW = 1200;
+                const baseH = Math.round(baseW * ratio);
+                state.mapOverlay = {
+                    ...state.mapOverlay,
+                    url,
+                    w: baseW,
+                    h: baseH,
+                    x: -baseW / 2,
+                    y: -baseH / 2
+                };
+                draw();
+                toast('Đã thêm ảnh bản đồ lên sơ đồ.');
+            };
+            img.src = url;
+        });
+
+        document.getElementById('map-overlay-scale').addEventListener('input', (e) => {
+            if (!isHost()) return;
+            state.mapOverlay.scale = parseFloat(e.target.value) || 1;
+            draw();
+        });
+
+        document.getElementById('map-overlay-opacity').addEventListener('input', (e) => {
+            if (!isHost()) return;
+            state.mapOverlay.opacity = parseFloat(e.target.value) || 0.85;
+            draw();
+        });
+
+        document.getElementById('btn-center-map-overlay').addEventListener('click', () => {
+            if (!isHost() || !mapOverlayImg) return;
+            const ow = state.mapOverlay.w * state.mapOverlay.scale;
+            const oh = state.mapOverlay.h * state.mapOverlay.scale;
+            state.mapOverlay.x = -ow / 2;
+            state.mapOverlay.y = -oh / 2;
+            draw();
+            toast('Đã đưa ảnh bản đồ về tâm (0, 0).');
+        });
+
+        document.getElementById('btn-clear-map-overlay').addEventListener('click', () => {
+            if (!isHost()) return;
+            if (state.mapOverlay.url && state.mapOverlay.url.startsWith('blob:')) URL.revokeObjectURL(state.mapOverlay.url);
+            state.mapOverlay.url = null;
+            mapOverlayImg = null;
+            document.getElementById('map-overlay-input').value = '';
+            draw();
+            toast('Đã xóa ảnh bản đồ.');
+        });
+
+        // Topbar, Drawer & Panel controls
+        document.getElementById('btn-top-menu').addEventListener('click', () => {
+            document.getElementById('quick-drawer').classList.toggle('hidden');
+        });
+        document.getElementById('btn-close-drawer').addEventListener('click', () => {
+            document.getElementById('quick-drawer').classList.add('hidden');
+        });
+        document.getElementById('btn-open-gate').addEventListener('click', () => {
+            document.getElementById('gate-modal').classList.remove('hidden');
+            if (isHost()) refreshCloudRoomsMenu();
+        });
+        document.getElementById('btn-toggle-panel').addEventListener('click', () => {
+            document.getElementById('right-panel').classList.toggle('hidden');
+            resizeCanvas();
+        });
+        document.getElementById('btn-refresh-cloud-rooms').addEventListener('click', refreshCloudRoomsMenu);
+
+        document.querySelectorAll('[data-drawer-action]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const act = btn.dataset.drawerAction;
+                document.getElementById('quick-drawer').classList.add('hidden');
+                if (act === 'gate') {
+                    document.getElementById('gate-modal').classList.remove('hidden');
+                    if (isHost()) refreshCloudRoomsMenu();
+                } else if (act === 'tool-select') {
+                    setActiveTool('select');
+                } else if (act === 'tool-arrow') {
+                    setActiveTool('arrow');
+                } else if (act === 'ai-scan') {
+                    document.getElementById('ai-output').textContent = analyzeOfflineTactics('scan');
+                } else if (act === 'settings') {
+                    if (!isHost()) { toast('Chỉ Chỉ huy chính mới được vào Setting.'); return; }
+                    syncSettingsModalFromState();
+                    document.getElementById('settings-modal').classList.remove('hidden');
+                } else if (act === 'export-png') {
+                    const out = buildFullMapExportCanvas();
+                    const a = document.createElement('a');
+                    a.href = out.toDataURL('image/png');
+                    a.download = `war-room-${state.roomId || 'local'}.png`;
+                    a.click();
+                    toast('Đã xuất PNG toàn bộ bản đồ.');
+                } else if (act === 'export-pdf') {
+                    exportMapAsPdfOrPrint();
+                } else if (act === 'save-cloud') {
+                    savePlanToCloud();
+                } else if (act === 'load-cloud') {
+                    loadPlanFromCloud();
+                }
+            });
+        });
+
         document.getElementById('btn-save-settings').addEventListener('click', () => {
             if (!isHost()) return;
             state.deputyPerms = {
@@ -1521,7 +1825,9 @@
                 chat: document.getElementById('perm-chat').checked
             };
             state.bgMedia.opacity = parseFloat(document.getElementById('bg-opacity-range').value) || 0.35;
+            state.menuBg.opacity = parseFloat(document.getElementById('menu-bg-opacity-range').value) || 0.24;
             applyBackgroundVideoUI();
+            applyMenuBackgroundUI();
             saveRoomSnapshot();
             document.getElementById('settings-modal').classList.add('hidden');
             draw();
