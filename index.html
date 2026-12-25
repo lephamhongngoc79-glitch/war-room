@@ -741,6 +741,7 @@
         const state = {
             faction: 'friendly',
             tool: 'select',
+            selectedUnitType: null,
             drawColor: '#3b82f6',
             strokeWidth: 3,
             dashed: false,
@@ -1493,37 +1494,38 @@
         // Units Palette
         document.querySelectorAll('.unit-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                const u = UNITS[btn.dataset.unit];
-                const f = FACTIONS[state.faction];
-                const center = screenToWorld(canvas.width / 2, canvas.height / 2);
-                state.elements.push({
-                    id: 'u-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                    type: 'unit', unitType: btn.dataset.unit, emoji: u.emoji, label: u.label,
-                    faction: state.faction, color: f.color,
-                    x: Math.max(40, Math.min(WORLD_W - 40, center.x + (Math.random() - 0.5) * 80)),
-                    y: Math.max(40, Math.min(WORLD_H - 40, center.y + (Math.random() - 0.5) * 80))
+                const unitType = btn.dataset.unit;
+                const u = UNITS[unitType];
+                if (!u) return;
+
+                // Đánh dấu đơn vị đang chọn và bật chế độ đặt trực tiếp lên bản đồ
+                state.selectedUnitType = unitType;
+                document.querySelectorAll('.unit-btn').forEach(b => {
+                    b.classList.toggle('border-emerald-500', b.dataset.unit === unitType);
+                    b.classList.toggle('bg-emerald-500/15', b.dataset.unit === unitType);
                 });
-                pushHistory(); render(); setTool('select');
+                setTool('place-unit');
+                showToast(`Đã chọn ${u.label} (${FACTIONS[state.faction].name}). Bấm lên bản đồ để đặt.`);
             });
         });
 
-        // Background Map Image Upload (Preserve Ratio & Original Size)
-        function updateBgControlsUI() {
-            const controls = document.getElementById('bg-mode-controls');
-            const removeBtn = document.getElementById('btn-remove-bg');
-            const dimLabel = document.getElementById('bg-dimensions-label');
-            const btnContain = document.getElementById('btn-bg-contain');
-            const btnOrig = document.getElementById('btn-bg-original');
-            if (!state.bgImage) { controls.classList.add('hidden'); removeBtn.classList.add('hidden'); return; }
-            controls.classList.remove('hidden'); removeBtn.classList.remove('hidden');
-            dimLabel.textContent = `${state.bgImage.naturalWidth}×${state.bgImage.naturalHeight}`;
-            if (state.bgFitMode === 'original') {
-                btnOrig.className = 'py-1 px-1.5 rounded border border-emerald-500 bg-emerald-500/20 text-emerald-400 text-[10px] font-semibold transition';
-                btnContain.className = 'py-1 px-1.5 rounded border border-hud-border bg-hud-bg text-slate-400 text-[10px] font-semibold transition';
-            } else {
-                btnContain.className = 'py-1 px-1.5 rounded border border-emerald-500 bg-emerald-500/20 text-emerald-400 text-[10px] font-semibold transition';
-                btnOrig.className = 'py-1 px-1.5 rounded border border-hud-border bg-hud-bg text-slate-400 text-[10px] font-semibold transition';
-            }
+        function placeUnitAt(unitType, wx, wy) {
+            const u = UNITS[unitType];
+            if (!u) return;
+            const f = FACTIONS[state.faction];
+            state.elements.push({
+                id: 'u-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                type: 'unit',
+                unitType,
+                emoji: u.emoji,
+                label: u.label,
+                faction: state.faction,
+                color: f.color,
+                x: Math.max(40, Math.min(WORLD_W - 40, wx)),
+                y: Math.max(40, Math.min(WORLD_H - 40, wy))
+            });
+            pushHistory();
+            render();
         }
         document.getElementById('btn-bg-contain').addEventListener('click', () => { state.bgFitMode = 'contain'; updateBgControlsUI(); render(); });
         document.getElementById('btn-bg-original').addEventListener('click', () => { state.bgFitMode = 'original'; updateBgControlsUI(); render(); });
@@ -1672,6 +1674,10 @@
             const w = screenToWorld(sx, sy);
 
             if (state.tool === 'pan' || e.button === 1) { isPanning = true; panStart = { x: sx - state.panX, y: sy - state.panY }; canvas.style.cursor = 'grabbing'; return; }
+            if (state.tool === 'place-unit' && state.selectedUnitType) {
+                placeUnitAt(state.selectedUnitType, w.x, w.y);
+                return;
+            }
             if (state.tool === 'select') {
                 const hit = hitTestUnit(w.x, w.y);
                 state.selectedId = hit ? hit.id : null;
