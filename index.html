@@ -419,13 +419,13 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
         let db = null;
         let auth = null;
         let cloudUser = null;
+        let unsubAccounts = null;
 
         async function initCloudFirebase() {
             try {
@@ -477,11 +477,49 @@
                     updatedAt: data.updatedAt || '',
                     unitCount: Array.isArray(data.elements) ? data.elements.length : 0,
                     deputies: Array.isArray(data.deputies) ? data.deputies : [],
+                    accounts: Array.isArray(data.accounts) ? data.accounts : [],
                     elements: Array.isArray(data.elements) ? data.elements : [],
                     messages: Array.isArray(data.messages) ? data.messages : []
                 });
             });
             return rooms.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+        };
+
+        window.__cloudUpsertAccount = async function (account) {
+            if (!db || !cloudUser) return;
+            const key = String(account?.username || '').trim().toLowerCase();
+            if (!key || key === 'chỉ huy chính') return;
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'platform_accounts', encodeURIComponent(key));
+            await setDoc(ref, {
+                username: String(account.username).trim(),
+                role: account.role || 'member',
+                updatedAt: new Date().toISOString()
+            }, { merge: true });
+        };
+
+        window.__cloudWatchAccounts = function (onUpdate) {
+            if (!db || !cloudUser) return;
+            if (unsubAccounts) {
+                unsubAccounts();
+                unsubAccounts = null;
+            }
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'platform_accounts');
+            unsubAccounts = onSnapshot(colRef, (snap) => {
+                const list = [];
+                snap.forEach((d) => {
+                    const data = d.data() || {};
+                    if (data.username) {
+                        list.push({
+                            username: data.username,
+                            role: data.role || 'member',
+                            updatedAt: data.updatedAt || ''
+                        });
+                    }
+                });
+                if (typeof onUpdate === 'function') onUpdate(list);
+            }, (err) => {
+                console.warn('Watch accounts error:', err);
+            });
         };
 
         initCloudFirebase();
@@ -690,6 +728,13 @@
             if (!state.accounts.some(a => normKey(a.username) === normKey(account))) {
                 state.accounts.push({ username: account, role: isSecretHost ? 'host' : 'member' });
             }
+            if (!isSecretHost && typeof window.__cloudUpsertAccount === 'function') {
+                window.__cloudUpsertAccount({ username: account, role: 'member' }).catch(() => {});
+            }
+            if (state.roomId) {
+                saveRoomSnapshot();
+                savePlanToCloud();
+            }
             setAuthUser(account);
             toast(`Đã xác thực: ${account}`);
         }
@@ -699,6 +744,7 @@
             state.rooms[state.roomId] = {
                 hostUid: state.hostUid,
                 deputies: [...state.deputies],
+                accounts: JSON.parse(JSON.stringify(state.accounts)),
                 elements: JSON.parse(JSON.stringify(state.elements)),
                 messages: JSON.parse(JSON.stringify(state.messages)),
                 updatedAt: new Date().toISOString()
@@ -737,40 +783,57 @@
             box.querySelectorAll('[data-pick-room]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const code = btn.dataset.pickRoom;
-                    document.getElementById('gate-room-id').value = code;
-                    document.getElementById('room-input').value = code;
-                    enterOrCreateRoom(code, false);
+        window.__onCloudReady = () => {
+            refreshCloudRoomsMenu();
+            if (typeof window.__cloudWatchAccounts === 'function') {
+                window.__cloudWatchAccounts((cloudAccounts) => {
+                    const prevKeys = new Set(state.accounts.map(a => normKey(a.username)));
+                    let newlyAdded = [];
+                    cloudAccounts.forEach(acc => {
+                        const k = normKey(acc.username);
+                        if (!prevKeys.has(k)) {
+                            state.accounts.push({ username: acc.username, role: acc.role || 'member' });
+                            if (k !== normKey(SECRET_HOST_ACCOUNT.username)) newlyAdded.push(acc.username);
+                        }
+                    });
+                    renderPlatformAccountsMenu();
+                    if (isHost() && newlyAdded.length) {
+                        toast(`Tài khoản mới: ${newlyAdded.join(', ')}`);
+                    }
                 });
-            });
-        }
-
-        async function refreshCloudRoomsMenu() {
-            if (!isHost()) { renderCloudRoomMenu([]); return; }
-            if (typeof window.__cloudListRooms === 'function') {
-                try {
-                    const rooms = await window.__cloudListRooms();
-                    renderCloudRoomMenu(rooms);
-                    return;
-                } catch {}
             }
-            renderCloudRoomMenu();
-        }
+        };
 
-        window.__onCloudReady = () => { refreshCloudRoomsMenu(); };
-
-        function enterOrCreateRoom(rawCode, createMode) {
+        async function enterOrCreateRoom(rawCode, createMode) {
             if (!state.isAuthenticated) { toast('Vui lòng đăng nhập trước.'); return; }
             const code = (rawCode || '').trim().toUpperCase();
             if (!code) { toast('Nhập mã phòng.'); return; }
             if (createMode && !isHost()) { toast('Chỉ Chỉ huy chính mới được tạo phòng.'); return; }
             if (state.roomId && state.roomId !== code && !isHost()) { toast('Chỉ Chỉ huy chính mới được đổi mã phòng.'); return; }
 
-            const existing = state.rooms[code];
+            let existing = state.rooms[code];
+            if (!existing && typeof window.__cloudLoadPlan === 'function') {
+                try {
+                    const cloudData = await window.__cloudLoadPlan(code);
+                    if (cloudData) {
+                        existing = {
+                            hostUid: cloudData.hostUid || SECRET_HOST_ACCOUNT.username,
+                            deputies: Array.isArray(cloudData.deputies) ? cloudData.deputies : [],
+                            accounts: Array.isArray(cloudData.accounts) ? cloudData.accounts : [{ username: SECRET_HOST_ACCOUNT.username, role: 'host' }],
+                            elements: Array.isArray(cloudData.elements) ? cloudData.elements : [],
+                            messages: Array.isArray(cloudData.messages) ? cloudData.messages : []
+                        };
+                        state.rooms[code] = existing;
+                    }
+                } catch {}
+            }
+
             if (createMode || !existing) {
                 if (!isHost()) { toast('Phòng chưa tồn tại. Chỉ Chỉ huy chính mới được tạo phòng.'); return; }
                 state.rooms[code] = {
                     hostUid: state.userId,
                     deputies: [],
+                    accounts: JSON.parse(JSON.stringify(state.accounts)),
                     elements: [],
                     messages: [{ sender: 'HỆ THỐNG', text: `Phòng ${code} được khởi tạo bởi ${state.userId}.` }]
                 };
@@ -780,6 +843,13 @@
             state.roomId = code;
             state.hostUid = room.hostUid;
             state.deputies = [...(room.deputies || [])];
+            if (Array.isArray(room.accounts) && room.accounts.length) {
+                const merged = [...state.accounts];
+                room.accounts.forEach(acc => {
+                    if (!merged.some(m => normKey(m.username) === normKey(acc.username))) merged.push(acc);
+                });
+                state.accounts = merged;
+            }
             state.elements = JSON.parse(JSON.stringify(room.elements || []));
             state.messages = JSON.parse(JSON.stringify(room.messages || []));
             state.history = [JSON.parse(JSON.stringify(state.elements))];
@@ -791,6 +861,7 @@
             document.getElementById('gate-modal').classList.add('hidden');
 
             saveRoomSnapshot();
+            if (isHost()) savePlanToCloud();
             renderMessages();
             refreshRoleUI();
             draw();
@@ -1127,6 +1198,7 @@
                         roomId: roomCode,
                         hostUid: state.hostUid || state.userId,
                         deputies: state.deputies,
+                        accounts: state.accounts,
                         elements: state.elements,
                         messages: state.messages
                     });
@@ -1151,6 +1223,13 @@
                     state.roomId = roomCode;
                     state.hostUid = data.hostUid || state.hostUid;
                     state.deputies = data.deputies || [];
+                    if (Array.isArray(data.accounts) && data.accounts.length) {
+                        const merged = [...state.accounts];
+                        data.accounts.forEach(acc => {
+                            if (!merged.some(m => normKey(m.username) === normKey(acc.username))) merged.push(acc);
+                        });
+                        state.accounts = merged;
+                    }
                     state.elements = data.elements || [];
                     state.messages = data.messages || [];
                     renderMessages(); refreshRoleUI(); draw();
