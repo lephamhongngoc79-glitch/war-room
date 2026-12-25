@@ -72,7 +72,7 @@
     <!-- TOP COMMAND BAR -->
     <header class="h-12 shrink-0 bg-deck-panel border-b border-deck-line px-3 flex items-center justify-between gap-2 z-30">
         <div class="flex items-center gap-2.5 min-w-0">
-            <button id="btn-top-menu" class="px-2.5 py-1.5 rounded-sm bg-red-900/70 hover:bg-red-800 border border-red-600/70 font-display text-xs font-bold tracking-wider text-red-100 flex items-center gap-1.5 shrink-0">
+            <button id="btn-top-menu" type="button" class="px-2.5 py-1.5 rounded-sm bg-red-900/70 hover:bg-red-800 border border-red-600/70 font-display text-xs font-bold tracking-wider text-red-100 flex items-center gap-1.5 shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                 MENU
             </button>
@@ -86,9 +86,9 @@
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <span id="role-badge" class="px-2 py-0.5 rounded-sm bg-deck-card border border-deck-line font-mono text-[10px] font-bold text-stone-300">QUAN SÁT VIÊN</span>
             <span id="auth-badge" class="hidden md:inline-flex px-2 py-0.5 rounded-sm bg-deck-card border border-deck-line font-mono text-[10px] text-amber-300">CHƯA ĐĂNG NHẬP</span>
-            <button id="btn-open-settings" class="hidden px-2.5 py-1 rounded-sm bg-amber-900/70 hover:bg-amber-800 border border-amber-500/70 font-mono text-[11px] text-amber-200 font-bold">SETTING</button>
-            <button id="btn-open-gate" class="px-2.5 py-1 rounded-sm bg-deck-card hover:bg-stone-800 border border-deck-line font-mono text-[11px] text-white">TÀI KHOẢN</button>
-            <button id="btn-toggle-panel" class="px-2.5 py-1 rounded-sm bg-deck-card hover:bg-stone-800 border border-deck-line font-mono text-[11px] text-red-300">BẢNG C2</button>
+            <button id="btn-open-settings" type="button" class="hidden px-2.5 py-1 rounded-sm bg-amber-900/70 hover:bg-amber-800 border border-amber-500/70 font-mono text-[11px] text-amber-200 font-bold">SETTING</button>
+            <button id="btn-open-gate" type="button" class="px-2.5 py-1 rounded-sm bg-deck-card hover:bg-stone-800 border border-deck-line font-mono text-[11px] text-white">TÀI KHOẢN</button>
+            <button id="btn-toggle-panel" type="button" class="px-2.5 py-1 rounded-sm bg-deck-card hover:bg-stone-800 border border-deck-line font-mono text-[11px] text-red-300">BẢNG C2</button>
         </div>
     </header>
 
@@ -99,20 +99,21 @@
         <aside id="quick-drawer" class="hidden absolute top-3 left-3 z-30 w-64 bg-deck-panel/95 backdrop-blur border border-red-800/70 rounded-sm shadow-2xl p-2.5 space-y-1.5 font-mono text-xs">
             <div class="flex items-center justify-between pb-1.5 border-b border-deck-line">
                 <span class="font-display font-bold text-red-400 tracking-wider uppercase">Menu Tác Chiến</span>
-                <button id="btn-close-drawer" class="text-deck-dim hover:text-white px-1">✕</button>
+                <button id="btn-close-drawer" type="button" class="text-deck-dim hover:text-white px-1">✕</button>
             </div>
-            <button data-drawer-action="gate" class="w-full text-left px-2.5 py-2 rounded-sm bg-deck-card hover:bg-red-950/60 border border-deck-line text-amber-300 font-bold">1. Cổng Đăng Nhập / Đổi Phòng</button>
-            <button data-drawer-action="tool-select" class="w-full text-left px-2.5 py-2 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200">2. Chọn &amp; Kéo Đơn Vị</button>
-            <button data-drawer-action="tool-arrow" class="w-full text-left px-2.5 py-2 rounded-sm bg-deck-card hover:bg-stone-800 text-red-300">3. Vẽ Mũi Tên Đột Kích</button>
-            <button data-drawer-action="ai-scan" class="w-full text-left px-2.5 py-2 rounded-sm bg-deck-card hover:bg-stone-800 text-sky-300">5. AI Tham Mưu (Offline)</button>
-            <button id="drawer-btn-settings" data-drawer-action="settings" class="hidden w-full text-left px-2.5 py-2 rounded-sm bg-amber-950/70 hover:bg-amber-900/70 border border-amber-700/60 text-amber-200 font-bold">6. Setting Chỉ Huy Chính</button>
+            <button type="button" data-drawer-action="gate" class="w-full text-left px-2.5 py-2 rounded-sm bg-deck-card hover:bg-red-950/60 border border-deck-line text-amber-300 font-bold">1. Cổng Đăng Nhập / Đổi Phòng</button>
+            <button type="button" data-drawer-action="tool-select" class="w-full text-left px-2.5 py-2 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200">2. Chọn &amp; Kéo Đơn Vị</button>
+            <button type="button" data-drawer-action="tool-arrow" class="w-full text-left px-2.5 py-2 rounded-sm bg-deck-card hover:bg-stone-800 text-red-300">3. Vẽ Mũi Tên Đột Kích</button>
+            <button type="button" data-drawer-action="tool-note" class="w-full text-left px-2.5 py-2 rounded-sm bg-deck-card hover:bg-stone-800 text-amber-200">4. Ghi Chú Chữ Lên Bản Đồ</button>
+            <button type="button" data-drawer-action="ai-scan" class="w-full text-left px-2.5 py-2 rounded-sm bg-deck-card hover:bg-stone-800 text-sky-300">5. AI Tham Mưu (Offline)</button>
+            <button id="drawer-btn-settings" type="button" data-drawer-action="settings" class="hidden w-full text-left px-2.5 py-2 rounded-sm bg-amber-950/70 hover:bg-amber-900/70 border border-amber-700/60 text-amber-200 font-bold">6. Setting Chỉ Huy Chính</button>
             <div class="grid grid-cols-2 gap-1.5 pt-1">
-                <button data-drawer-action="export-png" class="px-2 py-1.5 rounded-sm bg-stone-800 hover:bg-stone-700 text-white text-[11px]">Xuất PNG</button>
-                <button data-drawer-action="export-pdf" class="px-2 py-1.5 rounded-sm bg-red-900 hover:bg-red-800 text-white text-[11px] font-bold">Lưu PDF / In</button>
+                <button type="button" data-drawer-action="export-png" class="px-2 py-1.5 rounded-sm bg-stone-800 hover:bg-stone-700 text-white text-[11px]">Xuất PNG</button>
+                <button type="button" data-drawer-action="export-pdf" class="px-2 py-1.5 rounded-sm bg-red-900 hover:bg-red-800 text-white text-[11px] font-bold">Lưu PDF / In</button>
             </div>
             <div class="grid grid-cols-2 gap-1.5">
-                <button data-drawer-action="save-cloud" class="px-2 py-1.5 rounded-sm bg-emerald-900 hover:bg-emerald-800 text-emerald-100 text-[11px] font-bold">Lưu Cloud</button>
-                <button data-drawer-action="load-cloud" class="px-2 py-1.5 rounded-sm bg-sky-900 hover:bg-sky-800 text-sky-100 text-[11px] font-bold">Tải Cloud</button>
+                <button type="button" data-drawer-action="save-cloud" class="px-2 py-1.5 rounded-sm bg-emerald-900 hover:bg-emerald-800 text-emerald-100 text-[11px] font-bold">Lưu Cloud</button>
+                <button type="button" data-drawer-action="load-cloud" class="px-2 py-1.5 rounded-sm bg-sky-900 hover:bg-sky-800 text-sky-100 text-[11px] font-bold">Tải Cloud</button>
             </div>
         </aside>
 
@@ -122,8 +123,9 @@
             <canvas id="tactical-canvas" class="block w-full h-full cursor-crosshair relative z-10"></canvas>
             <canvas id="print-canvas" class="hidden"></canvas>
             <div class="scanlines pointer-events-none absolute inset-0 z-10"></div>
-            <!-- HUD TOP-LEFT (fixed below topbar clearance, never overlapping canvas frame) -->
-            <div class="pointer-events-none absolute top-3 left-20 z-20 flex flex-wrap items-center gap-2 font-mono text-[11px]">
+
+            <!-- HUD TOP-LEFT -->
+            <div class="pointer-events-none absolute top-3 left-3 z-20 flex flex-wrap items-center gap-2 font-mono text-[11px]">
                 <div class="px-2.5 py-1 rounded-sm bg-deck-panel/95 border border-deck-line text-stone-300 shadow">
                     VAI TRÒ: <span id="hud-role" class="text-amber-400 font-bold">QUAN SÁT VIÊN</span>
                 </div>
@@ -135,17 +137,25 @@
                 </div>
             </div>
 
+            <!-- INLINE TEXT NOTE COMPOSER -->
+            <div id="note-editor" class="hidden fixed z-40 bg-deck-panel/95 border border-amber-500/80 rounded-sm shadow-2xl p-2 flex items-center gap-1.5 font-mono text-xs">
+                <input id="note-input" type="text" placeholder="Nhập ghi chú chiến thuật..." class="w-56 bg-deck-bg border border-deck-line rounded-sm px-2 py-1 text-amber-200 focus:outline-none focus:border-amber-400">
+                <button id="btn-note-save" type="button" class="px-2 py-1 rounded-sm bg-amber-700 hover:bg-amber-600 text-white font-bold">LƯU</button>
+                <button id="btn-note-cancel" type="button" class="px-2 py-1 rounded-sm bg-stone-800 hover:bg-stone-700 text-stone-200">✕</button>
+            </div>
+
             <!-- FLOATING BOTTOM QUICK DOCK -->
             <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-deck-panel/95 border border-deck-line shadow-xl max-w-[96vw] overflow-x-auto tactical-scroll">
-                <button data-tool="select" class="tool-btn px-2.5 py-1.5 rounded-sm bg-red-800 text-white font-mono text-[11px] font-bold shrink-0">CHỌN</button>
-                <button data-tool="freehand" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">BÚT VẼ</button>
-                <button data-tool="line" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">ĐƯỜNG THẲNG</button>
-                <button data-tool="triangle" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">TAM GIÁC</button>
-                <button data-tool="circle" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">TRÒN</button>
-                <button data-tool="rect" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">CHỮ NHẬT</button>
-                <button data-tool="arrow" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">MŨI TÊN</button>
-                <button data-tool="zone" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">VÙNG</button>
-                <button data-tool="marker" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">MỤC TIÊU</button>
+                <button type="button" data-tool="select" class="tool-btn px-2.5 py-1.5 rounded-sm bg-red-800 text-white font-mono text-[11px] font-bold shrink-0">CHỌN</button>
+                <button type="button" data-tool="freehand" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">BÚT VẼ</button>
+                <button type="button" data-tool="line" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">ĐƯỜNG THẲNG</button>
+                <button type="button" data-tool="triangle" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">TAM GIÁC</button>
+                <button type="button" data-tool="circle" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">TRÒN</button>
+                <button type="button" data-tool="rect" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">CHỮ NHẬT</button>
+                <button type="button" data-tool="arrow" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">MŨI TÊN</button>
+                <button type="button" data-tool="zone" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">VÙNG</button>
+                <button type="button" data-tool="marker" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-stone-200 font-mono text-[11px] shrink-0">MỤC TIÊU</button>
+                <button type="button" data-tool="note" class="tool-btn px-2.5 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 text-amber-300 font-mono text-[11px] shrink-0">GHI CHÚ</button>
                 <label class="flex items-center gap-1 px-1.5 py-1 rounded-sm bg-deck-bg border border-deck-line font-mono text-[10px] text-stone-300 shrink-0" title="Màu nét vẽ">
                     <span>MÀU</span>
                     <input id="draw-color-picker" type="color" value="#38bdf8" class="w-5 h-5 bg-transparent border-0 cursor-pointer p-0">
@@ -157,36 +167,36 @@
                     <option value="9">9PX</option>
                 </select>
                 <div class="w-px h-5 bg-deck-line mx-0.5 shrink-0"></div>
-                <button id="btn-undo" class="px-2 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 font-mono text-[11px] text-stone-200 shrink-0" title="Hoàn tác (Ctrl+Z)">↶</button>
-                <button id="btn-redo" class="px-2 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 font-mono text-[11px] text-stone-200 shrink-0" title="Làm lại (Ctrl+Y)">↷</button>
-                <button id="btn-delete-selected" class="px-2 py-1.5 rounded-sm bg-red-950 hover:bg-red-900 border border-red-700/60 font-mono text-[11px] text-red-200 shrink-0" title="Xóa mục chọn">XÓA</button>
-                <button id="btn-reset-view" class="px-2 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 font-mono text-[11px] text-amber-300 shrink-0">TÂM</button>
+                <button id="btn-undo" type="button" class="px-2 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 font-mono text-[11px] text-stone-200 shrink-0" title="Hoàn tác (Ctrl+Z)">↶</button>
+                <button id="btn-redo" type="button" class="px-2 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 font-mono text-[11px] text-stone-200 shrink-0" title="Làm lại (Ctrl+Y)">↷</button>
+                <button id="btn-delete-selected" type="button" class="px-2 py-1.5 rounded-sm bg-red-950 hover:bg-red-900 border border-red-700/60 font-mono text-[11px] text-red-200 shrink-0" title="Xóa mục chọn">XÓA</button>
+                <button id="btn-reset-view" type="button" class="px-2 py-1.5 rounded-sm bg-deck-card hover:bg-stone-800 font-mono text-[11px] text-amber-300 shrink-0">TÂM</button>
             </div>
         </main>
 
         <!-- RIGHT C2 CONTROL PANEL -->
         <aside id="right-panel" class="w-80 sm:w-96 max-w-[92vw] shrink-0 bg-deck-panel border-l border-deck-line flex flex-col min-h-0 z-20 overflow-y-auto tactical-scroll p-3 space-y-3">
 
-            <!-- FACTION SELECTOR (4 DISTINCT WAR EMBLEMS) -->
+            <!-- FACTION SELECTOR -->
             <section class="p-2.5 rounded-sm bg-deck-card border border-deck-line space-y-2">
                 <div class="flex items-center justify-between">
                     <span class="font-display text-xs font-bold uppercase tracking-wider text-stone-200">Phe Tác Chiến</span>
                     <span id="faction-label" class="font-mono text-[10px] text-sky-400 font-bold">PHE TA</span>
                 </div>
                 <div class="grid grid-cols-4 gap-1.5" id="faction-grid">
-                    <button data-faction="friendly" class="faction-btn p-1.5 rounded-sm bg-sky-950/70 border border-sky-500 text-sky-200 flex flex-col items-center gap-1">
+                    <button type="button" data-faction="friendly" class="faction-btn p-1.5 rounded-sm bg-sky-950/70 border border-sky-500 text-sky-200 flex flex-col items-center gap-1">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 6v6c0 5.2 3.4 9.8 8 11 4.6-1.2 8-5.8 8-11V6l-8-4z"/></svg>
                         <span class="font-mono text-[9px] font-bold">TA</span>
                     </button>
-                    <button data-faction="enemy" class="faction-btn p-1.5 rounded-sm bg-deck-bg border border-deck-line text-red-400 flex flex-col items-center gap-1">
+                    <button type="button" data-faction="enemy" class="faction-btn p-1.5 rounded-sm bg-deck-bg border border-deck-line text-red-400 flex flex-col items-center gap-1">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l10 10-10 10L2 12 12 2zm0 5l-5 5 5 5 5-5-5-5z"/></svg>
                         <span class="font-mono text-[9px] font-bold">ĐỊCH</span>
                     </button>
-                    <button data-faction="ally" class="faction-btn p-1.5 rounded-sm bg-deck-bg border border-deck-line text-lime-400 flex flex-col items-center gap-1">
+                    <button type="button" data-faction="ally" class="faction-btn p-1.5 rounded-sm bg-deck-bg border border-deck-line text-lime-400 flex flex-col items-center gap-1">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5.2 4.8L18.2 21 12 17.5 5.8 21l1.4-7L2 9.2l7.1-.9L12 2z"/></svg>
                         <span class="font-mono text-[9px] font-bold">Đ.MINH</span>
                     </button>
-                    <button data-faction="neutral" class="faction-btn p-1.5 rounded-sm bg-deck-bg border border-deck-line text-amber-400 flex flex-col items-center gap-1">
+                    <button type="button" data-faction="neutral" class="faction-btn p-1.5 rounded-sm bg-deck-bg border border-deck-line text-amber-400 flex flex-col items-center gap-1">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 19h20L12 2zm0 5.5L17.3 17H6.7L12 7.5z"/></svg>
                         <span class="font-mono text-[9px] font-bold">T.LẬP</span>
                     </button>
@@ -200,12 +210,12 @@
                     <span id="deploy-status" class="font-mono text-[10px] text-deck-dim">Chọn để đặt</span>
                 </div>
                 <div class="grid grid-cols-3 gap-1.5" id="unit-grid">
-                    <button data-unit="infantry" class="unit-btn px-2 py-1.5 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line font-mono text-[10px] text-stone-200">⚔ BỘ BINH</button>
-                    <button data-unit="armor" class="unit-btn px-2 py-1.5 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line font-mono text-[10px] text-stone-200">◈ THIẾT GIÁP</button>
-                    <button data-unit="artillery" class="unit-btn px-2 py-1.5 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line font-mono text-[10px] text-stone-200">✦ PHÁO BINH</button>
-                    <button data-unit="air" class="unit-btn px-2 py-1.5 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line font-mono text-[10px] text-stone-200">▲ KHÔNG QUÂN</button>
-                    <button data-unit="naval" class="unit-btn px-2 py-1.5 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line font-mono text-[10px] text-stone-200">⚓ HẢI QUÂN</button>
-                    <button data-unit="hq" class="unit-btn px-2 py-1.5 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line font-mono text-[10px] text-stone-200">♛ BỘ CHỈ HUY</button>
+                    <button type="button" data-unit="infantry" class="unit-btn px-2 py-1.5 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line font-mono text-[10px] text-stone-200">⚔ BỘ BINH</button>
+                    <button type="button" data-unit="armor" class="unit-btn px-2 py-1.5 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line font-mono text-[10px] text-stone-200">◈ THIẾT GIÁP</button>
+                    <button type="button" data-unit="artillery" class="unit-btn px-2 py-1.5 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line font-mono text-[10px] text-stone-200">✦ PHÁO BINH</button>
+                    <button type="button" data-unit="air" class="unit-btn px-2 py-1.5 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line font-mono text-[10px] text-stone-200">▲ KHÔNG QUÂN</button>
+                    <button type="button" data-unit="naval" class="unit-btn px-2 py-1.5 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line font-mono text-[10px] text-stone-200">⚓ HẢI QUÂN</button>
+                    <button type="button" data-unit="hq" class="unit-btn px-2 py-1.5 rounded-sm bg-deck-bg hover:bg-stone-800 border border-deck-line font-mono text-[10px] text-stone-200">♛ BỘ CHỈ HUY</button>
                 </div>
             </section>
 
@@ -217,12 +227,12 @@
                 </div>
                 <div class="flex gap-1.5">
                     <input id="room-input" type="text" placeholder="MÃ PHÒNG" class="flex-1 bg-deck-bg border border-deck-line rounded-sm px-2 py-1.5 text-amber-300 uppercase focus:outline-none focus:border-red-500">
-                    <button id="btn-create-room" class="hidden px-2 py-1.5 rounded-sm bg-amber-700 hover:bg-amber-600 text-white font-bold" title="Chỉ Chỉ huy chính">TẠO</button>
-                    <button id="btn-join-room" class="px-2.5 py-1.5 rounded-sm bg-red-800 hover:bg-red-700 text-white font-bold">VÀO</button>
+                    <button id="btn-create-room" type="button" class="hidden px-2 py-1.5 rounded-sm bg-amber-700 hover:bg-amber-600 text-white font-bold" title="Chỉ Chỉ huy chính">TẠO</button>
+                    <button id="btn-join-room" type="button" class="px-2.5 py-1.5 rounded-sm bg-red-800 hover:bg-red-700 text-white font-bold">VÀO</button>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5">
-                    <button id="btn-save-cloud" class="px-2 py-1 rounded-sm bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-700/60 text-emerald-200 text-[10px] font-bold">LƯU CLOUD</button>
-                    <button id="btn-export-pdf" class="px-2 py-1 rounded-sm bg-red-900/80 hover:bg-red-800 border border-red-700/60 text-red-100 text-[10px] font-bold">PDF / IN</button>
+                    <button id="btn-save-cloud" type="button" class="px-2 py-1 rounded-sm bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-700/60 text-emerald-200 text-[10px] font-bold">LƯU CLOUD</button>
+                    <button id="btn-export-pdf" type="button" class="px-2 py-1 rounded-sm bg-red-900/80 hover:bg-red-800 border border-red-700/60 text-red-100 text-[10px] font-bold">PDF / IN</button>
                 </div>
                 <div id="host-info" class="text-[10px] text-deck-dim truncate">Host: ---</div>
             </section>
@@ -255,9 +265,9 @@
                 <div class="flex items-center justify-between gap-1">
                     <span class="text-[10px] font-bold text-sky-400 uppercase">AI Tham Mưu (Offline)</span>
                     <div class="flex items-center gap-1 shrink-0">
-                        <button id="btn-ai-scan" class="px-1.5 py-0.5 rounded-sm bg-sky-900 hover:bg-sky-800 text-sky-100 text-[10px] font-bold">QUÉT</button>
-                        <button id="btn-ai-weakness" class="px-1.5 py-0.5 rounded-sm bg-amber-900 hover:bg-amber-800 text-amber-100 text-[10px] font-bold">ĐIỂM YẾU</button>
-                        <button id="btn-ai-attack" class="px-1.5 py-0.5 rounded-sm bg-red-900 hover:bg-red-800 text-red-100 text-[10px] font-bold">HƯỚNG CÔNG</button>
+                        <button id="btn-ai-scan" type="button" class="px-1.5 py-0.5 rounded-sm bg-sky-900 hover:bg-sky-800 text-sky-100 text-[10px] font-bold">QUÉT</button>
+                        <button id="btn-ai-weakness" type="button" class="px-1.5 py-0.5 rounded-sm bg-amber-900 hover:bg-amber-800 text-amber-100 text-[10px] font-bold">ĐIỂM YẾU</button>
+                        <button id="btn-ai-attack" type="button" class="px-1.5 py-0.5 rounded-sm bg-red-900 hover:bg-red-800 text-red-100 text-[10px] font-bold">HƯỚNG CÔNG</button>
                     </div>
                 </div>
                 <div id="ai-output" class="bg-deck-bg border border-deck-line rounded-sm p-2 text-[11px] text-stone-300 max-h-36 overflow-y-auto tactical-scroll whitespace-pre-wrap">AI Tham Mưu nội bộ sẵn sàng phân tích (không cần mạng).</div>
@@ -267,13 +277,13 @@
 
     <!-- HOST-ONLY SETTING MODAL -->
     <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-deck-panel border border-amber-700/80 rounded-sm shadow-2xl p-5 space-y-4 font-mono text-xs">
+        <div class="w-full max-w-md max-h-[90vh] overflow-y-auto tactical-scroll bg-deck-panel border border-amber-700/80 rounded-sm shadow-2xl p-5 space-y-4 font-mono text-xs">
             <div class="flex items-center justify-between border-b border-deck-line pb-2.5">
                 <div>
                     <h2 class="font-display text-base font-bold text-amber-300 tracking-wider uppercase">Setting Chỉ Huy Chính</h2>
                     <p class="text-[11px] text-deck-dim">Phân quyền Chỉ huy phụ &amp; nền tác chiến từ máy.</p>
                 </div>
-                <button id="btn-close-settings" class="px-2 py-1 rounded-sm bg-stone-800 hover:bg-stone-700 text-stone-200">✕</button>
+                <button id="btn-close-settings" type="button" class="px-2 py-1 rounded-sm bg-stone-800 hover:bg-stone-700 text-stone-200">✕</button>
             </div>
 
             <div class="p-3 rounded-sm bg-deck-card border border-deck-line space-y-2">
@@ -284,7 +294,7 @@
                 </label>
                 <label class="flex items-center gap-2 text-stone-200 cursor-pointer">
                     <input id="perm-draw" type="checkbox" class="accent-red-600" checked>
-                    <span>Vẽ mũi tên, tuyến, vùng &amp; mục tiêu</span>
+                    <span>Vẽ mũi tên, tuyến, vùng, ghi chú &amp; mục tiêu</span>
                 </label>
                 <label class="flex items-center gap-2 text-stone-200 cursor-pointer">
                     <input id="perm-delete" type="checkbox" class="accent-red-600" checked>
@@ -304,7 +314,7 @@
                         <span>Độ mờ nền:</span>
                         <input id="bg-opacity-range" type="range" min="0.1" max="0.9" step="0.05" value="0.35" class="accent-amber-500">
                     </label>
-                    <button id="btn-clear-bg" class="px-2.5 py-1 rounded-sm bg-stone-800 hover:bg-stone-700 text-amber-300 font-bold">XÓA NỀN</button>
+                    <button id="btn-clear-bg" type="button" class="px-2.5 py-1 rounded-sm bg-stone-800 hover:bg-stone-700 text-amber-300 font-bold">XÓA NỀN</button>
                 </div>
             </div>
 
@@ -341,7 +351,7 @@
                 </label>
             </div>
 
-            <button id="btn-save-settings" class="w-full py-2 rounded-sm bg-amber-700 hover:bg-amber-600 text-white font-extrabold">LƯU CÀI ĐẶT</button>
+            <button id="btn-save-settings" type="button" class="w-full py-2 rounded-sm bg-amber-700 hover:bg-amber-600 text-white font-extrabold">LƯU CÀI ĐẶT</button>
         </div>
     </div>
 
@@ -353,10 +363,10 @@
                     <h1 class="font-display text-lg font-bold text-red-400 tracking-wider uppercase">Cổng Xác Thực Chỉ Huy</h1>
                     <p class="text-[11px] text-deck-dim">Đăng nhập tài khoản trước khi vào phòng tác chiến.</p>
                 </div>
-                <button id="btn-gate-logout" class="hidden px-2 py-1 rounded-sm bg-stone-800 hover:bg-stone-700 text-stone-200 text-[10px]">ĐĂNG XUẤT</button>
+                <button id="btn-gate-logout" type="button" class="hidden px-2 py-1 rounded-sm bg-stone-800 hover:bg-stone-700 text-stone-200 text-[10px]">ĐĂNG XUẤT</button>
             </div>
 
-            <!-- STEP 1: ACCOUNT AUTH (NO CALLSIGN, NO EMAIL, NO ANONYMOUS) -->
+            <!-- STEP 1: ACCOUNT AUTH -->
             <div class="p-3 rounded-sm bg-deck-card border border-deck-line space-y-2.5">
                 <div class="flex items-center justify-between">
                     <span class="font-bold text-amber-300 uppercase">1. Tài khoản nền tảng</span>
@@ -364,8 +374,8 @@
                 </div>
 
                 <div class="grid grid-cols-2 gap-1.5 bg-deck-bg p-1 rounded-sm border border-deck-line">
-                    <button id="tab-auth-login" class="py-1.5 rounded-sm bg-red-800 text-white font-bold">ĐĂNG NHẬP</button>
-                    <button id="tab-auth-register" class="py-1.5 rounded-sm text-deck-dim hover:text-white font-bold">ĐĂNG KÝ</button>
+                    <button id="tab-auth-login" type="button" class="py-1.5 rounded-sm bg-red-800 text-white font-bold">ĐĂNG NHẬP</button>
+                    <button id="tab-auth-register" type="button" class="py-1.5 rounded-sm text-deck-dim hover:text-white font-bold">ĐĂNG KÝ</button>
                 </div>
 
                 <input id="gate-account" type="text" autocomplete="username" placeholder="Tên tài khoản" class="w-full bg-deck-bg border border-deck-line rounded-sm px-2.5 py-2 text-amber-300 focus:outline-none focus:border-red-500">
@@ -373,10 +383,10 @@
 
                 <div id="gate-error" class="text-red-400 text-[11px] min-h-[16px]"></div>
 
-                <button id="btn-gate-auth" class="w-full py-2 rounded-sm bg-red-700 hover:bg-red-600 text-white font-extrabold">XÁC NHẬN ĐĂNG NHẬP</button>
+                <button id="btn-gate-auth" type="button" class="w-full py-2 rounded-sm bg-red-700 hover:bg-red-600 text-white font-extrabold">XÁC NHẬN ĐĂNG NHẬP</button>
             </div>
 
-            <!-- STEP 2: ROOM ENTRY (CREATE HIDDEN FOR NON-HOST) -->
+            <!-- STEP 2: ROOM ENTRY -->
             <div id="gate-room-section" class="p-3 rounded-sm bg-deck-card border border-deck-line space-y-2.5 opacity-45 pointer-events-none">
                 <div class="flex items-center justify-between">
                     <span class="font-bold text-red-300 uppercase">2. Điều phối phòng</span>
@@ -385,8 +395,8 @@
 
                 <div class="flex gap-2">
                     <input id="gate-room-id" type="text" placeholder="MÃ PHÒNG (VD: SECTOR-9)" class="flex-1 bg-deck-bg border border-deck-line rounded-sm px-2.5 py-2 text-amber-300 uppercase focus:outline-none focus:border-red-500">
-                    <button id="btn-gate-create-room" class="hidden px-3 py-2 rounded-sm bg-amber-700 hover:bg-amber-600 text-white font-extrabold">TẠO PHÒNG</button>
-                    <button id="btn-gate-join-room" class="px-3 py-2 rounded-sm bg-red-800 hover:bg-red-700 text-white font-extrabold">VÀO PHÒNG</button>
+                    <button id="btn-gate-create-room" type="button" class="hidden px-3 py-2 rounded-sm bg-amber-700 hover:bg-amber-600 text-white font-extrabold">TẠO PHÒNG</button>
+                    <button id="btn-gate-join-room" type="button" class="px-3 py-2 rounded-sm bg-red-800 hover:bg-red-700 text-white font-extrabold">VÀO PHÒNG</button>
                 </div>
                 <div id="gate-room-hint" class="text-[11px] text-deck-dim">Đăng nhập xong bạn mới có thể tham gia phòng.</div>
 
@@ -479,9 +489,8 @@
 
     <script>
         /**
-         * Core application state and configuration.
+         * Clean, consolidated War-Room C2 runtime.
          * Secret Host account: "chỉ huy chính" / "12345".
-         * Infinite tactical grid (no rigid border box).
          */
         const GRID_STEP = 80;
         const SECRET_HOST_ACCOUNT = { username: 'chỉ huy chính', password: '12345' };
@@ -496,53 +505,32 @@
         const state = {
             faction: 'friendly',
             tool: 'select',
-            drawColor: null,
+            drawColor: '#38bdf8',
             strokeWidth: 3.5,
             unitType: null,
             zoom: 1,
-            panX: 0,
-            panY: 0,
+            panX: 20,
+            panY: 20,
             elements: [],
             history: [[]],
             historyIdx: 0,
             selectedId: null,
             roomId: null,
-            rooms: {}, // roomId -> { hostUid, deputies: [], elements: [], messages: [] }
+            rooms: {},
             isAuthenticated: false,
             userId: '',
             callsign: 'CHƯA ĐĂNG NHẬP',
             hostUid: null,
             deputies: [],
             role: 'viewer',
-            deputyPerms: {
-                deploy: true,
-                draw: true,
-                delete: true,
-                chat: true
-            },
-            bgMedia: {
-                type: null, // 'image' | 'video' | null
-                url: null,
-                opacity: 0.35
-            },
-            menuBg: {
-                url: null,
-                opacity: 0.24
-            },
-            mapOverlay: {
-                url: null,
-                x: -600,
-                y: -360,
-                w: 1200,
-                h: 720,
-                scale: 1,
-                opacity: 0.85
-            },
-            accounts: [
-                { username: 'chỉ huy chính', role: 'host' }
-            ],
+            deputyPerms: { deploy: true, draw: true, delete: true, chat: true },
+            bgMedia: { type: null, url: null, opacity: 0.35 },
+            menuBg: { url: null, opacity: 0.24 },
+            mapOverlay: { url: null, x: -600, y: -360, w: 1200, h: 720, scale: 1, opacity: 0.85 },
+            accounts: [{ username: 'chỉ huy chính', role: 'host' }],
             messages: []
         };
+
         let bgImageObj = null;
         let mapOverlayImg = null;
         let authTab = 'login';
@@ -550,6 +538,8 @@
         let dragMode = null;
         let dragStart = { x: 0, y: 0, wx: 0, wy: 0 };
         let draftEl = null;
+        let editingNoteId = null;
+        let pendingNoteWorld = null;
 
         const canvas = document.getElementById('tactical-canvas');
         const ctx = canvas.getContext('2d');
@@ -579,12 +569,6 @@
             return state.deputies.some(d => normKey(d) === normKey(state.userId));
         }
 
-        function canEditBoard() {
-            if (isHost()) return true;
-            if (!isDeputy()) return false;
-            return Boolean(state.deputyPerms.deploy || state.deputyPerms.draw || state.deputyPerms.delete);
-        }
-
         function canDeputyDeploy() {
             return isHost() || (isDeputy() && Boolean(state.deputyPerms.deploy));
         }
@@ -602,10 +586,7 @@
         }
 
         function refreshRoleUI() {
-            if (isHost()) state.role = 'host';
-            else if (isDeputy()) state.role = 'deputy';
-            else state.role = 'viewer';
-
+            state.role = isHost() ? 'host' : isDeputy() ? 'deputy' : 'viewer';
             const labelMap = { host: 'CHỈ HUY CHÍNH', deputy: 'CHỈ HUY PHỤ', viewer: 'QUAN SÁT VIÊN' };
             const label = labelMap[state.role];
 
@@ -622,9 +603,7 @@
             document.getElementById('btn-open-settings').classList.toggle('hidden', !canGrant);
             document.getElementById('drawer-btn-settings').classList.toggle('hidden', !canGrant);
             document.getElementById('gate-cloud-rooms-wrap').classList.toggle('hidden', !canGrant);
-            if (!canGrant) {
-                document.getElementById('settings-modal').classList.add('hidden');
-            }
+            if (!canGrant) document.getElementById('settings-modal').classList.add('hidden');
 
             renderPlatformAccountsMenu();
             renderDeputies();
@@ -634,9 +613,7 @@
         function renderPlatformAccountsMenu() {
             const box = document.getElementById('platform-account-menu');
             if (!box) return;
-            const candidates = state.accounts.filter(
-                acc => normKey(acc.username) !== normKey(SECRET_HOST_ACCOUNT.username)
-            );
+            const candidates = state.accounts.filter(acc => normKey(acc.username) !== normKey(SECRET_HOST_ACCOUNT.username));
             if (!candidates.length) {
                 box.innerHTML = '<div class="text-deck-dim">Chưa có tài khoản thường nào đăng ký/đăng nhập.</div>';
                 return;
@@ -646,7 +623,7 @@
                 return `
                     <div class="flex items-center justify-between px-2 py-1.5 rounded-sm bg-deck-bg border border-deck-line gap-2">
                         <span class="text-stone-200 truncate">${acc.username}</span>
-                        <button class="btn-toggle-deputy px-2 py-0.5 rounded-sm font-bold shrink-0 ${granted ? 'bg-red-900 text-red-200 border border-red-600' : 'bg-amber-700 text-white'}" data-user="${acc.username}">
+                        <button type="button" class="btn-toggle-deputy px-2 py-0.5 rounded-sm font-bold shrink-0 ${granted ? 'bg-red-900 text-red-200 border border-red-600' : 'bg-amber-700 text-white'}" data-user="${acc.username}">
                             ${granted ? 'THU HỒI' : 'CẤP PHỤ'}
                         </button>
                     </div>
@@ -658,9 +635,7 @@
                     if (!isHost()) return;
                     const target = btn.dataset.user;
                     const exists = state.deputies.some(d => normKey(d) === normKey(target));
-                    state.deputies = exists
-                        ? state.deputies.filter(d => normKey(d) !== normKey(target))
-                        : [...state.deputies, target];
+                    state.deputies = exists ? state.deputies.filter(d => normKey(d) !== normKey(target)) : [...state.deputies, target];
                     saveRoomSnapshot();
                     refreshRoleUI();
                     toast(exists ? `Đã thu hồi quyền của ${target}` : `Đã cấp quyền Chỉ huy phụ cho ${target}`);
@@ -671,11 +646,9 @@
         function renderDeputies() {
             const box = document.getElementById('deputy-list');
             if (!box) return;
-            if (!state.deputies.length) {
-                box.innerHTML = '<div class="text-deck-dim">Chưa có Chỉ huy phụ trong phòng.</div>';
-                return;
-            }
-            box.innerHTML = state.deputies.map(d => `<div class="px-2 py-1 rounded-sm bg-emerald-950/40 border border-emerald-800/50 text-emerald-300">PHỤ: ${d}</div>`).join('');
+            box.innerHTML = state.deputies.length
+                ? state.deputies.map(d => `<div class="px-2 py-1 rounded-sm bg-emerald-950/40 border border-emerald-800/50 text-emerald-300">PHỤ: ${d}</div>`).join('')
+                : '<div class="text-deck-dim">Chưa có Chỉ huy phụ trong phòng.</div>';
         }
 
         function setAuthUser(accountName) {
@@ -705,22 +678,18 @@
                 errEl.textContent = 'Nhập tên tài khoản và mật khẩu.';
                 return;
             }
-
             const isSecretHost = normKey(account) === normKey(SECRET_HOST_ACCOUNT.username);
             if (isSecretHost && pass !== SECRET_HOST_ACCOUNT.password) {
                 errEl.textContent = 'Sai mật khẩu tài khoản chỉ huy chính.';
                 return;
             }
-
             if (authTab === 'register' && isSecretHost) {
                 errEl.textContent = 'Không thể đăng ký trùng tài khoản bí mật.';
                 return;
             }
-
             if (!state.accounts.some(a => normKey(a.username) === normKey(account))) {
                 state.accounts.push({ username: account, role: isSecretHost ? 'host' : 'member' });
             }
-
             setAuthUser(account);
             toast(`Đã xác thực: ${account}`);
         }
@@ -739,34 +708,23 @@
         function renderCloudRoomMenu(rooms) {
             const box = document.getElementById('gate-cloud-room-list');
             if (!box) return;
-            if (!isHost()) {
-                box.innerHTML = '';
-                return;
-            }
+            if (!isHost()) { box.innerHTML = ''; return; }
             const list = Array.isArray(rooms) && rooms.length
                 ? rooms
-                : Object.entries(state.rooms).map(([roomId, r]) => ({
-                    roomId,
-                    hostUid: r.hostUid || '---',
-                    unitCount: (r.elements || []).length,
-                    deputies: r.deputies || [],
-                    elements: r.elements || [],
-                    messages: r.messages || []
-                }));
+                : Object.entries(state.rooms).map(([roomId, r]) => ({ roomId, hostUid: r.hostUid || '---', unitCount: (r.elements || []).length, ...r }));
 
             if (!list.length) {
                 box.innerHTML = '<div class="text-deck-dim">Chưa có phòng nào được lưu.</div>';
                 return;
             }
-
-            box.innerHTML = list.map((r) => `
+            box.innerHTML = list.map(r => `
                 <button type="button" data-pick-room="${r.roomId}" class="w-full text-left px-2 py-1.5 rounded-sm bg-deck-bg hover:bg-red-950/60 border border-deck-line flex items-center justify-between gap-2">
                     <span class="text-amber-300 font-bold truncate">${r.roomId}</span>
                     <span class="text-deck-dim shrink-0">Host: ${r.hostUid} · ${r.unitCount} mục</span>
                 </button>
             `).join('');
 
-            list.forEach((r) => {
+            list.forEach(r => {
                 state.rooms[r.roomId] = {
                     hostUid: r.hostUid,
                     deputies: r.deputies || [],
@@ -776,7 +734,7 @@
                 };
             });
 
-            box.querySelectorAll('[data-pick-room]').forEach((btn) => {
+            box.querySelectorAll('[data-pick-room]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const code = btn.dataset.pickRoom;
                     document.getElementById('gate-room-id').value = code;
@@ -787,53 +745,29 @@
         }
 
         async function refreshCloudRoomsMenu() {
-            if (!isHost()) {
-                renderCloudRoomMenu([]);
-                return;
-            }
+            if (!isHost()) { renderCloudRoomMenu([]); return; }
             if (typeof window.__cloudListRooms === 'function') {
                 try {
                     const rooms = await window.__cloudListRooms();
                     renderCloudRoomMenu(rooms);
                     return;
-                } catch {
-                    // fallback to session rooms
-                }
+                } catch {}
             }
             renderCloudRoomMenu();
         }
 
-        window.__onCloudReady = () => {
-            refreshCloudRoomsMenu();
-        };
+        window.__onCloudReady = () => { refreshCloudRoomsMenu(); };
 
         function enterOrCreateRoom(rawCode, createMode) {
-            if (!state.isAuthenticated) {
-                toast('Vui lòng đăng nhập trước.');
-                return;
-            }
+            if (!state.isAuthenticated) { toast('Vui lòng đăng nhập trước.'); return; }
             const code = (rawCode || '').trim().toUpperCase();
-            if (!code) {
-                toast('Nhập mã phòng.');
-                return;
-            }
-
-            // Only Host can create a room or change room ID when already inside a room
-            if (createMode && !isHost()) {
-                toast('Chỉ Chỉ huy chính mới được tạo phòng.');
-                return;
-            }
-            if (state.roomId && state.roomId !== code && !isHost()) {
-                toast('Chỉ Chỉ huy chính mới được đổi mã phòng.');
-                return;
-            }
+            if (!code) { toast('Nhập mã phòng.'); return; }
+            if (createMode && !isHost()) { toast('Chỉ Chỉ huy chính mới được tạo phòng.'); return; }
+            if (state.roomId && state.roomId !== code && !isHost()) { toast('Chỉ Chỉ huy chính mới được đổi mã phòng.'); return; }
 
             const existing = state.rooms[code];
             if (createMode || !existing) {
-                if (!isHost()) {
-                    toast('Phòng chưa tồn tại. Chỉ Chỉ huy chính mới được tạo phòng.');
-                    return;
-                }
+                if (!isHost()) { toast('Phòng chưa tồn tại. Chỉ Chỉ huy chính mới được tạo phòng.'); return; }
                 state.rooms[code] = {
                     hostUid: state.userId,
                     deputies: [],
@@ -859,7 +793,6 @@
             saveRoomSnapshot();
             renderMessages();
             refreshRoleUI();
-            renderCloudRoomMenu();
             draw();
             toast(createMode ? `Đã tạo phòng ${code}` : `Đã vào phòng ${code}`);
         }
@@ -896,321 +829,270 @@
             };
         }
 
-        function drawFactionFrame(ctx, faction, size) {
+        function drawFactionFrame(tctx, faction, size) {
             const color = FACTION_META[faction]?.color || '#38bdf8';
-            ctx.save();
-            ctx.strokeStyle = color;
-            ctx.fillStyle = 'rgba(13, 17, 20, 0.92)';
-            ctx.lineWidth = 2.5;
-
+            tctx.save();
+            tctx.strokeStyle = color;
+            tctx.fillStyle = 'rgba(13, 17, 20, 0.92)';
+            tctx.lineWidth = 2.5;
             if (faction === 'friendly') {
-                // Shield / NATO rectangular frame
-                ctx.beginPath();
-                ctx.roundRect(-size, -size * 0.72, size * 2, size * 1.44, 3);
-                ctx.fill();
-                ctx.stroke();
+                tctx.beginPath(); tctx.roundRect(-size, -size * 0.72, size * 2, size * 1.44, 3); tctx.fill(); tctx.stroke();
             } else if (faction === 'enemy') {
-                // Aggressive diamond frame
-                ctx.beginPath();
-                ctx.moveTo(0, -size * 1.15);
-                ctx.lineTo(size * 1.15, 0);
-                ctx.lineTo(0, size * 1.15);
-                ctx.lineTo(-size * 1.15, 0);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
+                tctx.beginPath(); tctx.moveTo(0, -size * 1.15); tctx.lineTo(size * 1.15, 0); tctx.lineTo(0, size * 1.15); tctx.lineTo(-size * 1.15, 0); tctx.closePath(); tctx.fill(); tctx.stroke();
             } else if (faction === 'ally') {
-                // Spiked hex / star badge
-                ctx.beginPath();
+                tctx.beginPath();
                 for (let i = 0; i < 6; i++) {
                     const a = (Math.PI / 3) * i - Math.PI / 2;
-                    const x = Math.cos(a) * size;
-                    const y = Math.sin(a) * size;
-                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                    const x = Math.cos(a) * size, y = Math.sin(a) * size;
+                    if (i === 0) tctx.moveTo(x, y); else tctx.lineTo(x, y);
                 }
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
+                tctx.closePath(); tctx.fill(); tctx.stroke();
             } else {
-                // Neutral jagged triangle frame
-                ctx.beginPath();
-                ctx.moveTo(0, -size * 1.1);
-                ctx.lineTo(size * 1.1, size * 0.95);
-                ctx.lineTo(-size * 1.1, size * 0.95);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
+                tctx.beginPath(); tctx.moveTo(0, -size * 1.1); tctx.lineTo(size * 1.1, size * 0.95); tctx.lineTo(-size * 1.1, size * 0.95); tctx.closePath(); tctx.fill(); tctx.stroke();
             }
-            ctx.restore();
+            tctx.restore();
         }
 
-        function drawUnitSymbol(ctx, unitType, color) {
-            ctx.save();
-            ctx.strokeStyle = color;
-            ctx.fillStyle = color;
-            ctx.lineWidth = 2;
-
+        function drawUnitSymbol(tctx, unitType, color) {
+            tctx.save();
+            tctx.strokeStyle = color;
+            tctx.fillStyle = color;
+            tctx.lineWidth = 2;
             if (unitType === 'infantry') {
-                ctx.beginPath();
-                ctx.moveTo(-10, -8); ctx.lineTo(10, 8);
-                ctx.moveTo(10, -8); ctx.lineTo(-10, 8);
-                ctx.stroke();
+                tctx.beginPath(); tctx.moveTo(-10, -8); tctx.lineTo(10, 8); tctx.moveTo(10, -8); tctx.lineTo(-10, 8); tctx.stroke();
             } else if (unitType === 'armor') {
-                ctx.strokeRect(-11, -6, 22, 12);
-                ctx.beginPath(); ctx.arc(0, 0, 4, 0, Math.PI * 2); ctx.stroke();
+                tctx.strokeRect(-11, -6, 22, 12); tctx.beginPath(); tctx.arc(0, 0, 4, 0, Math.PI * 2); tctx.stroke();
             } else if (unitType === 'artillery') {
-                ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, Math.PI * 2); ctx.fill();
-                ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(0, 11); ctx.moveTo(-11, 0); ctx.lineTo(11, 0); ctx.stroke();
+                tctx.beginPath(); tctx.arc(0, 0, 4.5, 0, Math.PI * 2); tctx.fill();
+                tctx.beginPath(); tctx.moveTo(0, -11); tctx.lineTo(0, 11); tctx.moveTo(-11, 0); tctx.lineTo(11, 0); tctx.stroke();
             } else if (unitType === 'air') {
-                ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(12, 8); ctx.lineTo(-12, 8); ctx.closePath(); ctx.stroke();
+                tctx.beginPath(); tctx.moveTo(0, -10); tctx.lineTo(12, 8); tctx.lineTo(-12, 8); tctx.closePath(); tctx.stroke();
             } else if (unitType === 'naval') {
-                ctx.beginPath(); ctx.moveTo(-12, 0); ctx.quadraticCurveTo(0, 11, 12, 0); ctx.stroke();
+                tctx.beginPath(); tctx.moveTo(-12, 0); tctx.quadraticCurveTo(0, 11, 12, 0); tctx.stroke();
             } else {
-                // HQ
-                ctx.beginPath(); ctx.moveTo(-12, 7); ctx.lineTo(12, -7); ctx.moveTo(12, 7); ctx.lineTo(-12, -7); ctx.stroke();
-                ctx.strokeRect(-6, -6, 12, 12);
+                tctx.beginPath(); tctx.moveTo(-12, 7); tctx.lineTo(12, -7); tctx.moveTo(12, 7); tctx.lineTo(-12, -7); tctx.stroke();
+                tctx.strokeRect(-6, -6, 12, 12);
             }
-            ctx.restore();
+            tctx.restore();
         }
 
-        function drawElement(el) {
+        function drawElementOnContext(tctx, el) {
             const color = el.color || FACTION_META[el.faction]?.color || '#38bdf8';
-            ctx.save();
             const isSel = el.id === state.selectedId;
+            tctx.save();
 
             if (el.type === 'unit') {
-                ctx.translate(el.x, el.y);
-                drawFactionFrame(ctx, el.faction, 20);
-                drawUnitSymbol(ctx, el.unitType, color);
+                tctx.translate(el.x, el.y);
+                drawFactionFrame(tctx, el.faction, 20);
+                drawUnitSymbol(tctx, el.unitType, color);
                 if (isSel) {
-                    ctx.strokeStyle = '#ffffff';
-                    ctx.setLineDash([4, 3]);
-                    ctx.strokeRect(-26, -26, 52, 52);
+                    tctx.strokeStyle = '#ffffff';
+                    tctx.setLineDash([4, 3]);
+                    tctx.strokeRect(-26, -26, 52, 52);
                 }
             } else if (el.type === 'freehand' && Array.isArray(el.points) && el.points.length > 1) {
-                ctx.strokeStyle = color;
-                ctx.lineWidth = (el.width || state.strokeWidth || 3.5) + (isSel ? 1.5 : 0);
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
-                ctx.beginPath();
-                ctx.moveTo(el.points[0].x, el.points[0].y);
-                for (let i = 1; i < el.points.length; i++) {
-                    ctx.lineTo(el.points[i].x, el.points[i].y);
-                }
-                ctx.stroke();
+                tctx.strokeStyle = color;
+                tctx.lineWidth = (el.width || state.strokeWidth || 3.5) + (isSel ? 1.5 : 0);
+                tctx.lineCap = 'round';
+                tctx.lineJoin = 'round';
+                tctx.beginPath();
+                tctx.moveTo(el.points[0].x, el.points[0].y);
+                for (let i = 1; i < el.points.length; i++) tctx.lineTo(el.points[i].x, el.points[i].y);
+                tctx.stroke();
             } else if (el.type === 'arrow' || el.type === 'line') {
-                ctx.strokeStyle = color;
-                ctx.lineWidth = (el.width || state.strokeWidth || 3.5) + (isSel ? 1.5 : 0);
-                ctx.beginPath();
-                ctx.moveTo(el.x1, el.y1);
-                ctx.lineTo(el.x2, el.y2);
-                ctx.stroke();
+                tctx.strokeStyle = color;
+                tctx.lineWidth = (el.width || state.strokeWidth || 3.5) + (isSel ? 1.5 : 0);
+                tctx.beginPath(); tctx.moveTo(el.x1, el.y1); tctx.lineTo(el.x2, el.y2); tctx.stroke();
                 if (el.type === 'arrow') {
                     const ang = Math.atan2(el.y2 - el.y1, el.x2 - el.x1);
-                    const head = 14;
-                    ctx.fillStyle = color;
-                    ctx.beginPath();
-                    ctx.moveTo(el.x2, el.y2);
-                    ctx.lineTo(el.x2 - head * Math.cos(ang - 0.45), el.y2 - head * Math.sin(ang - 0.45));
-                    ctx.lineTo(el.x2 - head * Math.cos(ang + 0.45), el.y2 - head * Math.sin(ang + 0.45));
-                    ctx.closePath();
-                    ctx.fill();
+                    tctx.fillStyle = color;
+                    tctx.beginPath();
+                    tctx.moveTo(el.x2, el.y2);
+                    tctx.lineTo(el.x2 - 14 * Math.cos(ang - 0.45), el.y2 - 14 * Math.sin(ang - 0.45));
+                    tctx.lineTo(el.x2 - 14 * Math.cos(ang + 0.45), el.y2 - 14 * Math.sin(ang + 0.45));
+                    tctx.closePath(); tctx.fill();
                 }
             } else if (el.type === 'rect' || el.type === 'zone') {
                 const x = Math.min(el.x1, el.x2), y = Math.min(el.y1, el.y2);
                 const w = Math.abs(el.x2 - el.x1), h = Math.abs(el.y2 - el.y1);
-                ctx.fillStyle = color + (el.type === 'zone' ? '22' : '12');
-                ctx.strokeStyle = color;
-                if (el.type === 'zone') ctx.setLineDash([7, 5]);
-                ctx.lineWidth = (el.width || state.strokeWidth || 2.5) + (isSel ? 1.5 : 0);
-                ctx.fillRect(x, y, w, h);
-                ctx.strokeRect(x, y, w, h);
+                tctx.fillStyle = color + (el.type === 'zone' ? '22' : '12');
+                tctx.strokeStyle = color;
+                if (el.type === 'zone') tctx.setLineDash([7, 5]);
+                tctx.lineWidth = (el.width || state.strokeWidth || 2.5) + (isSel ? 1.5 : 0);
+                tctx.fillRect(x, y, w, h); tctx.strokeRect(x, y, w, h);
             } else if (el.type === 'circle') {
-                const rx = Math.abs(el.x2 - el.x1);
-                const ry = Math.abs(el.y2 - el.y1);
-                const r = Math.max(4, Math.hypot(rx, ry) * 0.7);
-                ctx.fillStyle = color + '14';
-                ctx.strokeStyle = color;
-                ctx.lineWidth = (el.width || state.strokeWidth || 3) + (isSel ? 1.5 : 0);
-                ctx.beginPath();
-                ctx.arc(el.x1, el.y1, r, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
+                const r = Math.max(4, Math.hypot(el.x2 - el.x1, el.y2 - el.y1) * 0.7);
+                tctx.fillStyle = color + '14'; tctx.strokeStyle = color;
+                tctx.lineWidth = (el.width || state.strokeWidth || 3) + (isSel ? 1.5 : 0);
+                tctx.beginPath(); tctx.arc(el.x1, el.y1, r, 0, Math.PI * 2); tctx.fill(); tctx.stroke();
             } else if (el.type === 'triangle') {
-                const topX = (el.x1 + el.x2) / 2;
-                const topY = Math.min(el.y1, el.y2);
-                const baseY = Math.max(el.y1, el.y2);
-                ctx.fillStyle = color + '16';
-                ctx.strokeStyle = color;
-                ctx.lineWidth = (el.width || state.strokeWidth || 3) + (isSel ? 1.5 : 0);
-                ctx.beginPath();
-                ctx.moveTo(topX, topY);
-                ctx.lineTo(el.x2, baseY);
-                ctx.lineTo(el.x1, baseY);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
+                const topX = (el.x1 + el.x2) / 2, topY = Math.min(el.y1, el.y2), baseY = Math.max(el.y1, el.y2);
+                tctx.fillStyle = color + '16'; tctx.strokeStyle = color;
+                tctx.lineWidth = (el.width || state.strokeWidth || 3) + (isSel ? 1.5 : 0);
+                tctx.beginPath(); tctx.moveTo(topX, topY); tctx.lineTo(el.x2, baseY); tctx.lineTo(el.x1, baseY); tctx.closePath();
+                tctx.fill(); tctx.stroke();
             } else if (el.type === 'marker') {
-                ctx.translate(el.x, el.y);
-                ctx.strokeStyle = color;
-                ctx.lineWidth = 2.5;
-                ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.stroke();
-                ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(20, 0); ctx.moveTo(0, -20); ctx.lineTo(0, 20); ctx.stroke();
+                tctx.translate(el.x, el.y);
+                tctx.strokeStyle = color; tctx.lineWidth = 2.5;
+                tctx.beginPath(); tctx.arc(0, 0, 14, 0, Math.PI * 2); tctx.stroke();
+                tctx.beginPath(); tctx.moveTo(-20, 0); tctx.lineTo(20, 0); tctx.moveTo(0, -20); tctx.lineTo(0, 20); tctx.stroke();
+            } else if (el.type === 'note') {
+                const text = el.text || 'GHI CHÚ';
+                tctx.font = '600 13px "JetBrains Mono", monospace';
+                const padX = 10, padY = 6;
+                const tw = tctx.measureText(text).width;
+                const boxW = tw + padX * 2, boxH = 26;
+                tctx.fillStyle = 'rgba(16, 20, 23, 0.94)';
+                tctx.strokeStyle = isSel ? '#ffffff' : color;
+                tctx.lineWidth = isSel ? 2 : 1.5;
+                tctx.beginPath(); tctx.roundRect(el.x, el.y, boxW, boxH, 3); tctx.fill(); tctx.stroke();
+                tctx.fillStyle = color;
+                tctx.fillText(text, el.x + padX, el.y + padY + 11);
             }
-            ctx.restore();
+            tctx.restore();
         }
 
         function draw() {
             const rect = canvas.parentElement.getBoundingClientRect();
             ctx.clearRect(0, 0, rect.width, rect.height);
-
             ctx.save();
             ctx.translate(state.panX, state.panY);
             ctx.scale(state.zoom, state.zoom);
 
-            // Infinite tactical background & grid in visible world bounds
             const left = (-state.panX) / state.zoom;
             const top = (-state.panY) / state.zoom;
             const right = left + rect.width / state.zoom;
             const bottom = top + rect.height / state.zoom;
 
             if (state.bgMedia.type === 'image' && bgImageObj) {
-                ctx.save();
-                ctx.globalAlpha = state.bgMedia.opacity;
-                ctx.drawImage(bgImageObj, left, top, right - left, bottom - top);
-                ctx.restore();
+                ctx.save(); ctx.globalAlpha = state.bgMedia.opacity;
+                ctx.drawImage(bgImageObj, left, top, right - left, bottom - top); ctx.restore();
             } else if (!state.bgMedia.type) {
                 ctx.fillStyle = '#0d1215';
                 ctx.fillRect(left, top, right - left, bottom - top);
             }
 
             if (state.mapOverlay.url && mapOverlayImg) {
-                ctx.save();
-                ctx.globalAlpha = state.mapOverlay.opacity;
+                ctx.save(); ctx.globalAlpha = state.mapOverlay.opacity;
                 const ow = state.mapOverlay.w * state.mapOverlay.scale;
                 const oh = state.mapOverlay.h * state.mapOverlay.scale;
                 ctx.drawImage(mapOverlayImg, state.mapOverlay.x, state.mapOverlay.y, ow, oh);
-                ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
-                ctx.lineWidth = 2 / state.zoom;
-                ctx.strokeRect(state.mapOverlay.x, state.mapOverlay.y, ow, oh);
-                ctx.restore();
+                ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)'; ctx.lineWidth = 2 / state.zoom;
+                ctx.strokeRect(state.mapOverlay.x, state.mapOverlay.y, ow, oh); ctx.restore();
             }
-
-            const startX = Math.floor(left / GRID_STEP) * GRID_STEP;
-            const startY = Math.floor(top / GRID_STEP) * GRID_STEP;
 
             ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
             ctx.lineWidth = 1 / state.zoom;
-            for (let x = startX; x <= right; x += GRID_STEP) {
+            for (let x = Math.floor(left / GRID_STEP) * GRID_STEP; x <= right; x += GRID_STEP) {
                 ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
             }
-            for (let y = startY; y <= bottom; y += GRID_STEP) {
+            for (let y = Math.floor(top / GRID_STEP) * GRID_STEP; y <= bottom; y += GRID_STEP) {
                 ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
             }
 
-            // Origin crosshairs (0,0) for infinite map reference
-            ctx.strokeStyle = 'rgba(220, 38, 38, 0.45)';
-            ctx.lineWidth = 2 / state.zoom;
-            ctx.beginPath();
-            ctx.moveTo(0, top); ctx.lineTo(0, bottom);
-            ctx.moveTo(left, 0); ctx.lineTo(right, 0);
-            ctx.stroke();
+            ctx.strokeStyle = 'rgba(220, 38, 38, 0.45)'; ctx.lineWidth = 2 / state.zoom;
+            ctx.beginPath(); ctx.moveTo(0, top); ctx.lineTo(0, bottom); ctx.moveTo(left, 0); ctx.lineTo(right, 0); ctx.stroke();
 
-            state.elements.forEach(drawElement);
-            if (draftEl) drawElement(draftEl);
-
+            state.elements.forEach(el => drawElementOnContext(ctx, el));
+            if (draftEl) drawElementOnContext(ctx, draftEl);
             ctx.restore();
 
             document.getElementById('hud-count').textContent = state.elements.length;
             document.getElementById('hud-zoom').textContent = `${Math.round(state.zoom * 100)}%`;
         }
 
+        function openNoteEditor(clientX, clientY, worldPt, existingNote) {
+            const editor = document.getElementById('note-editor');
+            const input = document.getElementById('note-input');
+            editingNoteId = existingNote ? existingNote.id : null;
+            pendingNoteWorld = worldPt;
+            input.value = existingNote ? existingNote.text : '';
+            editor.style.left = `${Math.max(12, Math.min(window.innerWidth - 320, clientX))}px`;
+            editor.style.top = `${Math.max(60, Math.min(window.innerHeight - 120, clientY))}px`;
+            editor.classList.remove('hidden');
+            input.focus();
+        }
+
+        function commitNoteEditor() {
+            const input = document.getElementById('note-input');
+            const text = input.value.trim();
+            document.getElementById('note-editor').classList.add('hidden');
+            if (!text) { editingNoteId = null; pendingNoteWorld = null; return; }
+
+            if (editingNoteId) {
+                const target = state.elements.find(e => e.id === editingNoteId);
+                if (target) target.text = text;
+            } else if (pendingNoteWorld) {
+                state.elements.push({
+                    id: 'n_' + Date.now(),
+                    type: 'note',
+                    faction: state.faction,
+                    color: state.drawColor || '#fbbf24',
+                    text,
+                    x: pendingNoteWorld.x,
+                    y: pendingNoteWorld.y
+                });
+            }
+            editingNoteId = null;
+            pendingNoteWorld = null;
+            pushHistory();
+            draw();
+        }
+
+        document.getElementById('btn-note-save').addEventListener('click', commitNoteEditor);
+        document.getElementById('btn-note-cancel').addEventListener('click', () => {
+            editingNoteId = null;
+            pendingNoteWorld = null;
+            document.getElementById('note-editor').classList.add('hidden');
+        });
+        document.getElementById('note-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') commitNoteEditor();
+            if (e.key === 'Escape') document.getElementById('btn-note-cancel').click();
+        });
+
         function buildFullMapExportCanvas() {
             let minX = -600, minY = -400, maxX = 600, maxY = 400;
             state.elements.forEach(el => {
-                const pts = el.type === 'unit' || el.type === 'marker'
+                const pts = el.type === 'unit' || el.type === 'marker' || el.type === 'note'
                     ? [[el.x, el.y]]
                     : [[el.x1, el.y1], [el.x2, el.y2]];
                 pts.forEach(([x, y]) => {
-                    if (typeof x === 'number') {
-                        minX = Math.min(minX, x - 160);
-                        maxX = Math.max(maxX, x + 160);
-                    }
-                    if (typeof y === 'number') {
-                        minY = Math.min(minY, y - 160);
-                        maxY = Math.max(maxY, y + 160);
-                    }
+                    if (typeof x === 'number') { minX = Math.min(minX, x - 180); maxX = Math.max(maxX, x + 180); }
+                    if (typeof y === 'number') { minY = Math.min(minY, y - 160); maxY = Math.max(maxY, y + 160); }
                 });
             });
 
             const exportW = Math.min(4800, Math.max(1600, maxX - minX));
             const exportH = Math.min(3200, Math.max(1000, maxY - minY));
             const out = document.createElement('canvas');
-            out.width = exportW;
-            out.height = exportH;
+            out.width = exportW; out.height = exportH;
             const octx = out.getContext('2d');
 
             octx.fillStyle = '#0d1215';
             octx.fillRect(0, 0, exportW, exportH);
-
             if (state.bgMedia.type === 'image' && bgImageObj) {
-                octx.save();
-                octx.globalAlpha = state.bgMedia.opacity;
-                octx.drawImage(bgImageObj, 0, 0, exportW, exportH);
-                octx.restore();
+                octx.save(); octx.globalAlpha = state.bgMedia.opacity;
+                octx.drawImage(bgImageObj, 0, 0, exportW, exportH); octx.restore();
             }
 
-            octx.save();
-            octx.translate(-minX, -minY);
-            octx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
-            octx.lineWidth = 1;
+            octx.save(); octx.translate(-minX, -minY);
+            if (state.mapOverlay.url && mapOverlayImg) {
+                octx.save(); octx.globalAlpha = state.mapOverlay.opacity;
+                octx.drawImage(mapOverlayImg, state.mapOverlay.x, state.mapOverlay.y, state.mapOverlay.w * state.mapOverlay.scale, state.mapOverlay.h * state.mapOverlay.scale);
+                octx.restore();
+            }
+            octx.strokeStyle = 'rgba(148, 163, 184, 0.16)'; octx.lineWidth = 1;
             for (let x = Math.floor(minX / GRID_STEP) * GRID_STEP; x <= maxX; x += GRID_STEP) {
                 octx.beginPath(); octx.moveTo(x, minY); octx.lineTo(x, maxY); octx.stroke();
             }
             for (let y = Math.floor(minY / GRID_STEP) * GRID_STEP; y <= maxY; y += GRID_STEP) {
                 octx.beginPath(); octx.moveTo(minX, y); octx.lineTo(maxX, y); octx.stroke();
             }
-
-            const prevCtx = ctx;
-            // Draw elements using local helper
-            state.elements.forEach(el => {
-                const color = FACTION_META[el.faction]?.color || '#38bdf8';
-                octx.save();
-                if (el.type === 'unit') {
-                    octx.translate(el.x, el.y);
-                    drawFactionFrame(octx, el.faction, 20);
-                    drawUnitSymbol(octx, el.unitType, color);
-                } else if (el.type === 'arrow' || el.type === 'line') {
-                    octx.strokeStyle = color;
-                    octx.lineWidth = 3.5;
-                    octx.beginPath(); octx.moveTo(el.x1, el.y1); octx.lineTo(el.x2, el.y2); octx.stroke();
-                    if (el.type === 'arrow') {
-                        const ang = Math.atan2(el.y2 - el.y1, el.x2 - el.x1);
-                        octx.fillStyle = color;
-                        octx.beginPath();
-                        octx.moveTo(el.x2, el.y2);
-                        octx.lineTo(el.x2 - 14 * Math.cos(ang - 0.45), el.y2 - 14 * Math.sin(ang - 0.45));
-                        octx.lineTo(el.x2 - 14 * Math.cos(ang + 0.45), el.y2 - 14 * Math.sin(ang + 0.45));
-                        octx.closePath(); octx.fill();
-                    }
-                } else if (el.type === 'zone') {
-                    const x = Math.min(el.x1, el.x2), y = Math.min(el.y1, el.y2);
-                    octx.fillStyle = color + '22'; octx.strokeStyle = color; octx.setLineDash([7, 5]); octx.lineWidth = 2.5;
-                    octx.fillRect(x, y, Math.abs(el.x2 - el.x1), Math.abs(el.y2 - el.y1));
-                    octx.strokeRect(x, y, Math.abs(el.x2 - el.x1), Math.abs(el.y2 - el.y1));
-                } else if (el.type === 'marker') {
-                    octx.translate(el.x, el.y);
-                    octx.strokeStyle = color; octx.lineWidth = 2.5;
-                    octx.beginPath(); octx.arc(0, 0, 14, 0, Math.PI * 2); octx.stroke();
-                    octx.beginPath(); octx.moveTo(-20, 0); octx.lineTo(20, 0); octx.moveTo(0, -20); octx.lineTo(0, 20); octx.stroke();
-                }
-                octx.restore();
-            });
+            state.elements.forEach(el => drawElementOnContext(octx, el));
             octx.restore();
 
-            // Header stamp for print/PDF
             octx.fillStyle = 'rgba(16, 20, 23, 0.9)';
-            octx.fillRect(16, 16, 540, 44);
+            octx.fillRect(16, 16, 560, 44);
             octx.fillStyle = '#fbbf24';
             octx.font = 'bold 16px monospace';
             octx.fillText(`IRON-GATE // PHÒNG: ${state.roomId || 'LOCAL'} // ĐƠN VỊ: ${state.elements.length}`, 28, 44);
@@ -1227,11 +1109,7 @@
             const dataUrl = fullCanvas.toDataURL('image/png');
             const win = window.open('', '_blank');
             if (win) {
-                win.document.write(`
-                    <html><head><title>Sơ đồ tác chiến - ${state.roomId || 'LOCAL'}</title>
-                    <style>body{margin:0;background:#090b0c;display:flex;justify-content:center;align-items:center;}img{max-width:100%;height:auto;}</style>
-                    </head><body><img src="${dataUrl}" onload="window.print();"/></body></html>
-                `);
+                win.document.write(`<html><head><title>Sơ đồ tác chiến - ${state.roomId || 'LOCAL'}</title><style>body{margin:0;background:#090b0c;display:flex;justify-content:center;align-items:center;}img{max-width:100%;height:auto;}</style></head><body><img src="${dataUrl}" onload="window.print();"/></body></html>`);
                 win.document.close();
             } else {
                 window.print();
@@ -1255,7 +1133,7 @@
                     await refreshCloudRoomsMenu();
                     toast(`Đã lưu phòng ${roomCode} lên Cloud.`);
                     return;
-                } catch (err) {
+                } catch {
                     toast('Cloud chưa cấu hình, đã lưu tạm trong phiên.');
                     return;
                 }
@@ -1275,15 +1153,10 @@
                     state.deputies = data.deputies || [];
                     state.elements = data.elements || [];
                     state.messages = data.messages || [];
-                    renderMessages();
-                    refreshRoleUI();
-                    draw();
+                    renderMessages(); refreshRoleUI(); draw();
                     toast(`Đã tải phòng ${roomCode} từ Cloud.`);
                     return;
-                } catch {
-                    toast('Không thể tải từ Cloud.');
-                    return;
-                }
+                } catch { toast('Không thể tải từ Cloud.'); return; }
             }
             toast('Cloud chưa sẵn sàng.');
         }
@@ -1293,74 +1166,61 @@
                 const el = state.elements[i];
                 if (el.type === 'unit' || el.type === 'marker') {
                     if (Math.hypot(wx - el.x, wy - el.y) <= 28) return el;
+                } else if (el.type === 'note') {
+                    const w = Math.max(80, (el.text || '').length * 8 + 20);
+                    if (wx >= el.x && wx <= el.x + w && wy >= el.y && wy <= el.y + 30) return el;
                 }
             }
             return null;
         }
 
-        // Canvas events
         canvas.addEventListener('mousedown', (e) => {
             const pt = screenToWorld(e.clientX, e.clientY);
             dragStart = { x: e.clientX, y: e.clientY, wx: pt.x, wy: pt.y };
 
-            if (e.button === 1 || e.shiftKey) {
-                isDragging = true;
-                dragMode = 'pan';
-                return;
-            }
+            if (e.button === 1 || e.shiftKey) { isDragging = true; dragMode = 'pan'; return; }
 
             if (state.unitType) {
-                if (!canDeputyDeploy()) {
-                    toast('Bạn không có quyền triển khai lực lượng.');
-                    return;
-                }
-                state.elements.push({
-                    id: 'u_' + Date.now(),
-                    type: 'unit',
-                    unitType: state.unitType,
-                    faction: state.faction,
-                    x: pt.x,
-                    y: pt.y
-                });
+                if (!canDeputyDeploy()) { toast('Bạn không có quyền triển khai lực lượng.'); return; }
+                state.elements.push({ id: 'u_' + Date.now(), type: 'unit', unitType: state.unitType, faction: state.faction, x: pt.x, y: pt.y });
                 state.unitType = null;
                 document.getElementById('deploy-status').textContent = 'Chọn để đặt';
-                pushHistory();
-                draw();
+                pushHistory(); draw(); return;
+            }
+
+            if (state.tool === 'note') {
+                if (!canDeputyDraw()) { toast('Bạn không có quyền ghi chú.'); return; }
+                openNoteEditor(e.clientX, e.clientY, pt, null);
                 return;
             }
 
             if (state.tool === 'select') {
                 const hit = hitTest(pt.x, pt.y);
                 state.selectedId = hit ? hit.id : null;
-                if (hit && canDeputyDeploy()) {
-                    isDragging = true;
-                    dragMode = 'move';
-                } else {
-                    isDragging = true;
-                    dragMode = 'pan';
-                }
-                draw();
-                return;
+                if (hit && canDeputyDeploy()) { isDragging = true; dragMode = 'move'; }
+                else { isDragging = true; dragMode = 'pan'; }
+                draw(); return;
             }
 
-            if (!canDeputyDraw()) {
-                toast('Bạn không có quyền vẽ hoặc đặt mục tiêu.');
-                return;
-            }
+            if (!canDeputyDraw()) { toast('Bạn không có quyền vẽ hoặc đặt mục tiêu.'); return; }
 
             if (state.tool === 'marker') {
                 state.elements.push({ id: 'm_' + Date.now(), type: 'marker', faction: state.faction, x: pt.x, y: pt.y });
-                pushHistory();
-                draw();
-                return;
+                pushHistory(); draw(); return;
             }
 
-            isDragging = true;
-            dragMode = 'draw';
-            if (state.tool === 'freehand') {
-                draftEl = { id: 'f_' + Date.now(), type: 'freehand', faction: state.faction, color: state.drawColor, width: state.strokeWidth, points: [{ x: pt.x, y: pt.y }] };
-            } else {
-                draftEl = { id: 'd_' + Date.now(), type: state.tool, faction: state.faction, color: state.drawColor, width: state.strokeWidth, x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y };
+            isDragging = true; dragMode = 'draw';
+            draftEl = state.tool === 'freehand'
+                ? { id: 'f_' + Date.now(), type: 'freehand', faction: state.faction, color: state.drawColor, width: state.strokeWidth, points: [{ x: pt.x, y: pt.y }] }
+                : { id: 'd_' + Date.now(), type: state.tool, faction: state.faction, color: state.drawColor, width: state.strokeWidth, x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y };
+        });
+
+        canvas.addEventListener('dblclick', (e) => {
+            if (!canDeputyDraw()) return;
+            const pt = screenToWorld(e.clientX, e.clientY);
+            const hit = hitTest(pt.x, pt.y);
+            if (hit && hit.type === 'note') {
+                openNoteEditor(e.clientX, e.clientY, pt, hit);
             }
         });
 
@@ -1368,73 +1228,47 @@
             if (!isDragging) return;
             const pt = screenToWorld(e.clientX, e.clientY);
             if (dragMode === 'pan') {
-                state.panX += e.clientX - dragStart.x;
-                state.panY += e.clientY - dragStart.y;
-                dragStart.x = e.clientX;
-                dragStart.y = e.clientY;
-                draw();
+                state.panX += e.clientX - dragStart.x; state.panY += e.clientY - dragStart.y;
+                dragStart.x = e.clientX; dragStart.y = e.clientY; draw();
             } else if (dragMode === 'move' && state.selectedId) {
                 const el = state.elements.find(item => item.id === state.selectedId);
                 if (el) {
-                    el.x += pt.x - dragStart.wx;
-                    el.y += pt.y - dragStart.wy;
-                    dragStart.wx = pt.x;
-                    dragStart.wy = pt.y;
-                    draw();
+                    el.x += pt.x - dragStart.wx; el.y += pt.y - dragStart.wy;
+                    dragStart.wx = pt.x; dragStart.wy = pt.y; draw();
                 }
             } else if (dragMode === 'draw' && draftEl) {
-                if (draftEl.type === 'freehand') {
-                    draftEl.points.push({ x: pt.x, y: pt.y });
-                } else {
-                    draftEl.x2 = pt.x;
-                    draftEl.y2 = pt.y;
-                }
+                if (draftEl.type === 'freehand') draftEl.points.push({ x: pt.x, y: pt.y });
+                else { draftEl.x2 = pt.x; draftEl.y2 = pt.y; }
                 draw();
             }
         });
 
         window.addEventListener('mouseup', () => {
             if (!isDragging) return;
-            if (dragMode === 'draw' && draftEl) {
-                state.elements.push(draftEl);
-                draftEl = null;
-                pushHistory();
-            } else if (dragMode === 'move') {
-                pushHistory();
-            }
-            isDragging = false;
-            dragMode = null;
-            draw();
+            if (dragMode === 'draw' && draftEl) { state.elements.push(draftEl); draftEl = null; pushHistory(); }
+            else if (dragMode === 'move') pushHistory();
+            isDragging = false; dragMode = null; draw();
         });
 
         canvas.addEventListener('wheel', (e) => {
             e.preventDefault();
-            const factor = e.deltaY < 0 ? 1.12 : 0.88;
-            state.zoom = Math.min(4, Math.max(0.05, state.zoom * factor));
+            state.zoom = Math.min(4, Math.max(0.05, state.zoom * (e.deltaY < 0 ? 1.12 : 0.88)));
             draw();
         }, { passive: false });
+
         function setActiveTool(toolName) {
-            state.tool = toolName;
-            state.unitType = null;
+            state.tool = toolName; state.unitType = null;
             document.getElementById('deploy-status').textContent = 'Chọn để đặt';
             document.querySelectorAll('.tool-btn').forEach(b => {
                 const active = b.dataset.tool === toolName;
-                b.className = `tool-btn px-2.5 py-1.5 rounded-sm font-mono text-[11px] shrink-0 ${active ? 'bg-red-800 text-white font-bold' : 'bg-deck-card hover:bg-stone-800 text-stone-200'}`;
+                const base = b.dataset.tool === 'note' ? 'text-amber-300' : 'text-stone-200';
+                b.className = `tool-btn px-2.5 py-1.5 rounded-sm font-mono text-[11px] shrink-0 ${active ? 'bg-red-800 text-white font-bold' : `bg-deck-card hover:bg-stone-800 ${base}`}`;
             });
         }
 
-        document.querySelectorAll('.tool-btn').forEach(btn => {
-            btn.addEventListener('click', () => setActiveTool(btn.dataset.tool));
-        });
-
-        document.getElementById('draw-color-picker').addEventListener('input', (e) => {
-            state.drawColor = e.target.value;
-        });
-
-        document.getElementById('stroke-width-select').addEventListener('change', (e) => {
-            state.strokeWidth = parseFloat(e.target.value) || 3.5;
-        });
-
+        document.querySelectorAll('.tool-btn').forEach(btn => btn.addEventListener('click', () => setActiveTool(btn.dataset.tool)));
+        document.getElementById('draw-color-picker').addEventListener('input', (e) => { state.drawColor = e.target.value; });
+        document.getElementById('stroke-width-select').addEventListener('change', (e) => { state.strokeWidth = parseFloat(e.target.value) || 3.5; });
         document.getElementById('btn-export-pdf').addEventListener('click', exportMapAsPdfOrPrint);
         document.getElementById('btn-save-cloud').addEventListener('click', savePlanToCloud);
 
@@ -1448,44 +1282,41 @@
 
         document.querySelectorAll('.unit-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                if (!canDeputyDeploy()) {
-                    toast('Bạn không có quyền triển khai lực lượng.');
-                    return;
-                }
+                if (!canDeputyDeploy()) { toast('Bạn không có quyền triển khai lực lượng.'); return; }
                 state.unitType = btn.dataset.unit;
                 document.getElementById('deploy-status').textContent = `Đặt: ${btn.textContent.trim()}`;
             });
         });
 
-        document.getElementById('btn-undo').addEventListener('click', () => {
+        function triggerUndo() {
             if (!canDeputyDelete() || state.historyIdx <= 0) return;
             state.historyIdx--;
             state.elements = JSON.parse(JSON.stringify(state.history[state.historyIdx]));
-            saveRoomSnapshot();
-            draw();
-        });
-
-        document.getElementById('btn-redo').addEventListener('click', () => {
+            saveRoomSnapshot(); draw(); toast('Đã hoàn tác (Undo).');
+        }
+        function triggerRedo() {
             if (!canDeputyDelete() || state.historyIdx >= state.history.length - 1) return;
             state.historyIdx++;
             state.elements = JSON.parse(JSON.stringify(state.history[state.historyIdx]));
-            saveRoomSnapshot();
-            draw();
-        });
+            saveRoomSnapshot(); draw(); toast('Đã làm lại (Redo).');
+        }
 
+        document.getElementById('btn-undo').addEventListener('click', triggerUndo);
+        document.getElementById('btn-redo').addEventListener('click', triggerRedo);
         document.getElementById('btn-delete-selected').addEventListener('click', () => {
             if (!canDeputyDelete() || !state.selectedId) return;
             state.elements = state.elements.filter(e => e.id !== state.selectedId);
-            state.selectedId = null;
-            pushHistory();
-            draw();
+            state.selectedId = null; pushHistory(); draw();
+        });
+        document.getElementById('btn-reset-view').addEventListener('click', () => { state.zoom = 1; state.panX = 20; state.panY = 20; draw(); });
+
+        window.addEventListener('keydown', (e) => {
+            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) triggerRedo(); else triggerUndo(); }
+            else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); triggerRedo(); }
         });
 
-        document.getElementById('btn-reset-view').addEventListener('click', () => {
-            state.zoom = 1; state.panX = 20; state.panY = 20; draw();
-        });
-
-        // Auth tabs & actions
+        // Auth & room controls
         document.getElementById('tab-auth-login').addEventListener('click', () => {
             authTab = 'login';
             document.getElementById('tab-auth-login').className = 'py-1.5 rounded-sm bg-red-800 text-white font-bold';
@@ -1497,22 +1328,15 @@
             document.getElementById('tab-auth-login').className = 'py-1.5 rounded-sm text-deck-dim hover:text-white font-bold';
         });
         document.getElementById('btn-gate-auth').addEventListener('click', handleAuth);
-
         document.getElementById('btn-gate-logout').addEventListener('click', () => {
-            state.isAuthenticated = false;
-            state.userId = '';
-            state.callsign = 'CHƯA ĐĂNG NHẬP';
-            state.roomId = null;
-            state.hostUid = null;
-            state.deputies = [];
+            state.isAuthenticated = false; state.userId = ''; state.callsign = 'CHƯA ĐĂNG NHẬP';
+            state.roomId = null; state.hostUid = null; state.deputies = [];
             document.getElementById('gate-auth-status').textContent = 'CHƯA XÁC THỰC';
             document.getElementById('gate-auth-status').className = 'px-2 py-0.5 rounded-sm bg-red-950 text-red-300 border border-red-700/60 text-[10px]';
             document.getElementById('gate-room-section').classList.add('opacity-45', 'pointer-events-none');
             document.getElementById('btn-gate-logout').classList.add('hidden');
-            refreshRoleUI();
-            toast('Đã đăng xuất.');
+            refreshRoleUI(); toast('Đã đăng xuất.');
         });
-
         document.getElementById('btn-gate-create-room').addEventListener('click', () => enterOrCreateRoom(document.getElementById('gate-room-id').value, true));
         document.getElementById('btn-gate-join-room').addEventListener('click', () => enterOrCreateRoom(document.getElementById('gate-room-id').value, false));
         document.getElementById('btn-create-room').addEventListener('click', () => enterOrCreateRoom(document.getElementById('room-input').value, true));
@@ -1527,18 +1351,17 @@
             const text = inp.value.trim();
             if (!text) return;
             state.messages.push({ sender: state.callsign, text });
-            inp.value = '';
-            saveRoomSnapshot();
-            renderMessages();
+            inp.value = ''; saveRoomSnapshot(); renderMessages();
         });
 
-        // Host-only Setting Modal logic
+        // Settings modal & backgrounds
         function syncSettingsModalFromState() {
             document.getElementById('perm-deploy').checked = Boolean(state.deputyPerms.deploy);
             document.getElementById('perm-draw').checked = Boolean(state.deputyPerms.draw);
             document.getElementById('perm-delete').checked = Boolean(state.deputyPerms.delete);
             document.getElementById('perm-chat').checked = Boolean(state.deputyPerms.chat);
             document.getElementById('bg-opacity-range').value = state.bgMedia.opacity;
+            document.getElementById('menu-bg-opacity-range').value = state.menuBg.opacity;
         }
 
         function applyBackgroundVideoUI() {
@@ -1549,81 +1372,20 @@
                 videoEl.classList.remove('hidden');
                 videoEl.play().catch(() => {});
             } else {
-                videoEl.pause();
-                videoEl.removeAttribute('src');
-                videoEl.classList.add('hidden');
+                videoEl.pause(); videoEl.removeAttribute('src'); videoEl.classList.add('hidden');
             }
-        }
-
-        document.getElementById('btn-open-settings').addEventListener('click', () => {
-            if (!isHost()) { toast('Chỉ Chỉ huy chính mới được vào Setting.'); return; }
-            syncSettingsModalFromState();
-            document.getElementById('settings-modal').classList.remove('hidden');
-        });
-
-        document.getElementById('btn-close-settings').addEventListener('click', () => {
-            document.getElementById('settings-modal').classList.add('hidden');
-        });
-
-        function triggerUndo() {
-            if (!canDeputyDelete() || state.historyIdx <= 0) return;
-            state.historyIdx--;
-            state.elements = JSON.parse(JSON.stringify(state.history[state.historyIdx]));
-            saveRoomSnapshot();
-            draw();
-            toast('Đã hoàn tác (Undo).');
-        }
-
-        function triggerRedo() {
-            if (!canDeputyDelete() || state.historyIdx >= state.history.length - 1) return;
-            state.historyIdx++;
-            state.elements = JSON.parse(JSON.stringify(state.history[state.historyIdx]));
-            saveRoomSnapshot();
-            draw();
-            toast('Đã làm lại (Redo).');
-        }
-
-        document.getElementById('btn-undo').addEventListener('click', triggerUndo);
-        document.getElementById('btn-redo').addEventListener('click', triggerRedo);
-
-        window.addEventListener('keydown', (e) => {
-            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
-                e.preventDefault();
-                if (e.shiftKey) triggerRedo();
-                else triggerUndo();
-            } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
-                e.preventDefault();
-                triggerRedo();
-            }
-        });
-        // Host-only Setting Modal logic
-        function syncSettingsModalFromState() {
-            document.getElementById('perm-deploy').checked = Boolean(state.deputyPerms.deploy);
-            document.getElementById('perm-draw').checked = Boolean(state.deputyPerms.draw);
-            document.getElementById('perm-delete').checked = Boolean(state.deputyPerms.delete);
-            document.getElementById('perm-chat').checked = Boolean(state.deputyPerms.chat);
-            document.getElementById('bg-opacity-range').value = state.bgMedia.opacity;
-            document.getElementById('menu-bg-opacity-range').value = state.menuBg.opacity;
         }
 
         function applyMenuBackgroundUI() {
-            const targets = [
-                document.querySelector('#gate-modal > div'),
-                document.getElementById('quick-drawer'),
-                document.getElementById('right-panel')
-            ];
+            const targets = [document.querySelector('#gate-modal > div'), document.getElementById('quick-drawer'), document.getElementById('right-panel')];
             const alpha = state.menuBg.opacity;
             targets.forEach((el) => {
                 if (!el) return;
                 if (state.menuBg.url) {
                     el.style.backgroundImage = `linear-gradient(rgba(10, 14, 18, ${Math.min(0.92, 1 - alpha * 0.65)}), rgba(10, 14, 18, ${Math.min(0.94, 1 - alpha * 0.55)})), url("${state.menuBg.url}")`;
-                    el.style.backgroundSize = 'cover';
-                    el.style.backgroundPosition = 'center';
+                    el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center';
                 } else {
-                    el.style.backgroundImage = '';
-                    el.style.backgroundSize = '';
-                    el.style.backgroundPosition = '';
+                    el.style.backgroundImage = ''; el.style.backgroundSize = ''; el.style.backgroundPosition = '';
                 }
             });
         }
@@ -1635,187 +1397,81 @@
             return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
         }
 
+        document.getElementById('btn-open-settings').addEventListener('click', () => {
+            if (!isHost()) { toast('Chỉ Chỉ huy chính mới được vào Setting.'); return; }
+            syncSettingsModalFromState(); document.getElementById('settings-modal').classList.remove('hidden');
+        });
+        document.getElementById('btn-close-settings').addEventListener('click', () => document.getElementById('settings-modal').classList.add('hidden'));
+
         document.getElementById('menu-bg-input').addEventListener('change', (e) => {
             if (!isHost()) return;
-            const file = e.target.files?.[0];
-            if (!file) return;
+            const file = e.target.files?.[0]; if (!file) return;
             if (state.menuBg.url && state.menuBg.url.startsWith('blob:')) URL.revokeObjectURL(state.menuBg.url);
-            state.menuBg.url = URL.createObjectURL(file);
-            applyMenuBackgroundUI();
-            toast('Đã áp dụng hình nền cho Menu.');
+            state.menuBg.url = URL.createObjectURL(file); applyMenuBackgroundUI(); toast('Đã áp dụng hình nền cho Menu.');
         });
-
-        document.querySelectorAll('[data-menu-preset]').forEach((btn) => {
+        document.querySelectorAll('[data-menu-preset]').forEach(btn => {
             btn.addEventListener('click', () => {
                 if (!isHost()) return;
                 if (state.menuBg.url && state.menuBg.url.startsWith('blob:')) URL.revokeObjectURL(state.menuBg.url);
-                state.menuBg.url = makePresetMenuBg(btn.dataset.menuPreset);
-                applyMenuBackgroundUI();
-                toast('Đã áp dụng mẫu nền Menu.');
+                state.menuBg.url = makePresetMenuBg(btn.dataset.menuPreset); applyMenuBackgroundUI(); toast('Đã áp dụng mẫu nền Menu.');
             });
         });
-
         document.getElementById('menu-bg-opacity-range').addEventListener('input', (e) => {
-            state.menuBg.opacity = parseFloat(e.target.value) || 0.24;
-            applyMenuBackgroundUI();
+            state.menuBg.opacity = parseFloat(e.target.value) || 0.24; applyMenuBackgroundUI();
         });
-
         document.getElementById('btn-clear-menu-bg').addEventListener('click', () => {
             if (!isHost()) return;
             if (state.menuBg.url && state.menuBg.url.startsWith('blob:')) URL.revokeObjectURL(state.menuBg.url);
-            state.menuBg.url = null;
-            document.getElementById('menu-bg-input').value = '';
-            applyMenuBackgroundUI();
-            toast('Đã xóa hình nền Menu.');
+            state.menuBg.url = null; document.getElementById('menu-bg-input').value = ''; applyMenuBackgroundUI(); toast('Đã xóa hình nền Menu.');
         });
-
         document.getElementById('btn-clear-bg').addEventListener('click', () => {
             if (!isHost()) return;
-            if (state.bgMedia.url) URL.revokeObjectURL(state.bgMedia.url);
-            state.bgMedia = { type: null, url: null, opacity: 0.35 };
-            bgImageObj = null;
-            document.getElementById('bg-media-input').value = '';
-            document.getElementById('bg-opacity-range').value = '0.35';
-            applyBackgroundVideoUI();
-            draw();
-            toast('Đã xóa nền tùy chỉnh.');
+            if (state.bgMedia.url && state.bgMedia.url.startsWith('blob:')) URL.revokeObjectURL(state.bgMedia.url);
+            state.bgMedia = { type: null, url: null, opacity: 0.35 }; bgImageObj = null;
+            document.getElementById('bg-media-input').value = ''; document.getElementById('bg-opacity-range').value = '0.35';
+            applyBackgroundVideoUI(); draw(); toast('Đã xóa nền tùy chỉnh.');
         });
-
-        // Host-only background image/video & map overlay upload
         document.getElementById('bg-media-input').addEventListener('change', (e) => {
             if (!isHost()) { toast('Chỉ Chỉ huy chính mới được đổi nền.'); return; }
-            const file = e.target.files?.[0];
-            if (!file) return;
+            const file = e.target.files?.[0]; if (!file) return;
             if (state.bgMedia.url && state.bgMedia.url.startsWith('blob:')) URL.revokeObjectURL(state.bgMedia.url);
             const url = URL.createObjectURL(file);
             if (file.type.startsWith('video/')) {
-                state.bgMedia = { type: 'video', url, opacity: state.bgMedia.opacity };
-                bgImageObj = null;
-                applyBackgroundVideoUI();
-                draw();
-                toast('Đã áp dụng video nền.');
+                state.bgMedia = { type: 'video', url, opacity: state.bgMedia.opacity }; bgImageObj = null;
+                applyBackgroundVideoUI(); draw(); toast('Đã áp dụng video nền.');
             } else {
                 const img = new Image();
-                img.onload = () => {
-                    bgImageObj = img;
-                    state.bgMedia = { type: 'image', url, opacity: state.bgMedia.opacity };
-                    applyBackgroundVideoUI();
-                    draw();
-                    toast('Đã áp dụng ảnh nền.');
-                };
+                img.onload = () => { bgImageObj = img; state.bgMedia = { type: 'image', url, opacity: state.bgMedia.opacity }; applyBackgroundVideoUI(); draw(); toast('Đã áp dụng ảnh nền.'); };
                 img.src = url;
             }
         });
-
         document.getElementById('map-overlay-input').addEventListener('change', (e) => {
             if (!isHost()) { toast('Chỉ Chỉ huy chính mới được thêm ảnh bản đồ.'); return; }
-            const file = e.target.files?.[0];
-            if (!file) return;
+            const file = e.target.files?.[0]; if (!file) return;
             if (state.mapOverlay.url && state.mapOverlay.url.startsWith('blob:')) URL.revokeObjectURL(state.mapOverlay.url);
             const url = URL.createObjectURL(file);
             const img = new Image();
             img.onload = () => {
                 mapOverlayImg = img;
-                const ratio = img.naturalHeight / Math.max(1, img.naturalWidth);
-                const baseW = 1200;
-                const baseH = Math.round(baseW * ratio);
-                state.mapOverlay = {
-                    ...state.mapOverlay,
-                    url,
-                    w: baseW,
-                    h: baseH,
-                    x: -baseW / 2,
-                    y: -baseH / 2
-                };
-                draw();
-                toast('Đã thêm ảnh bản đồ lên sơ đồ.');
+                const baseW = 1200, baseH = Math.round(baseW * (img.naturalHeight / Math.max(1, img.naturalWidth)));
+                state.mapOverlay = { ...state.mapOverlay, url, w: baseW, h: baseH, x: -baseW / 2, y: -baseH / 2 };
+                draw(); toast('Đã thêm ảnh bản đồ lên sơ đồ.');
             };
             img.src = url;
         });
-
-        document.getElementById('map-overlay-scale').addEventListener('input', (e) => {
-            if (!isHost()) return;
-            state.mapOverlay.scale = parseFloat(e.target.value) || 1;
-            draw();
-        });
-
-        document.getElementById('map-overlay-opacity').addEventListener('input', (e) => {
-            if (!isHost()) return;
-            state.mapOverlay.opacity = parseFloat(e.target.value) || 0.85;
-            draw();
-        });
-
+        document.getElementById('map-overlay-scale').addEventListener('input', (e) => { if (isHost()) { state.mapOverlay.scale = parseFloat(e.target.value) || 1; draw(); } });
+        document.getElementById('map-overlay-opacity').addEventListener('input', (e) => { if (isHost()) { state.mapOverlay.opacity = parseFloat(e.target.value) || 0.85; draw(); } });
         document.getElementById('btn-center-map-overlay').addEventListener('click', () => {
             if (!isHost() || !mapOverlayImg) return;
-            const ow = state.mapOverlay.w * state.mapOverlay.scale;
-            const oh = state.mapOverlay.h * state.mapOverlay.scale;
-            state.mapOverlay.x = -ow / 2;
-            state.mapOverlay.y = -oh / 2;
-            draw();
-            toast('Đã đưa ảnh bản đồ về tâm (0, 0).');
+            state.mapOverlay.x = -(state.mapOverlay.w * state.mapOverlay.scale) / 2;
+            state.mapOverlay.y = -(state.mapOverlay.h * state.mapOverlay.scale) / 2;
+            draw(); toast('Đã đưa ảnh bản đồ về tâm (0, 0).');
         });
-
         document.getElementById('btn-clear-map-overlay').addEventListener('click', () => {
             if (!isHost()) return;
             if (state.mapOverlay.url && state.mapOverlay.url.startsWith('blob:')) URL.revokeObjectURL(state.mapOverlay.url);
-            state.mapOverlay.url = null;
-            mapOverlayImg = null;
-            document.getElementById('map-overlay-input').value = '';
-            draw();
-            toast('Đã xóa ảnh bản đồ.');
+            state.mapOverlay.url = null; mapOverlayImg = null; document.getElementById('map-overlay-input').value = ''; draw(); toast('Đã xóa ảnh bản đồ.');
         });
-
-        // Topbar, Drawer & Panel controls
-        document.getElementById('btn-top-menu').addEventListener('click', () => {
-            document.getElementById('quick-drawer').classList.toggle('hidden');
-        });
-        document.getElementById('btn-close-drawer').addEventListener('click', () => {
-            document.getElementById('quick-drawer').classList.add('hidden');
-        });
-        document.getElementById('btn-open-gate').addEventListener('click', () => {
-            document.getElementById('gate-modal').classList.remove('hidden');
-            if (isHost()) refreshCloudRoomsMenu();
-        });
-        document.getElementById('btn-toggle-panel').addEventListener('click', () => {
-            document.getElementById('right-panel').classList.toggle('hidden');
-            resizeCanvas();
-        });
-        document.getElementById('btn-refresh-cloud-rooms').addEventListener('click', refreshCloudRoomsMenu);
-
-        document.querySelectorAll('[data-drawer-action]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const act = btn.dataset.drawerAction;
-                document.getElementById('quick-drawer').classList.add('hidden');
-                if (act === 'gate') {
-                    document.getElementById('gate-modal').classList.remove('hidden');
-                    if (isHost()) refreshCloudRoomsMenu();
-                } else if (act === 'tool-select') {
-                    setActiveTool('select');
-                } else if (act === 'tool-arrow') {
-                    setActiveTool('arrow');
-                } else if (act === 'ai-scan') {
-                    document.getElementById('ai-output').textContent = analyzeOfflineTactics('scan');
-                } else if (act === 'settings') {
-                    if (!isHost()) { toast('Chỉ Chỉ huy chính mới được vào Setting.'); return; }
-                    syncSettingsModalFromState();
-                    document.getElementById('settings-modal').classList.remove('hidden');
-                } else if (act === 'export-png') {
-                    const out = buildFullMapExportCanvas();
-                    const a = document.createElement('a');
-                    a.href = out.toDataURL('image/png');
-                    a.download = `war-room-${state.roomId || 'local'}.png`;
-                    a.click();
-                    toast('Đã xuất PNG toàn bộ bản đồ.');
-                } else if (act === 'export-pdf') {
-                    exportMapAsPdfOrPrint();
-                } else if (act === 'save-cloud') {
-                    savePlanToCloud();
-                } else if (act === 'load-cloud') {
-                    loadPlanFromCloud();
-                }
-            });
-        });
-
         document.getElementById('btn-save-settings').addEventListener('click', () => {
             if (!isHost()) return;
             state.deputyPerms = {
@@ -1826,121 +1482,91 @@
             };
             state.bgMedia.opacity = parseFloat(document.getElementById('bg-opacity-range').value) || 0.35;
             state.menuBg.opacity = parseFloat(document.getElementById('menu-bg-opacity-range').value) || 0.24;
-            applyBackgroundVideoUI();
-            applyMenuBackgroundUI();
-            saveRoomSnapshot();
-            document.getElementById('settings-modal').classList.add('hidden');
-            draw();
-            toast('Đã lưu Setting Chỉ huy chính.');
+            applyBackgroundVideoUI(); applyMenuBackgroundUI(); saveRoomSnapshot();
+            document.getElementById('settings-modal').classList.add('hidden'); draw(); toast('Đã lưu Setting Chỉ huy chính.');
         });
 
-        // Local tactical AI offline scan (no network required)
+        // Topbar, Drawer & Panel
+        document.getElementById('btn-top-menu').addEventListener('click', () => document.getElementById('quick-drawer').classList.toggle('hidden'));
+        document.getElementById('btn-close-drawer').addEventListener('click', () => document.getElementById('quick-drawer').classList.add('hidden'));
+        document.getElementById('btn-open-gate').addEventListener('click', () => { document.getElementById('gate-modal').classList.remove('hidden'); if (isHost()) refreshCloudRoomsMenu(); });
+        document.getElementById('btn-toggle-panel').addEventListener('click', () => { document.getElementById('right-panel').classList.toggle('hidden'); resizeCanvas(); });
+        document.getElementById('btn-refresh-cloud-rooms').addEventListener('click', refreshCloudRoomsMenu);
+
+        document.querySelectorAll('[data-drawer-action]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const act = btn.dataset.drawerAction;
+                document.getElementById('quick-drawer').classList.add('hidden');
+                if (act === 'gate') { document.getElementById('gate-modal').classList.remove('hidden'); if (isHost()) refreshCloudRoomsMenu(); }
+                else if (act === 'tool-select') setActiveTool('select');
+                else if (act === 'tool-arrow') setActiveTool('arrow');
+                else if (act === 'tool-note') setActiveTool('note');
+                else if (act === 'ai-scan') document.getElementById('ai-output').textContent = analyzeOfflineTactics('scan');
+                else if (act === 'settings') {
+                    if (!isHost()) { toast('Chỉ Chỉ huy chính mới được vào Setting.'); return; }
+                    syncSettingsModalFromState(); document.getElementById('settings-modal').classList.remove('hidden');
+                } else if (act === 'export-png') {
+                    const out = buildFullMapExportCanvas();
+                    const a = document.createElement('a'); a.href = out.toDataURL('image/png'); a.download = `war-room-${state.roomId || 'local'}.png`; a.click();
+                    toast('Đã xuất PNG toàn bộ bản đồ.');
+                } else if (act === 'export-pdf') exportMapAsPdfOrPrint();
+                else if (act === 'save-cloud') savePlanToCloud();
+                else if (act === 'load-cloud') loadPlanFromCloud();
+            });
+        });
+
+        // Offline AI advisor
         function analyzeOfflineTactics(mode) {
             const units = state.elements.filter(el => el.type === 'unit');
             const friendlyUnits = units.filter(el => el.faction === 'friendly' || el.faction === 'ally');
             const enemyUnits = units.filter(el => el.faction === 'enemy');
-            const counts = { friendly: 0, enemy: 0, ally: 0, neutral: 0, arrows: 0, zones: 0 };
-
+            const counts = { friendly: 0, enemy: 0, ally: 0, neutral: 0, arrows: 0, zones: 0, notes: 0 };
             state.elements.forEach(el => {
                 if (el.type === 'arrow') counts.arrows++;
                 else if (el.type === 'zone') counts.zones++;
+                else if (el.type === 'note') counts.notes++;
                 else if (counts[el.faction] !== undefined) counts[el.faction]++;
             });
 
             const unitWeight = { hq: 5, armor: 4, artillery: 3.5, air: 3.5, naval: 3, infantry: 2 };
-            const scoreSide = (list) => list.reduce((sum, u) => sum + (unitWeight[u.unitType] || 2), 0);
-            const friendlyPower = scoreSide(friendlyUnits);
-            const enemyPower = scoreSide(enemyUnits);
+            const friendlyPower = friendlyUnits.reduce((s, u) => s + (unitWeight[u.unitType] || 2), 0);
+            const enemyPower = enemyUnits.reduce((s, u) => s + (unitWeight[u.unitType] || 2), 0);
+            const centroid = (list) => list.length ? list.reduce((a, u) => ({ x: a.x + u.x / list.length, y: a.y + u.y / list.length }), { x: 0, y: 0 }) : null;
+            const fCenter = centroid(friendlyUnits), eCenter = centroid(enemyUnits);
 
-            const centroid = (list) => {
-                if (!list.length) return null;
-                const s = list.reduce((acc, u) => ({ x: acc.x + u.x, y: acc.y + u.y }), { x: 0, y: 0 });
-                return { x: s.x / list.length, y: s.y / list.length };
-            };
-
-            const fCenter = centroid(friendlyUnits);
-            const eCenter = centroid(enemyUnits);
-
-            // Detect weak spots from local deployment
             const weaknesses = [];
             if (!friendlyUnits.some(u => u.unitType === 'hq')) weaknesses.push('Thiếu Bộ Chỉ Huy (HQ) — đứt gãy chỉ huy/liên lạc.');
-            if (friendlyUnits.some(u => u.unitType === 'armor') && !friendlyUnits.some(u => u.unitType === 'infantry')) {
-                weaknesses.push('Thiết giáp thiếu Bộ binh yểm trợ — dễ bị phục kích cận chiến.');
-            }
-            if (enemyUnits.length > 0 && !friendlyUnits.some(u => u.unitType === 'artillery' || u.unitType === 'air')) {
-                weaknesses.push('Thiếu hỏa lực tầm xa (Pháo binh/Không quân) để chế áp cụm địch.');
-            }
-            if (fCenter && eCenter) {
-                const spreadX = Math.abs(fCenter.x - eCenter.x);
-                const spreadY = Math.abs(fCenter.y - eCenter.y);
-                if (spreadX < 120 && spreadY < 120) weaknesses.push('Đội hình ta dồn cụm quá sát địch — nguy cơ trúng hỏa lực vùng.');
-            }
+            if (friendlyUnits.some(u => u.unitType === 'armor') && !friendlyUnits.some(u => u.unitType === 'infantry')) weaknesses.push('Thiết giáp thiếu Bộ binh yểm trợ.');
+            if (enemyUnits.length > 0 && !friendlyUnits.some(u => u.unitType === 'artillery' || u.unitType === 'air')) weaknesses.push('Thiếu hỏa lực tầm xa chế áp cụm địch.');
+            if (fCenter && eCenter && Math.hypot(fCenter.x - eCenter.x, fCenter.y - eCenter.y) < 150) weaknesses.push('Đội hình ta dồn cụm quá sát địch.');
             if (enemyPower > friendlyPower * 1.25) weaknesses.push('Chênh lệch chỉ số chiến đấu nghiêng về địch.');
-            if (!weaknesses.length) weaknesses.push('Chưa phát hiện điểm yếu cấu trúc lớn; cần duy trì trinh sát sườn.');
+            if (!weaknesses.length) weaknesses.push('Chưa phát hiện điểm yếu cấu trúc lớn.');
 
-            // Compute recommended attack axis
             let attackReport = 'Chưa có cụm địch trên bản đồ để xác định trục đột kích.';
             if (fCenter && eCenter) {
-                const dx = eCenter.x - fCenter.x;
-                const dy = eCenter.y - fCenter.y;
+                const dx = eCenter.x - fCenter.x, dy = eCenter.y - fCenter.y;
                 const dist = Math.round(Math.hypot(dx, dy));
                 const deg = Math.round((Math.atan2(dy, dx) * 180) / Math.PI);
-                const primaryAxis = Math.abs(dx) >= Math.abs(dy)
-                    ? (dx >= 0 ? 'ĐÔNG (→)' : 'TÂY (←)')
-                    : (dy >= 0 ? 'NAM (↓)' : 'BẮC (↑)');
-                const flankAxis = Math.abs(dx) >= Math.abs(dy)
-                    ? (dy >= 0 ? 'vu hồi BẮC (↑)' : 'vu hồi NAM (↓)')
-                    : (dx >= 0 ? 'vu hồi TÂY (←)' : 'vu hồi ĐÔNG (→)');
-
-                // Find weakest/isolated enemy unit
-                let targetNote = 'Tập trung vào trọng tâm địch.';
-                if (enemyUnits.length > 1) {
-                    const sorted = [...enemyUnits].sort((a, b) => (unitWeight[a.unitType] || 2) - (unitWeight[b.unitType] || 2));
-                    const isolated = sorted[0];
-                    targetNote = `Mục tiêu tách lẻ gần nhất: ${isolated.unitType.toUpperCase()} tại (${Math.round(isolated.x)}, ${Math.round(isolated.y)}).`;
-                }
-
-                attackReport =
-                    `• Trục chính nên công: ${primaryAxis} (góc ${deg}°, khoảng cách ~${dist}px)\n` +
-                    `• Hướng đánh tạt sườn: ${flankAxis}\n` +
-                    `• Chỉ thị mục tiêu: ${targetNote}`;
+                const primaryAxis = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'ĐÔNG (→)' : 'TÂY (←)') : (dy >= 0 ? 'NAM (↓)' : 'BẮC (↑)');
+                const flankAxis = Math.abs(dx) >= Math.abs(dy) ? (dy >= 0 ? 'vu hồi BẮC (↑)' : 'vu hồi NAM (↓)') : (dx >= 0 ? 'vu hồi TÂY (←)' : 'vu hồi ĐÔNG (→)');
+                const isolated = [...enemyUnits].sort((a, b) => (unitWeight[a.unitType] || 2) - (unitWeight[b.unitType] || 2))[0];
+                attackReport = `• Trục chính: ${primaryAxis} (${deg}°, ~${dist}px)\n• Vu hồi sườn: ${flankAxis}\n• Mục tiêu: ${isolated ? `${isolated.unitType.toUpperCase()} (${Math.round(isolated.x)}, ${Math.round(isolated.y)})` : 'Trọng tâm địch'}`;
             }
 
-            if (mode === 'weakness') {
-                return `[AI OFFLINE // ĐIỂM YẾU]\n` +
-                    `• Chỉ số Ta/Địch: ${friendlyPower.toFixed(1)} / ${enemyPower.toFixed(1)}\n` +
-                    weaknesses.map(w => `• ${w}`).join('\n');
-            }
-
-            if (mode === 'attack') {
-                return `[AI OFFLINE // HƯỚNG TẤN CÔNG]\n` +
-                    `${attackReport}\n` +
-                    `• Mũi tên hiện có: ${counts.arrows} | Vùng hỏa lực: ${counts.zones}`;
-            }
-
-            const ratio = counts.enemy === 0 ? 'Áp đảo (không ghi nhận địch)' : (counts.friendly / counts.enemy).toFixed(2);
+            if (mode === 'weakness') return `[AI OFFLINE // ĐIỂM YẾU]\n• Ta/Địch: ${friendlyPower.toFixed(1)} / ${enemyPower.toFixed(1)}\n` + weaknesses.map(w => `• ${w}`).join('\n');
+            if (mode === 'attack') return `[AI OFFLINE // HƯỚNG TẤN CÔNG]\n${attackReport}\n• Mũi tên: ${counts.arrows} | Vùng: ${counts.zones} | Ghi chú: ${counts.notes}`;
+            const ratio = counts.enemy === 0 ? 'Áp đảo' : (counts.friendly / counts.enemy).toFixed(2);
             const threat = counts.enemy === 0 ? 'THẤP' : counts.enemy > counts.friendly ? 'CAO' : 'TRUNG BÌNH';
-            return `[AI OFFLINE // PHÒNG ${state.roomId || 'LOCAL'}]\n` +
-                `• Ta: ${counts.friendly} | Đ.Minh: ${counts.ally} | Địch: ${counts.enemy} | T.Lập: ${counts.neutral}\n` +
-                `• Mũi tên: ${counts.arrows} | Vùng hỏa lực: ${counts.zones}\n` +
-                `• Tỷ lệ lực lượng: ${ratio} | Mức đe dọa: ${threat}\n` +
-                `• Khuyến nghị: ${counts.enemy > counts.friendly ? 'Củng cố phòng thủ, chờ chi viện trước khi đột kích.' : 'Duy trì mũi tên trinh sát và khóa sườn trước khi mở công.'}`;
+            return `[AI OFFLINE // PHÒNG ${state.roomId || 'LOCAL'}]\n• Ta: ${counts.friendly} | Đ.Minh: ${counts.ally} | Địch: ${counts.enemy} | T.Lập: ${counts.neutral}\n• Tỷ lệ: ${ratio} | Đe dọa: ${threat} | Ghi chú: ${counts.notes}`;
         }
 
-        document.getElementById('btn-ai-scan').addEventListener('click', () => {
-            document.getElementById('ai-output').textContent = analyzeOfflineTactics('scan');
-        });
-        document.getElementById('btn-ai-weakness').addEventListener('click', () => {
-            document.getElementById('ai-output').textContent = analyzeOfflineTactics('weakness');
-        });
-        document.getElementById('btn-ai-attack').addEventListener('click', () => {
-            document.getElementById('ai-output').textContent = analyzeOfflineTactics('attack');
-        });
+        document.getElementById('btn-ai-scan').addEventListener('click', () => { document.getElementById('ai-output').textContent = analyzeOfflineTactics('scan'); });
+        document.getElementById('btn-ai-weakness').addEventListener('click', () => { document.getElementById('ai-output').textContent = analyzeOfflineTactics('weakness'); });
+        document.getElementById('btn-ai-attack').addEventListener('click', () => { document.getElementById('ai-output').textContent = analyzeOfflineTactics('attack'); });
 
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
         refreshRoleUI();
-        renderCloudRoomMenu();
     </script>
 </body>
 </html>
