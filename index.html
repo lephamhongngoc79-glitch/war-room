@@ -419,6 +419,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
@@ -783,6 +784,27 @@
             box.querySelectorAll('[data-pick-room]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const code = btn.dataset.pickRoom;
+                    document.getElementById('gate-room-id').value = code;
+                    document.getElementById('room-input').value = code;
+                    enterOrCreateRoom(code, false);
+                });
+            });
+        }
+
+        async function refreshCloudRoomsMenu() {
+            if (!isHost()) return;
+            const box = document.getElementById('gate-cloud-room-list');
+            if (!box) return;
+            if (typeof window.__cloudListRooms === 'function') {
+                try {
+                    const rooms = await window.__cloudListRooms();
+                    renderCloudRoomMenu(rooms);
+                    return;
+                } catch {}
+            }
+            renderCloudRoomMenu();
+        }
+
         window.__onCloudReady = () => {
             refreshCloudRoomsMenu();
             if (typeof window.__cloudWatchAccounts === 'function') {
