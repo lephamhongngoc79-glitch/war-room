@@ -22,7 +22,6 @@
       background: #0a0607;
       color: #e7e5e4;
     }
-    /* Hiệu ứng phủ tối góc (vignette) + đường quét CRT */
     body::before {
       content: "";
       position: fixed;
@@ -62,7 +61,7 @@
       transition: all 0.15s ease;
       cursor: pointer;
     }
-    .war-btn:hover {
+    .war-btn:hover:not(:disabled) {
       background: rgba(127, 29, 29, 0.55);
       border-color: rgba(239, 68, 68, 0.9);
       color: #fff;
@@ -104,11 +103,8 @@
   </style>
 </head>
 <body>
-  <!-- Nền ảnh / video tùy chọn -->
-  <div id="media-backdrop" class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-    <img id="bg-image" alt="Nền tác chiến" class="hidden w-full h-full object-cover opacity-35" />
-    <video id="bg-video" class="hidden w-full h-full object-cover opacity-35" autoplay loop muted playsinline></video>
-  </div>
+  <!-- Thông báo nổi (thay thế alert) -->
+  <div id="toast" class="no-print hidden fixed top-16 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-sm bg-red-950/95 border border-red-500 text-red-100 text-xs font-extrabold tracking-wide shadow-2xl"></div>
 
   <!-- Canvas bản đồ tác chiến -->
   <canvas id="map-canvas" class="fixed inset-0 z-10"></canvas>
@@ -158,10 +154,9 @@
       <div class="pt-3 border-t border-red-900/50 space-y-2">
         <div class="text-[11px] font-bold text-stone-400 uppercase">Phím tắt nhanh</div>
         <div class="text-[11px] text-stone-400 leading-relaxed">
-          • Giữ <span class="text-red-300">chuột giữa / Space</span> hoặc kéo ở chế độ <span class="text-red-300">CHỌN</span> để di chuyển.<br/>
+          • Kéo ở chế độ <span class="text-red-300">CHỌN</span> hoặc chuột giữa để di chuyển.<br/>
           • Lăn chuột để phóng to / thu nhỏ.<br/>
           • <span class="text-red-300">Ctrl+Z / Ctrl+Y</span>: Hoàn tác / Làm lại.<br/>
-          • <span class="text-red-300">Delete</span>: Xóa đối tượng đang chọn.<br/>
           • Nhấp đúp vào <span class="text-red-300">GHI CHÚ</span> để sửa nội dung.
         </div>
       </div>
@@ -179,7 +174,6 @@
     </div>
 
     <div class="p-3 space-y-3 overflow-y-auto custom-scroll flex-1 text-xs">
-      <!-- Quản lý phòng -->
       <section class="p-2.5 rounded-sm bg-black/45 border border-red-900/50 space-y-2">
         <div class="flex items-center justify-between">
           <span class="font-bold text-stone-300 uppercase">Phòng chiến trường</span>
@@ -195,7 +189,6 @@
         </div>
       </section>
 
-      <!-- Liên lạc phòng -->
       <section class="p-2.5 rounded-sm bg-black/45 border border-red-900/50 space-y-2">
         <div class="font-bold text-stone-300 uppercase">Liên lạc nội bộ</div>
         <div id="chat-log" class="h-32 overflow-y-auto custom-scroll space-y-1.5 pr-1 text-[11px]">
@@ -207,11 +200,31 @@
         </div>
       </section>
 
-      <!-- AI Tham mưu Offline -->
+      <section class="p-2.5 rounded-sm bg-black/45 border border-red-900/50 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-stone-300 uppercase">Phân bổ binh đồ</span>
+          <span id="unit-count" class="text-[10px] font-bold text-red-400">0 ĐƠN VỊ</span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <input id="unit-name-input" type="text" placeholder="Tên đơn vị (VD: Tiểu đoàn 1)" class="col-span-2 rounded-sm bg-stone-950 border border-red-900/70 px-2 py-1.5 text-xs text-stone-100 focus:outline-none focus:border-red-500" />
+          <select id="unit-type-select" class="rounded-sm bg-stone-950 border border-red-900/70 px-2 py-1.5 text-[11px] text-stone-100">
+            <option value="INF">Bộ binh</option>
+            <option value="ARM">Thiết giáp</option>
+            <option value="ART">Pháo binh</option>
+            <option value="REC">Trinh sát</option>
+          </select>
+          <input id="unit-officer-input" type="text" placeholder="Sĩ quan phụ trách" class="rounded-sm bg-stone-950 border border-red-900/70 px-2 py-1.5 text-[11px] text-stone-100 focus:outline-none focus:border-red-500" />
+        </div>
+        <button id="btn-add-unit" class="war-btn w-full py-1.5 rounded-sm text-[11px] font-extrabold">+ PHÂN BỔ VÀO TÂM BẢN ĐỒ</button>
+        <div id="unit-list" class="max-h-36 overflow-y-auto custom-scroll space-y-1.5 pr-1 text-[11px]">
+          <div class="text-stone-500 italic">Chưa có đơn vị nào được phân bổ.</div>
+        </div>
+      </section>
+
       <section class="p-2.5 rounded-sm bg-black/45 border border-red-900/50 space-y-2">
         <div class="font-bold text-stone-300 uppercase">AI Tham mưu tác chiến</div>
         <div id="ai-output" class="min-h-[56px] max-h-28 overflow-y-auto custom-scroll p-2 rounded-sm bg-stone-950/90 border border-red-900/40 text-[11px] text-stone-300">
-          Nhấn "PHÂN TÍCH" để đánh giá thế trận hiện tại trên bản đồ.
+          Nhấn "PHÂN TÍCH BẢN ĐỒ" để đánh giá thế trận hiện tại.
         </div>
         <button id="btn-ai-analyze" class="war-btn w-full py-1.5 rounded-sm text-[11px] font-extrabold">PHÂN TÍCH BẢN ĐỒ</button>
       </section>
@@ -307,14 +320,15 @@
             <button id="btn-clear-firebase-config" class="px-3 py-2 rounded-sm bg-stone-900 border border-stone-700 text-stone-300 font-bold hover:bg-stone-800">XÓA</button>
           </div>
         </div>
+        <div class="space-y-1.5 pt-2 border-t border-red-900/50">
+          <label class="font-bold text-stone-300 uppercase">Quản lý cấp bậc tài khoản</label>
+          <div id="user-roster" class="space-y-1.5 max-h-40 overflow-y-auto custom-scroll"></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast thông báo -->
-  <div id="toast" class="no-print hidden fixed top-16 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-sm bg-red-950/95 border border-red-500 text-red-100 text-xs font-bold shadow-2xl"></div>
-
-  <!-- Firebase SDK (Module) -->
+  <!-- Firebase Cloud Module -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -336,15 +350,17 @@
     window.__lastCloudError = "";
 
     function resolveFirebaseConfig() {
+      if (window.__firebase_config) {
+        try {
+          return typeof window.__firebase_config === "string"
+            ? JSON.parse(window.__firebase_config)
+            : window.__firebase_config;
+        } catch {}
+      }
       try {
-        if (typeof __firebase_config !== "undefined" && __firebase_config) {
-          return typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
-        }
         const saved = localStorage.getItem("iron_gate_firebase_config");
         if (saved) return JSON.parse(saved);
-      } catch (e) {
-        console.warn("Config parse error:", e);
-      }
+      } catch {}
       return BUILTIN_FIREBASE_CONFIG;
     }
 
@@ -376,7 +392,6 @@
         window.__lastCloudError = err?.message || String(err);
         if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-red-500";
         if (status) status.textContent = "CLOUD: LỖI KẾT NỐI";
-        console.warn("Cloud init error:", err);
       }
     }
 
@@ -433,10 +448,11 @@
         redoStack: [],
         selectedId: null,
         messages: [],
+        units: [],
         camera: { x: 0, y: 0, zoom: 1 },
         isPanning: false,
         isDrawing: false,
-        panStart: { x: 0, y: 0 },
+        panStart: { x: 0, y: 0, cx: 0, cy: 0 },
         drawStart: { x: 0, y: 0 },
         currentObj: null,
         overlayImg: null
@@ -445,6 +461,10 @@
       const canvas = document.getElementById("map-canvas");
       const ctx = canvas.getContext("2d");
       const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("iron_gate_warroom_sync") : null;
+
+      function isCommander() {
+        return state.role === "CHỈ HUY CHÍNH";
+      }
 
       function showToast(msg, ms = 2600) {
         const el = document.getElementById("toast");
@@ -472,11 +492,66 @@
         localStorage.setItem("iron_gate_users", JSON.stringify(list));
       }
 
+      function applyRolePermissions() {
+        const cmd = isCommander();
+        const clearBtn = document.getElementById("btn-clear-board");
+        const settingsBtn = document.getElementById("btn-open-settings");
+        const createRoomBtn = document.getElementById("btn-create-room");
+        const deleteBtn = document.getElementById("btn-delete-selected");
+
+        [clearBtn, settingsBtn, createRoomBtn, deleteBtn].forEach((btn) => {
+          if (!btn) return;
+          btn.disabled = !cmd;
+          btn.classList.toggle("opacity-40", !cmd);
+          btn.classList.toggle("cursor-not-allowed", !cmd);
+          btn.title = cmd ? "" : "Chỉ CHỈ HUY CHÍNH mới có quyền này";
+        });
+      }
+
+      function renderRoster() {
+        const box = document.getElementById("user-roster");
+        if (!box) return;
+        const users = getUsers();
+        box.innerHTML = users.map((u) => {
+          const isMain = u.username === "chỉ huy chính";
+          const roleLabel = u.role || "SĨ QUAN";
+          const badgeColor = roleLabel === "CHỈ HUY CHÍNH" ? "text-amber-400" : "text-stone-300";
+          return `
+            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-sm bg-black/60 border border-red-900/40">
+              <div>
+                <span class="font-bold text-stone-100">${u.username}</span>
+                <span class="ml-2 text-[10px] font-extrabold ${badgeColor}">${roleLabel}</span>
+              </div>
+              ${isMain ? "" : `<button data-toggle-user="${u.username}" class="war-btn px-2 py-0.5 rounded-sm text-[10px] font-bold">${roleLabel === "CHỈ HUY CHÍNH" ? "HẠ SĨ QUAN" : "PHONG CHỈ HUY"}</button>`}
+            </div>
+          `;
+        }).join("");
+
+        box.querySelectorAll("[data-toggle-user]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!isCommander()) { showToast("Chỉ CHỈ HUY CHÍNH mới được đổi cấp bậc."); return; }
+            const target = btn.dataset.toggleUser;
+            const list = getUsers().map((u) =>
+              u.username === target ? { ...u, role: u.role === "CHỈ HUY CHÍNH" ? "SĨ QUAN" : "CHỈ HUY CHÍNH" } : u
+            );
+            saveUsers(list);
+            if (state.user === target) {
+              const updated = list.find((u) => u.username === target);
+              state.role = updated?.role || "SĨ QUAN";
+              updateHud();
+            }
+            renderRoster();
+            showToast(`Đã cập nhật cấp bậc cho ${target}`);
+          });
+        });
+      }
+
       function updateHud() {
         document.getElementById("hud-room").textContent = state.roomId || "CHƯA VÀO";
         document.getElementById("hud-role").textContent = state.role;
         document.getElementById("room-sync-badge").textContent = state.roomId ? "ĐÃ KẾT NỐI" : "CHƯA VÀO";
         document.getElementById("object-count").textContent = `${state.objects.length} ĐỐI TƯỢNG`;
+        applyRolePermissions();
       }
 
       function setAuthTab(tab) {
@@ -549,11 +624,7 @@
         ctx.lineWidth = obj.width || 3;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-
-        if (isSelected) {
-          ctx.shadowColor = "#facc15";
-          ctx.shadowBlur = 12;
-        }
+        if (isSelected) { ctx.shadowColor = "#facc15"; ctx.shadowBlur = 12; }
 
         if (obj.type === "freehand" && obj.points && obj.points.length > 1) {
           ctx.beginPath();
@@ -561,53 +632,29 @@
           for (let i = 1; i < obj.points.length; i++) ctx.lineTo(obj.points[i].x, obj.points[i].y);
           ctx.stroke();
         } else if (obj.type === "line") {
-          ctx.beginPath();
-          ctx.moveTo(obj.x1, obj.y1);
-          ctx.lineTo(obj.x2, obj.y2);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(obj.x1, obj.y1); ctx.lineTo(obj.x2, obj.y2); ctx.stroke();
         } else if (obj.type === "arrow") {
           const angle = Math.atan2(obj.y2 - obj.y1, obj.x2 - obj.x1);
           const head = 14 + (obj.width || 3);
-          ctx.beginPath();
-          ctx.moveTo(obj.x1, obj.y1);
-          ctx.lineTo(obj.x2, obj.y2);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(obj.x1, obj.y1); ctx.lineTo(obj.x2, obj.y2); ctx.stroke();
           ctx.beginPath();
           ctx.moveTo(obj.x2, obj.y2);
           ctx.lineTo(obj.x2 - head * Math.cos(angle - Math.PI / 6), obj.y2 - head * Math.sin(angle - Math.PI / 6));
           ctx.lineTo(obj.x2 - head * Math.cos(angle + Math.PI / 6), obj.y2 - head * Math.sin(angle + Math.PI / 6));
-          ctx.closePath();
-          ctx.fill();
+          ctx.closePath(); ctx.fill();
         } else if (obj.type === "rect" || obj.type === "zone") {
           const x = Math.min(obj.x1, obj.x2), y = Math.min(obj.y1, obj.y2);
           const w = Math.abs(obj.x2 - obj.x1), h = Math.abs(obj.y2 - obj.y1);
-          if (obj.type === "zone") {
-            ctx.globalAlpha = 0.18;
-            ctx.fillRect(x, y, w, h);
-            ctx.globalAlpha = 1;
-            ctx.setLineDash([8, 6]);
-          }
+          if (obj.type === "zone") { ctx.globalAlpha = 0.18; ctx.fillRect(x, y, w, h); ctx.globalAlpha = 1; ctx.setLineDash([8, 6]); }
           ctx.strokeRect(x, y, w, h);
         } else if (obj.type === "circle") {
           const r = Math.hypot(obj.x2 - obj.x1, obj.y2 - obj.y1);
-          ctx.beginPath();
-          ctx.arc(obj.x1, obj.y1, r, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx.beginPath(); ctx.arc(obj.x1, obj.y1, r, 0, Math.PI * 2); ctx.stroke();
         } else if (obj.type === "triangle") {
-          ctx.beginPath();
-          ctx.moveTo((obj.x1 + obj.x2) / 2, obj.y1);
-          ctx.lineTo(obj.x2, obj.y2);
-          ctx.lineTo(obj.x1, obj.y2);
-          ctx.closePath();
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo((obj.x1 + obj.x2) / 2, obj.y1); ctx.lineTo(obj.x2, obj.y2); ctx.lineTo(obj.x1, obj.y2); ctx.closePath(); ctx.stroke();
         } else if (obj.type === "marker") {
-          ctx.beginPath();
-          ctx.arc(obj.x1, obj.y1, 10, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(obj.x1 - 15, obj.y1); ctx.lineTo(obj.x1 + 15, obj.y1);
-          ctx.moveTo(obj.x1, obj.y1 - 15); ctx.lineTo(obj.x1, obj.y1 + 15);
-          ctx.stroke();
+          ctx.beginPath(); ctx.arc(obj.x1, obj.y1, 10, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(obj.x1 - 15, obj.y1); ctx.lineTo(obj.x1 + 15, obj.y1); ctx.moveTo(obj.x1, obj.y1 - 15); ctx.lineTo(obj.x1, obj.y1 + 15); ctx.stroke();
         } else if (obj.type === "note") {
           ctx.font = "bold 14px Inter, sans-serif";
           const txt = obj.text || "GHI CHÚ";
@@ -621,11 +668,33 @@
         ctx.restore();
       }
 
-      function render() {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        ctx.clearRect(0, 0, w, h);
+      function drawUnit(unit) {
+        const badges = { INF: "⚔", ARM: "🛡", ART: "✹", REC: "👁" };
+        ctx.save();
+        ctx.translate(unit.x, unit.y);
+        ctx.fillStyle = "rgba(18, 10, 11, 0.92)";
+        ctx.strokeStyle = "#ef4444";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.rect(-16, -12, 32, 24);
+        ctx.fill();
+        ctx.stroke();
 
+        ctx.fillStyle = "#fecaca";
+        ctx.font = "bold 12px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(badges[unit.type] || "⚔", 0, 1);
+
+        ctx.font = "bold 11px Inter, sans-serif";
+        ctx.fillStyle = "#fca5a5";
+        ctx.fillText(`${unit.name}${unit.officer ? ` (${unit.officer})` : ""}`, 0, 24);
+        ctx.restore();
+      }
+
+      function render() {
+        const w = window.innerWidth, h = window.innerHeight;
+        ctx.clearRect(0, 0, w, h);
         ctx.save();
         ctx.translate(w / 2, h / 2);
         ctx.scale(state.camera.zoom, state.camera.zoom);
@@ -637,35 +706,67 @@
         const top = Math.floor((state.camera.y - h / (2 * state.camera.zoom)) / step) * step;
         const bottom = state.camera.y + h / (2 * state.camera.zoom);
 
-        if (state.overlayImg) {
-          ctx.globalAlpha = 0.55;
-          ctx.drawImage(state.overlayImg, -600, -400, 1200, 800);
-          ctx.globalAlpha = 1;
-        }
+        if (state.overlayImg) { ctx.globalAlpha = 0.55; ctx.drawImage(state.overlayImg, -600, -400, 1200, 800); ctx.globalAlpha = 1; }
 
         ctx.strokeStyle = "rgba(185, 28, 28, 0.22)";
         ctx.lineWidth = 1 / state.camera.zoom;
         ctx.beginPath();
-        for (let x = left; x <= right; x += step) {
-          ctx.moveTo(x, top); ctx.lineTo(x, bottom);
-        }
-        for (let y = top; y <= bottom; y += step) {
-          ctx.moveTo(left, y); ctx.lineTo(right, y);
-        }
+        for (let x = left; x <= right; x += step) { ctx.moveTo(x, top); ctx.lineTo(x, bottom); }
+        for (let y = top; y <= bottom; y += step) { ctx.moveTo(left, y); ctx.lineTo(right, y); }
         ctx.stroke();
 
         ctx.strokeStyle = "rgba(220, 38, 38, 0.45)";
         ctx.lineWidth = 1.5 / state.camera.zoom;
-        ctx.beginPath();
-        ctx.moveTo(left, 0); ctx.lineTo(right, 0);
-        ctx.moveTo(0, top); ctx.lineTo(0, bottom);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(left, 0); ctx.lineTo(right, 0); ctx.moveTo(0, top); ctx.lineTo(0, bottom); ctx.stroke();
 
-        for (const obj of state.objects) {
-          drawObject(obj, obj.id === state.selectedId);
-        }
+        for (const obj of state.objects) drawObject(obj, obj.id === state.selectedId);
         if (state.currentObj) drawObject(state.currentObj, false);
+        for (const unit of state.units) drawUnit(unit);
         ctx.restore();
+      }
+
+      function renderUnits() {
+        const list = document.getElementById("unit-list");
+        const countEl = document.getElementById("unit-count");
+        if (countEl) countEl.textContent = `${state.units.length} ĐƠN VỊ`;
+        if (!list) return;
+        if (!state.units.length) {
+          list.innerHTML = '<div class="text-stone-500 italic">Chưa có đơn vị nào được phân bổ.</div>';
+          return;
+        }
+        list.innerHTML = state.units.map((u) => `
+          <div class="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-sm bg-stone-950/90 border border-red-900/40">
+            <div class="min-w-0">
+              <div class="font-bold text-red-200 truncate">${u.name} <span class="text-[10px] text-amber-400">[${u.type}]</span></div>
+              <div class="text-[10px] text-stone-400 truncate">SQ: ${u.officer || "Chưa gán"} • (${Math.round(u.x)}, ${Math.round(u.y)})</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button data-focus-unit="${u.id}" class="war-btn px-1.5 py-0.5 rounded-sm text-[10px] font-bold">⌖</button>
+              <button data-del-unit="${u.id}" class="px-1.5 py-0.5 rounded-sm bg-red-950 border border-red-700 text-red-200 text-[10px] font-bold hover:bg-red-800">✕</button>
+            </div>
+          </div>
+        `).join("");
+
+        list.querySelectorAll("[data-focus-unit]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const u = state.units.find((item) => item.id === btn.dataset.focusUnit);
+            if (!u) return;
+            state.camera.x = u.x;
+            state.camera.y = u.y;
+            state.camera.zoom = 1.25;
+            render();
+            showToast(`Đã định vị ${u.name}`);
+          });
+        });
+
+        list.querySelectorAll("[data-del-unit]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!isCommander()) { showToast("Chỉ CHỈ HUY CHÍNH mới được thu hồi đơn vị."); return; }
+            state.units = state.units.filter((item) => item.id !== btn.dataset.delUnit);
+            render(); renderUnits(); syncRoomOut();
+            showToast("Đã thu hồi đơn vị.");
+          });
+        });
       }
 
       function pushUndo() {
@@ -677,12 +778,10 @@
       function syncRoomOut() {
         updateHud();
         if (!state.roomId) return;
-        const payload = { objects: state.objects, messages: state.messages };
+        const payload = { objects: state.objects, messages: state.messages, units: state.units };
         localStorage.setItem("iron_gate_room_" + state.roomId, JSON.stringify(payload));
         if (bc) bc.postMessage({ type: "room_sync", roomId: state.roomId, payload });
-        if (window.__cloudSaveRoom && window.__cloudReady) {
-          window.__cloudSaveRoom(state.roomId, payload);
-        }
+        if (window.__cloudSaveRoom && window.__cloudReady) window.__cloudSaveRoom(state.roomId, payload);
       }
 
       function renderChat() {
@@ -705,54 +804,39 @@
         let data = null;
         if (window.__cloudReady && window.__cloudLoadRoom) {
           data = await window.__cloudLoadRoom(roomId);
-          if (!data && window.__lastCloudError) {
-            showToast("Lỗi Cloud: " + window.__lastCloudError, 4000);
-          }
+          if (!data && window.__lastCloudError) showToast("Lỗi Cloud: " + window.__lastCloudError, 4000);
         }
         if (!data) {
           const local = localStorage.getItem("iron_gate_room_" + roomId);
-          if (local) {
-            try { data = JSON.parse(local); } catch {}
-          }
+          if (local) { try { data = JSON.parse(local); } catch {} }
         }
-
-        if (!data && !createIfMissing) {
-          showToast("Phòng chưa tồn tại. Hãy nhấn TẠO PHÒNG trước!");
-          return;
-        }
+        if (!data && !createIfMissing) { showToast("Phòng chưa tồn tại. Hãy nhấn TẠO PHÒNG trước!"); return; }
 
         state.roomId = roomId;
         document.getElementById("room-code-input").value = roomId;
         state.objects = data?.objects || [];
         state.messages = data?.messages || [];
+        state.units = data?.units || [];
         state.undoStack = [];
         state.redoStack = [];
-        render();
-        renderChat();
-        updateHud();
+        render(); renderChat(); renderUnits(); updateHud();
 
-        if (!data && createIfMissing) {
-          syncRoomOut();
-          showToast(`Đã tạo phòng ${roomId}`);
-        } else {
-          showToast(`Đã vào phòng ${roomId}`);
-        }
+        if (!data && createIfMissing) { syncRoomOut(); showToast(`Đã tạo phòng ${roomId}`); }
+        else { showToast(`Đã vào phòng ${roomId}`); }
 
         if (window.__cloudSubscribeRoom && window.__cloudReady) {
           window.__cloudSubscribeRoom(roomId, (remote) => {
             if (!remote) return;
             state.objects = remote.objects || [];
             state.messages = remote.messages || [];
-            render();
-            renderChat();
-            updateHud();
+            state.units = remote.units || [];
+            render(); renderChat(); renderUnits(); updateHud();
           });
         }
       }
 
       function autoJoinRoomFromUrl() {
-        const params = new URLSearchParams(window.location.search);
-        const r = params.get("room");
+        const r = new URLSearchParams(window.location.search).get("room");
         if (r) enterRoom(r, false);
       }
 
@@ -762,14 +846,12 @@
           if (msg && msg.type === "room_sync" && msg.roomId === state.roomId) {
             state.objects = msg.payload.objects || [];
             state.messages = msg.payload.messages || [];
-            render();
-            renderChat();
-            updateHud();
+            state.units = msg.payload.units || [];
+            render(); renderChat(); renderUnits(); updateHud();
           }
         };
       }
 
-      // Pointer Events
       canvas.addEventListener("pointerdown", (e) => {
         if (!document.getElementById("auth-gate").classList.contains("hidden")) return;
         const wPos = screenToWorld(e.clientX, e.clientY);
@@ -782,32 +864,15 @@
           const text = prompt("Nhập nội dung ghi chú:", "MỤC TIÊU A");
           if (text) {
             pushUndo();
-            state.objects.push({
-              id: "obj_" + Date.now(),
-              type: "note",
-              x1: wPos.x,
-              y1: wPos.y,
-              text,
-              color: state.color,
-              width: state.strokeWidth
-            });
-            render();
-            syncRoomOut();
+            state.objects.push({ id: "obj_" + Date.now(), type: "note", x1: wPos.x, y1: wPos.y, text, color: state.color, width: state.strokeWidth });
+            render(); syncRoomOut();
           }
           return;
         }
         if (state.tool === "marker") {
           pushUndo();
-          state.objects.push({
-            id: "obj_" + Date.now(),
-            type: "marker",
-            x1: wPos.x,
-            y1: wPos.y,
-            color: state.color,
-            width: state.strokeWidth
-          });
-          render();
-          syncRoomOut();
+          state.objects.push({ id: "obj_" + Date.now(), type: "marker", x1: wPos.x, y1: wPos.y, color: state.color, width: state.strokeWidth });
+          render(); syncRoomOut();
           return;
         }
         state.isDrawing = true;
@@ -839,8 +904,7 @@
           state.objects.push(state.currentObj);
           state.currentObj = null;
           state.isDrawing = false;
-          render();
-          syncRoomOut();
+          render(); syncRoomOut();
         }
       });
 
@@ -851,16 +915,13 @@
         render();
       }, { passive: false });
 
-      // UI Bindings
       document.getElementById("tab-login")?.addEventListener("click", () => setAuthTab("login"));
       document.getElementById("tab-register")?.addEventListener("click", () => setAuthTab("register"));
       document.getElementById("btn-auth-submit")?.addEventListener("click", handleAuth);
       document.getElementById("auth-password")?.addEventListener("keydown", (e) => { if (e.key === "Enter") handleAuth(); });
       document.getElementById("btn-open-gate")?.addEventListener("click", () => document.getElementById("auth-gate").classList.remove("hidden"));
       document.getElementById("btn-logout")?.addEventListener("click", () => {
-        state.user = null;
-        state.role = "KHÁCH";
-        updateHud();
+        state.user = null; state.role = "KHÁCH"; updateHud();
         document.getElementById("side-menu").classList.add("-translate-x-full");
         document.getElementById("auth-gate").classList.remove("hidden");
       });
@@ -872,10 +933,15 @@
       document.getElementById("btn-reset-view")?.addEventListener("click", () => { state.camera = { x: 0, y: 0, zoom: 1 }; render(); });
       document.getElementById("btn-print-map")?.addEventListener("click", () => window.print());
       document.getElementById("btn-clear-board")?.addEventListener("click", () => {
+        if (!isCommander()) { showToast("Chỉ CHỈ HUY CHÍNH mới được xóa sạch nét vẽ."); return; }
         pushUndo(); state.objects = []; render(); syncRoomOut(); showToast("Đã xóa sạch nét vẽ.");
       });
 
-      document.getElementById("btn-open-settings")?.addEventListener("click", () => document.getElementById("settings-modal").classList.remove("hidden"));
+      document.getElementById("btn-open-settings")?.addEventListener("click", () => {
+        if (!isCommander()) { showToast("Chỉ CHỈ HUY CHÍNH mới được mở Setting."); return; }
+        renderRoster();
+        document.getElementById("settings-modal").classList.remove("hidden");
+      });
       document.getElementById("btn-close-settings")?.addEventListener("click", () => document.getElementById("settings-modal").classList.add("hidden"));
       document.getElementById("btn-apply-menu-bg")?.addEventListener("click", () => {
         const url = document.getElementById("menu-bg-url").value.trim();
@@ -899,9 +965,7 @@
           localStorage.setItem("iron_gate_firebase_config", raw);
           showToast("Đã lưu cấu hình Cloud. Đang tải lại...");
           setTimeout(() => location.reload(), 800);
-        } catch {
-          showToast("JSON cấu hình không hợp lệ.");
-        }
+        } catch { showToast("JSON cấu hình không hợp lệ."); }
       });
       document.getElementById("btn-clear-firebase-config")?.addEventListener("click", () => {
         localStorage.removeItem("iron_gate_firebase_config");
@@ -933,11 +997,13 @@
         render(); syncRoomOut();
       });
       document.getElementById("btn-delete-selected")?.addEventListener("click", () => {
+        if (!isCommander()) { showToast("Chỉ CHỈ HUY CHÍNH mới được xóa đối tượng."); return; }
         if (!state.objects.length) return;
         pushUndo(); state.objects.pop(); render(); syncRoomOut();
       });
 
       document.getElementById("btn-create-room")?.addEventListener("click", () => {
+        if (!isCommander()) { showToast("Chỉ CHỈ HUY CHÍNH mới được tạo phòng mới."); return; }
         const val = document.getElementById("room-code-input").value.trim() || ("OP-" + Math.floor(100 + Math.random() * 900));
         enterRoom(val, true);
       });
@@ -948,11 +1014,8 @@
         if (!state.roomId) { showToast("Hãy vào hoặc tạo phòng trước!"); return; }
         const url = `${location.origin}${location.pathname}?room=${encodeURIComponent(state.roomId)}`;
         const ta = document.createElement("textarea");
-        ta.value = url;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
         showToast("Đã copy link phòng: " + state.roomId);
       });
 
@@ -962,21 +1025,39 @@
         if (!text) return;
         state.messages.push({ sender: (state.user || "KHÁCH").toUpperCase(), text, ts: Date.now() });
         inp.value = "";
-        renderChat();
-        syncRoomOut();
+        renderChat(); syncRoomOut();
       }
       document.getElementById("btn-send-chat")?.addEventListener("click", sendChat);
       document.getElementById("chat-input")?.addEventListener("keydown", (e) => { if (e.key === "Enter") sendChat(); });
+
+      document.getElementById("btn-add-unit")?.addEventListener("click", () => {
+        const nameInp = document.getElementById("unit-name-input");
+        const typeSel = document.getElementById("unit-type-select");
+        const offInp = document.getElementById("unit-officer-input");
+        const name = (nameInp?.value || "").trim();
+        if (!name) { showToast("Vui lòng nhập tên đơn vị."); return; }
+        state.units.push({
+          id: "unit_" + Date.now(),
+          name,
+          type: typeSel?.value || "INF",
+          officer: (offInp?.value || state.user || "").trim(),
+          x: state.camera.x,
+          y: state.camera.y
+        });
+        nameInp.value = "";
+        render(); renderUnits(); syncRoomOut();
+        showToast(`Đã phân bổ ${name}`);
+      });
 
       document.getElementById("btn-ai-analyze")?.addEventListener("click", () => {
         const counts = { arrow: 0, zone: 0, marker: 0, note: 0 };
         state.objects.forEach((o) => { if (counts[o.type] !== undefined) counts[o.type]++; });
         document.getElementById("ai-output").textContent =
-          `Báo cáo nhanh: Hiện có ${state.objects.length} ký hiệu (${counts.arrow} mũi tiến công, ${counts.zone} vùng kiểm soát, ${counts.marker} mục tiêu, ${counts.note} ghi chú). Đề xuất giữ đội hình tập trung quanh trục tâm.`;
+          `Báo cáo nhanh: ${state.objects.length} ký hiệu (${counts.arrow} mũi tiến công, ${counts.zone} vùng kiểm soát, ${counts.marker} mục tiêu, ${counts.note} ghi chú) và ${state.units.length} đơn vị trên binh đồ.`;
       });
 
       window.addEventListener("resize", resizeCanvas);
-      window.addEventListener("load", () => { resizeCanvas(); updateHud(); });
+      window.addEventListener("load", () => { resizeCanvas(); renderUnits(); updateHud(); });
     })();
   </script>
 </body>
